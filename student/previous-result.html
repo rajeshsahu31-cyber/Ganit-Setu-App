@@ -56,11 +56,14 @@ input[type=date],select{width:100%;box-sizing:border-box;padding:12px;border:1px
 </section>
 </main>
 
-<nav class="bottom-nav">
-<a href="home.html"><span>🏠</span>होम</a>
-<a href="leaderboard.html"><span>🏆</span>रैंकिंग</a>
-<a href="pragati.html"><span>📈</span>प्रगति</a>
-<a href="profile.html"><span>👤</span>प्रोफाइल</a>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+  <a href="home.html" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a>
+  <a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label">होमवर्क</span></a>
+  <a href="daily-instructions.html" data-page="daily-instructions"><span class="nav-icon">📢</span><span class="nav-label">निर्देश</span></a>
+  <a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label">विशेष</span></a>
+  <a href="leaderboard.html" data-page="leaderboard"><span class="nav-icon">🏆</span><span class="nav-label">रैंकिंग</span></a>
+  <a href="pragati.html" data-page="pragati"><span class="nav-icon">📈</span><span class="nav-label">प्रगति</span></a>
+  <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
