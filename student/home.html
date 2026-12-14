@@ -7,6 +7,138 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/bottom-nav.css">
+
+<style>
+
+
+/* =====================================================
+   GANIT SETU - COMPACT STUDENT HOME (Dec 2026)
+   Scoped to home page profile; all existing links/features retained.
+   ===================================================== */
+.home-container{
+  width:min(1080px,94%);
+  margin:14px auto 28px;
+}
+.compact-profile{
+  display:grid !important;
+  grid-template-columns:48px minmax(0,1fr) auto !important;
+  grid-template-areas:"photo details rank" !important;
+  align-items:center !important;
+  column-gap:11px !important;
+  row-gap:0 !important;
+  padding:11px 12px !important;
+  margin:0 0 12px !important;
+  border-radius:15px !important;
+  box-shadow:0 4px 14px rgba(24,45,90,.045) !important;
+}
+.compact-profile .compact-avatar{
+  grid-area:photo !important;
+  width:44px !important;
+  height:44px !important;
+  min-width:44px !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:#e7f0ff !important;
+  color:#2155c7 !important;
+  font-size:15px !important;
+  justify-self:start !important;
+  align-self:center !important;
+  position:relative !important;
+}
+.compact-profile .compact-avatar img{display:none !important;}
+.compact-profile .compact-avatar::after{
+  content:"GS";
+  font-weight:800;
+  letter-spacing:.2px;
+}
+.compact-profile .student-details{
+  grid-area:details !important;
+  min-width:0 !important;
+}
+.compact-profile .compact-greeting{
+  margin:0 0 2px !important;
+  color:#687489 !important;
+  font-size:11px !important;
+  line-height:1.25 !important;
+}
+.compact-profile .compact-greeting b{color:#2155c7 !important;}
+.compact-profile .student-details h1{
+  margin:0 0 4px !important;
+  font-size:15px !important;
+  line-height:1.25 !important;
+  color:#172033 !important;
+}
+.compact-profile .student-meta{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:3px 9px !important;
+  font-size:10px !important;
+  line-height:1.25 !important;
+  color:#687489 !important;
+}
+.compact-profile .student-meta span{
+  display:inline-block !important;
+  max-width:100% !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+.compact-profile .compact-rank{
+  grid-area:rank !important;
+  width:auto !important;
+  min-width:48px !important;
+  padding:5px 7px !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:10px !important;
+  background:#eef3ff !important;
+  text-align:center !important;
+}
+.compact-profile .compact-rank small{
+  font-size:9px !important;
+  white-space:nowrap !important;
+}
+.compact-profile .compact-rank strong{
+  font-size:15px !important;
+  line-height:1.2 !important;
+  margin:1px 0 0 !important;
+}
+.home-study-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin:10px 0 16px !important;
+}
+.home-study-card{
+  min-height:112px !important;
+  padding:10px 8px !important;
+  gap:6px !important;
+  border-radius:14px !important;
+}
+.home-study-card img{
+  width:100% !important;
+  height:66px !important;
+  max-width:100px !important;
+  object-fit:contain !important;
+}
+.home-study-card span{
+  font-size:12px !important;
+  line-height:1.25 !important;
+  text-align:center !important;
+}
+@media(max-width:420px){
+  .home-container{width:100%;margin:10px 0 24px;padding:0 10px;box-sizing:border-box;}
+  .compact-profile{grid-template-columns:42px minmax(0,1fr) auto !important;column-gap:8px !important;padding:10px !important;}
+  .compact-profile .compact-avatar{width:40px !important;height:40px !important;min-width:40px !important;}
+  .compact-profile .student-details h1{font-size:14px !important;}
+  .compact-profile .student-meta{font-size:9px !important;gap:3px 6px !important;}
+  .compact-profile .compact-rank{min-width:42px !important;padding:4px 5px !important;}
+  .home-study-card{min-height:104px !important;}
+  .home-study-card img{height:60px !important;}
+  .home-study-card span{font-size:11px !important;}
+}
+
+</style>
 </head>
 <body>
 
@@ -38,22 +170,12 @@
 
 <main class="home-container">
 
-  <!-- केवल एक Welcome सेक्शन -->
-  <section class="welcome-card">
-    <div>
-      <span>WELCOME</span>
-      <h2>नमस्ते, <b id="studentNameTop"></b> 👋</h2>
-      <p>गणित सीखें, अभ्यास करें और आगे बढ़ें</p>
-    </div>
-    <div class="welcome-badge"><img src="assets/images/ganit-setu-logo.webp" alt="गणित सेतु Logo"></div>
-  </section>
-
-  <!-- विद्यार्थी की प्रोफाइल -->
-  <section class="student-profile-card">
-    <div class="student-photo" id="studentPhoto"></div>
+  <!-- Compact profile: welcome + student details in one card -->
+  <section class="student-profile-card compact-profile" aria-label="विद्यार्थी प्रोफाइल">
+    <div class="student-photo compact-avatar" id="studentPhoto" aria-hidden="true"></div>
 
     <div class="student-details">
-      <p class="profile-label">मेरी प्रोफाइल</p>
+      <p class="compact-greeting">नमस्ते, <b id="studentNameTop">विद्यार्थी</b> 👋</p>
       <h1 id="studentName"></h1>
       <div class="student-meta">
         <span>🆔 <b id="studentId"></b></span>
@@ -62,9 +184,9 @@
       </div>
     </div>
 
-    <div class="my-rank-box">
+    <div class="my-rank-box compact-rank">
       <small>मेरी रैंक</small>
-      <strong id="myRank"></strong>
+      <strong id="myRank">—</strong>
     </div>
   </section>
 
