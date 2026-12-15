@@ -52,6 +52,12 @@ async function registerTeacher() {
     const teacher = Array.isArray(data) ? data[0] : data;
     if (!teacher?.teacher_id) throw new Error('Teacher ID generate नहीं हुई।');
 
+    const { data: sessionToken, error: sessionError } = await supabaseClient.rpc('ganit_issue_teacher_session', {
+      p_login: mobile,
+      p_password: password
+    });
+    if (sessionError) throw sessionError;
+    sessionStorage.setItem('ganit_setu_teacher_token', sessionToken);
     saveTeacherSession(teacher);
     status.textContent = '✅ पंजीकरण सफल। आपकी Teacher ID: ' + teacher.teacher_id;
     alert('🎉 शिक्षक पंजीकरण सफल हुआ।\n\nआपकी Teacher ID:\n' + teacher.teacher_id + '\n\nकृपया इसे सुरक्षित रखें।');
@@ -95,6 +101,12 @@ async function teacherLogin() {
       status.textContent = '❌ जानकारी सही नहीं है।'; return;
     }
 
+    const { data: sessionToken, error: sessionError } = await supabaseClient.rpc('ganit_issue_teacher_session', {
+      p_login: loginId,
+      p_password: password
+    });
+    if (sessionError) throw sessionError;
+    sessionStorage.setItem('ganit_setu_teacher_token', sessionToken);
     saveTeacherSession(teacher);
     status.textContent = '✅ लॉगिन सफल।';
     location.href = 'home.html';
