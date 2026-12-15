@@ -49,6 +49,15 @@ async function demoLogin(){
     return;
   }
 
+  const { data: sessionToken, error: sessionError } = await supabaseClient.rpc('ganit_issue_student_session', {
+    p_login: rawLogin,
+    p_password: pass
+  });
+  if(sessionError){
+    alert('सुरक्षित लॉगिन सत्र नहीं बन सका: '+(sessionError.message || 'कृपया दोबारा प्रयास करें।'));
+    return;
+  }
+  sessionStorage.setItem('ganit_setu_student_token',sessionToken);
   sessionStorage.setItem('ganit_setu_student_id',student.student_id);
   sessionStorage.setItem('ganit_setu_student_name',student.full_name || '');
   sessionStorage.setItem('ganit_setu_logged_in','true');
