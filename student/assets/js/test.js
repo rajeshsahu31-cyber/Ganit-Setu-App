@@ -3,6 +3,22 @@
 
 const $ = id => document.getElementById(id);
 const MAX_CHAPTERS = { 9: 12, 10: 14 };
+const CHAPTER_NAMES = {
+  9: [
+    'संख्या पद्धति', 'बहुपद', 'निर्देशांक ज्यामिति',
+    'दो चरों वाले रैखिक समीकरण', 'यूक्लिड की ज्यामिति का परिचय',
+    'रेखाएँ और कोण', 'त्रिभुज', 'चतुर्भुज', 'वृत्त',
+    'हीरोन का सूत्र', 'पृष्ठीय क्षेत्रफल और आयतन', 'सांख्यिकी'
+  ],
+  10: [
+    'वास्तविक संख्याएँ', 'बहुपद',
+    'दो चरों वाले रैखिक समीकरण युग्म', 'द्विघात समीकरण',
+    'समांतर श्रेणियाँ', 'त्रिभुज', 'निर्देशांक ज्यामिति',
+    'त्रिकोणमिति का परिचय', 'त्रिकोणमिति के कुछ अनुप्रयोग',
+    'वृत्त', 'वृत्तों से संबंधित क्षेत्रफल',
+    'पृष्ठीय क्षेत्रफल और आयतन', 'सांख्यिकी', 'प्रायिकता'
+  ]
+};
 const DAILY_QUESTION_COUNT = 5;
 
 function getClassLevel() {
@@ -458,7 +474,8 @@ function setupCourseTest() {
   select.innerHTML = '<option value="">अध्याय चुनें</option>';
 
   for (let n=1; n<=MAX_CHAPTERS[classLevel]; n++) {
-    select.innerHTML += `<option value="${n}">अध्याय ${n}</option>`;
+    const chapterName = CHAPTER_NAMES[classLevel][n - 1] || `अध्याय ${n}`;
+    select.innerHTML += `<option value="${n}">अध्याय ${n} – ${esc(chapterName)}</option>`;
   }
 
   if ($('studentClassInfo')) {
@@ -521,7 +538,7 @@ function setupChapterTest() {
   }
 
   if ($('chapterClassInfo')) {
-    $('chapterClassInfo').textContent = `कक्षा ${classLevel} • एक अध्याय • 10 Questions`;
+    $('chapterClassInfo').textContent = `कक्षा ${classLevel} • 10 प्रश्न`;
   }
 
   $('startChapterBtn').onclick = async () => {
@@ -553,7 +570,7 @@ function setupChapterTest() {
       await checkLockBeforeStarting();
       $('chapterSetup').style.display = 'none';
       if ($('chapterTestTitle')) {
-        $('chapterTestTitle').textContent = `कक्षा ${classLevel} • अध्याय ${chapter} • 10 Questions`;
+        $('chapterTestTitle').textContent = `कक्षा ${classLevel} • अध्याय ${chapter} – ${CHAPTER_NAMES[classLevel][chapter - 1]} • 10 प्रश्न`;
       }
 
       beginTest('chapterTest','chapterMessage');
