@@ -128,7 +128,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       pSchool.textContent = data.school_name || '—';
       if (pMedium) pMedium.textContent = data.medium === 'English' ? 'English Medium' : (data.medium === 'Hindi' ? 'हिंदी माध्यम' : '—');
       if (mediumSelect && ['Hindi', 'English'].includes(data.medium)) mediumSelect.value = data.medium;
-      if (data.medium) sessionStorage.setItem('ganit_setu_student_medium', data.medium);
+      if (['Hindi', 'English'].includes(data.medium)) {
+        sessionStorage.setItem('ganit_setu_student_medium', data.medium);
+        // Profile से लोड हुआ वास्तविक माध्यम तुरंत पूरे पेज पर लागू करें।
+        if (window.GanitSetuI18n) window.GanitSetuI18n.setMedium(data.medium);
+      }
 
       pMobile.textContent = data.mobile || '—';
 
@@ -379,9 +383,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (error) throw error;
 
-        if (pMedium) pMedium.textContent = selectedMedium === 'English' ? 'English Medium' : 'हिंदी माध्यम';
+        // DB update सफल होने के बाद ही session और पूरे UI की भाषा बदलें।
         sessionStorage.setItem('ganit_setu_student_medium', selectedMedium);
-        if (window.GanitSetuI18n) window.GanitSetuI18n.setMedium(selectedMedium);
+        if (window.GanitSetuI18n) {
+          window.GanitSetuI18n.setMedium(selectedMedium);
+        }
+        if (pMedium) pMedium.textContent = selectedMedium === 'English' ? 'English Medium' : 'हिंदी माध्यम';
         if (mediumStatus) {
           mediumStatus.style.color = '#15803d';
           mediumStatus.textContent = '✓ आपका माध्यम सफलतापूर्वक बदल गया।';

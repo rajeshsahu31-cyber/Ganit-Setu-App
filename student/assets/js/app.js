@@ -62,6 +62,20 @@ async function demoLogin(){
   sessionStorage.setItem('ganit_setu_student_name',student.full_name || '');
   sessionStorage.setItem('ganit_setu_logged_in','true');
 
+  // Login response में medium उपलब्ध हो तो उसे लें; अन्यथा student record से पढ़ें।
+  let savedMedium = ['Hindi', 'English'].includes(student.medium) ? student.medium : '';
+  if (!savedMedium) {
+    try {
+      const { data: mediumRow, error: mediumError } = await supabaseClient
+        .from('students')
+        .select('medium')
+        .eq('student_id', student.student_id)
+        .maybeSingle();
+      if (!mediumError && ['Hindi', 'English'].includes(mediumRow?.medium)) savedMedium = mediumRow.medium;
+    } catch (e) { console.warn('Student medium could not be loaded during login:', e); }
+  }
+  sessionStorage.setItem('ganit_setu_student_medium', savedMedium || 'Hindi');
+
   location.href='home.html';
 }
 
