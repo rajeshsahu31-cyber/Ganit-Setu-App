@@ -381,6 +381,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (pMedium) pMedium.textContent = selectedMedium === 'English' ? 'English Medium' : 'हिंदी माध्यम';
         sessionStorage.setItem('ganit_setu_student_medium', selectedMedium);
+        if (window.GanitSetuI18n) window.GanitSetuI18n.setMedium(selectedMedium);
         if (mediumStatus) {
           mediumStatus.style.color = '#15803d';
           mediumStatus.textContent = '✓ आपका माध्यम सफलतापूर्वक बदल गया।';
