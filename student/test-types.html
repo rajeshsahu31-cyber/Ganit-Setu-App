@@ -234,34 +234,15 @@ body{
   <h1>Free Test</h1>
   <p class="sub">अपनी तैयारी को एक नई दिशा दें</p>
 
-  <button class="gs-test-card gs-daily" type="button" data-test="daily">
-    <span class="gs-test-icon">📅</span>
-    <span>
-      <h2>Daily Test</h2>
-      <p>रोज़ थोड़ा अभ्यास करें और<br>अपनी तैयारी मजबूत करें।</p>
-    </span>
-    <span class="gs-test-arrow">›</span>
-  </button>
-
-  <button class="gs-test-card gs-chapter" type="button" data-test="chapter">
+  <button class="gs-test-card gs-chapter" type="button" id="freeTestCard">
     <span class="gs-test-icon">📖</span>
     <span>
-      <h2>Chapter Practice Test</h2>
-      <p>किसी एक अध्याय के 10 प्रश्न<br>हल करके अपनी पकड़ जाँचें।</p>
+      <h2>Free Test</h2>
+      <p>अपना अध्याय चुनें और 10 प्रश्नों का टेस्ट दें।</p>
     </span>
     <span class="gs-test-arrow">›</span>
   </button>
 
-  <button class="gs-test-card gs-course" type="button" data-test="course">
-    <span class="gs-test-icon">📊</span>
-    <span>
-      <h2>Course Progress Test</h2>
-      <p>अब तक पढ़े अध्यायों से प्रश्न देकर<br>अपनी पूरी तैयारी जाँचें।</p>
-    </span>
-    <span class="gs-test-arrow">›</span>
-  </button>
-
-  
   <section class="gs-test-record-links" aria-label="टेस्ट रिकॉर्ड">
     <a href="results.html"><span>📊</span><b>मेरे परिणाम</b></a>
     <a href="previous-result.html"><span>📋</span><b>पिछला परिणाम जानें</b></a>
@@ -272,18 +253,10 @@ body{
 </main>
 
 <script id="gs-test-card-navigation">
-/* Original test cards: navigation only. Existing test pages handle chapter selection/popup. */
 document.addEventListener('DOMContentLoaded', function(){
-  document.querySelectorAll('.gs-test-card[data-test]').forEach(function(card){
-    card.addEventListener('click', function(){
-      var type = card.getAttribute('data-test');
-      var target = {
-        daily: 'daily-question.html',
-        chapter: 'chapter-test.html',
-        course: 'course-test.html'
-      }[type];
-      if(target) window.location.href = target;
-    });
+  const card = document.getElementById('freeTestCard');
+  if (card) card.addEventListener('click', function(){
+    window.location.href = 'chapter-test.html';
   });
 });
 </script>
