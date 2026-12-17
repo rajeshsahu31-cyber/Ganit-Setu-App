@@ -11,7 +11,7 @@ const CHAPTER_NAMES = {
     'हीरोन का सूत्र', 'पृष्ठीय क्षेत्रफल और आयतन', 'सांख्यिकी'
   ],
   10: [
-    'वास्तविक संख्याएँ', 'बहुपद',
+    'वास्तविक संख्याएँ', 'संबंध एवं फलन',
     'दो चरों वाले रैखिक समीकरण युग्म', 'द्विघात समीकरण',
     'समांतर श्रेणियाँ', 'त्रिभुज', 'निर्देशांक ज्यामिति',
     'त्रिकोणमिति का परिचय', 'त्रिकोणमिति के कुछ अनुप्रयोग',
@@ -534,7 +534,8 @@ function setupChapterTest() {
   select.innerHTML = '<option value="">अध्याय चुनें</option>';
 
   for (let n=1; n<=MAX_CHAPTERS[classLevel]; n++) {
-    select.innerHTML += `<option value="${n}">अध्याय ${n}</option>`;
+    const chapterName = CHAPTER_NAMES[classLevel][n - 1] || `अध्याय ${n}`;
+    select.innerHTML += `<option value="${n}">${esc(chapterName)}</option>`;
   }
 
   if ($('chapterClassInfo')) {
