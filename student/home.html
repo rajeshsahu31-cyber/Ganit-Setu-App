@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" id="studentHomeHtml">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -146,24 +146,24 @@
   <div class="gs-brand">
     <div class="gs-logo"><img src="assets/images/ganit-setu-logo.webp" alt="गणित सेतु Logo"></div>
     <div>
-      <strong>गणित सेतु</strong>
-      <small>सीखें • अभ्यास करें • आगे बढ़ें</small>
+      <strong data-i18n="brand">गणित सेतु</strong>
+      <small data-i18n="tagline">सीखें • अभ्यास करें • आगे बढ़ें</small>
     </div>
   </div>
 
   <div class="gs-menu-wrap">
     <button class="gs-menu-btn" id="gsMenuBtn" aria-label="मेनू" aria-expanded="false">☰</button>
     <div class="gs-dropdown" id="gsDropdown">
-      <a href="home.html">🏠 <span>होम</span></a>
-      <a href="profile.html">👤 <span>मेरी प्रोफाइल</span></a>
-      <a href="results.html">📊 <span>मेरे परिणाम</span></a>
-      <a href="leaderboard.html">🏆 <span>लीडरबोर्ड</span></a>
-      <a href="pragati.html">📈 <span>मेरी प्रगति</span></a>
-      <a href="contact.html">📞 <span>सहायता / संपर्क करें</span></a>
-      <a href="about.html">ℹ️ <span>गणित सेतु के बारे में</span></a>
+      <a href="home.html">🏠 <span data-i18n="home">होम</span></a>
+      <a href="profile.html">👤 <span data-i18n="profile">मेरी प्रोफाइल</span></a>
+      <a href="results.html">📊 <span data-i18n="results">मेरे परिणाम</span></a>
+      <a href="leaderboard.html">🏆 <span data-i18n="leaderboard">लीडरबोर्ड</span></a>
+      <a href="pragati.html">📈 <span data-i18n="progress">मेरी प्रगति</span></a>
+      <a href="contact.html">📞 <span data-i18n="contact">सहायता / संपर्क करें</span></a>
+      <a href="about.html">ℹ️ <span data-i18n="about">गणित सेतु के बारे में</span></a>
       <div class="gs-menu-divider"></div>
-      <a href="settings.html">⚙️ <span>सेटिंग्स</span></a>
-      <button type="button" class="gs-logout-btn" id="gsLogoutBtn">🚪 <span>लॉगआउट</span></button>
+      <a href="settings.html">⚙️ <span data-i18n="settings">सेटिंग्स</span></a>
+      <button type="button" class="gs-logout-btn" id="gsLogoutBtn">🚪 <span data-i18n="logout">लॉगआउट</span></button>
     </div>
   </div>
 </header>
@@ -175,7 +175,7 @@
     <div class="student-photo compact-avatar" id="studentPhoto" aria-hidden="true"></div>
 
     <div class="student-details">
-      <p class="compact-greeting">नमस्ते, <b id="studentNameTop">विद्यार्थी</b> 👋</p>
+      <p class="compact-greeting"><span data-i18n="greeting">नमस्ते,</span> <b id="studentNameTop">विद्यार्थी</b> 👋</p>
       <h1 id="studentName"></h1>
       <div class="student-meta">
         <span>🆔 <b id="studentId"></b></span>
@@ -185,7 +185,7 @@
     </div>
 
     <div class="my-rank-box compact-rank">
-      <small>मेरी रैंक</small>
+      <small data-i18n="myRank">मेरी रैंक</small>
       <strong id="myRank">—</strong>
     </div>
   </section>
@@ -194,35 +194,35 @@
   <section class="home-study-grid" aria-label="अध्ययन और टेस्ट">
     <a class="home-study-card" href="test-types.html">
       <img src="assets/images/home-icons/free-test.png" alt="">
-      <span>Free Test</span>
+      <span data-i18n="freeTest">निःशुल्क टेस्ट</span>
     </a>
     <a class="home-study-card" href="previous-year-paper.html">
       <img src="assets/images/home-icons/previous-year-paper.png" alt="">
-      <span>Previous Year Paper</span>
+      <span data-i18n="previousPaper">पिछले वर्षों के प्रश्नपत्र</span>
     </a>
     <a class="home-study-card" href="textbook-solutions.html">
       <img src="assets/images/home-icons/textbook-solutions.png" alt="">
-      <span>पाठ्यपुस्तक हल सहित</span>
+      <span data-i18n="textbook">पाठ्यपुस्तक के हल</span>
     </a>
     <a class="home-study-card" href="https://mpbse.nic.in/ModelPaper.HTML" target="_blank" rel="noopener noreferrer">
       <img src="assets/images/home-icons/model-paper-official.png" alt="">
-      <span>Model Paper Official</span>
+      <span data-i18n="modelPaper">MPBSE आधिकारिक मॉडल पेपर</span>
     </a>
     <a class="home-study-card" href="topper-answer-books.html">
       <img src="assets/images/home-icons/topper-answer-books.png" alt="">
-      <span>टॉपर उत्तर पुस्तिकाएँ</span>
+      <span data-i18n="topperBooks">टॉपरों की उत्तर पुस्तिकाएँ</span>
     </a>
     <a class="home-study-card" href="syllabus.html">
       <img src="assets/images/home-icons/syllabus.png" alt="">
-      <span>Syllabus</span>
+      <span data-i18n="syllabus">पाठ्यक्रम</span>
     </a>
     <a class="home-study-card" href="blueprints.html">
       <img src="assets/images/home-icons/blueprints.png" alt="">
-      <span>Blue Prints</span>
+      <span data-i18n="blueprint">परीक्षा अंक-योजना</span>
     </a>
     <a class="home-study-card" href="previous-papers.html?marks=1">
       <img src="assets/images/home-icons/previous-year-paper-test.png" alt="">
-      <span>Previous Year Paper Preparation</span>
+      <span data-i18n="paperPractice">पिछले वर्षों के प्रश्नों का अभ्यास</span>
     </a>
   </section>
 
@@ -239,16 +239,15 @@
 <script src="assets/js/profile.js"></script>
 
 
-<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
-  <a href="home.html" data-page="home" class="active"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a>
-  <a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label">होमवर्क</span></a>
-  <a href="daily-instructions.html" data-page="daily-instructions"><span class="nav-icon">📢</span><span class="nav-label">निर्देश</span></a>
-  <a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label">विशेष</span></a>
-  <a href="leaderboard.html" data-page="leaderboard"><span class="nav-icon">🏆</span><span class="nav-label">रैंकिंग</span></a>
-  <a href="pragati.html" data-page="pragati"><span class="nav-icon">📈</span><span class="nav-label">प्रगति</span></a>
-  <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन" data-i18n-aria="bottomNav">
+  <a href="home.html" data-page="home" class="active"><span class="nav-icon">⌂</span><span class="nav-label" data-i18n="home">होम</span></a>
+  <a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label" data-i18n="homework">होमवर्क</span></a>
+  <a href="daily-instructions.html" data-page="daily-instructions"><span class="nav-icon">📢</span><span class="nav-label" data-i18n="instructions">निर्देश</span></a>
+  <a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label" data-i18n="special">विशेष</span></a>
+  <a href="leaderboard.html" data-page="leaderboard"><span class="nav-icon">🏆</span><span class="nav-label" data-i18n="ranking">रैंकिंग</span></a>
+  <a href="pragati.html" data-page="pragati"><span class="nav-icon">📈</span><span class="nav-label" data-i18n="progress">प्रगति</span></a>
+  <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label" data-i18n="profile">प्रोफाइल</span></a>
 </nav>
 
-<script src="assets/js/student-i18n.js"></script>
 </body>
 </html>
