@@ -1,3 +1,4 @@
+
 function getValue(id){
   return document.getElementById(id)?.value.trim() || '';
 }
@@ -53,28 +54,16 @@ async function demoLogin(){
     p_login: rawLogin,
     p_password: pass
   });
+
   if(sessionError){
     alert('सुरक्षित लॉगिन सत्र नहीं बन सका: '+(sessionError.message || 'कृपया दोबारा प्रयास करें।'));
     return;
   }
+
   sessionStorage.setItem('ganit_setu_student_token',sessionToken);
   sessionStorage.setItem('ganit_setu_student_id',student.student_id);
   sessionStorage.setItem('ganit_setu_student_name',student.full_name || '');
   sessionStorage.setItem('ganit_setu_logged_in','true');
-
-  // Login response में medium उपलब्ध हो तो उसे लें; अन्यथा student record से पढ़ें।
-  let savedMedium = ['Hindi', 'English'].includes(student.medium) ? student.medium : '';
-  if (!savedMedium) {
-    try {
-      const { data: mediumRow, error: mediumError } = await supabaseClient
-        .from('students')
-        .select('medium')
-        .eq('student_id', student.student_id)
-        .maybeSingle();
-      if (!mediumError && ['Hindi', 'English'].includes(mediumRow?.medium)) savedMedium = mediumRow.medium;
-    } catch (e) { console.warn('Student medium could not be loaded during login:', e); }
-  }
-  sessionStorage.setItem('ganit_setu_student_medium', savedMedium || 'Hindi');
 
   location.href='home.html';
 }
@@ -101,18 +90,22 @@ async function showRegistration(e){
     result.innerHTML='<div class="error-box">कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।</div>';
     return;
   }
+
   if(!/^\d{11}$/.test(schoolDiseCode)){
     result.innerHTML='<div class="error-box">कृपया सही 11 अंकों का UDISE / DISE कोड दर्ज करें।</div>';
     return;
   }
+
   if(!/^\d{6}$/.test(password)){
     result.innerHTML='<div class="error-box">पासवर्ड केवल 6 अंकों का होना चाहिए।</div>';
     return;
   }
+
   if(classLevel!==9 && classLevel!==10){
     result.innerHTML='<div class="error-box">कृपया कक्षा 9 या 10 चुनें।</div>';
     return;
   }
+
   if(!['Hindi','English'].includes(medium)){
     result.innerHTML='<div class="error-box">कृपया हिंदी या English माध्यम चुनें।</div>';
     return;
@@ -122,8 +115,6 @@ async function showRegistration(e){
   button.textContent='रजिस्ट्रेशन हो रहा है...';
   result.innerHTML='';
 
-  // कोई Email और कोई Supabase Auth signUp नहीं।
-  // Registration सीधे सुरक्षित database function से होगा।
   const {data,error}=await supabaseClient.rpc('register_student_with_medium',{
     p_medium:medium,
     p_full_name:fullName,
@@ -143,6 +134,7 @@ async function showRegistration(e){
 
   if(error){
     const msg=error.message || 'रजिस्ट्रेशन नहीं हो सका।';
+
     if(msg.toLowerCase().includes('mobile') || msg.toLowerCase().includes('unique')){
       result.innerHTML='<div class="error-box">इस मोबाइल नंबर से पहले ही रजिस्ट्रेशन हो चुका है।</div>';
     }else{
@@ -153,56 +145,57 @@ async function showRegistration(e){
 
   const registrationData=Array.isArray(data) ? data[0] : data;
   const studentId=registrationData?.student_id || registrationData?.register_student?.student_id || '';
+
   result.innerHTML='<div class="success-box"><b>✓ रजिस्ट्रेशन सफल</b><br><br>आपकी विद्यार्थी आईडी: <b>'+studentId+'</b><br><br><small>अपना 6 अंकों का पासवर्ड याद रखें।</small></div>';
 
   document.getElementById('registrationForm').reset();
   document.getElementById('state').value='MADHYA PRADESH';
 }
 
-
 // Login fields की live formatting
 document.addEventListener('input', (e) => {
   if(e.target.id==='studentId'){
     let v=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');
-    // अगर केवल अंक लिखे जा रहे हैं तो अधिकतम 10 अंक
     if(/^\d+$/.test(v)) v=v.slice(0,10);
-    // Student ID के लिए सामान्य format
     e.target.value=v;
   }
+
   if(e.target.id==='password'){
     e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);
   }
 });
 
-// Registration fields की live validation: जितने अंक चाहिए उतने ही भरने दें
+// Registration fields की live validation
 document.addEventListener('input', (e) => {
   const el=e.target;
+
   if(el.classList && el.classList.contains('uppercase-field')){
     el.value=el.value.toUpperCase();
   }
+
   if(el.id==='mobile'){
     el.value=el.value.replace(/\D/g,'').slice(0,10);
   }
+
   if(el.id==='schoolDiseCode'){
     el.value=el.value.replace(/\D/g,'').slice(0,11);
   }
+
   if(el.id==='studentPassword'){
     el.value=el.value.replace(/\D/g,'').slice(0,6);
   }
 });
 
-/* =========================================================
-   PAGE EVENT CONNECTION
-   Registration form को reload होने से रोककर showRegistration()
-   से Supabase registration चलाता है.
-   ========================================================= */
+/* PAGE EVENT CONNECTION */
 document.addEventListener('DOMContentLoaded', () => {
   const registrationForm = document.getElementById('registrationForm');
+
   if (registrationForm) {
     registrationForm.addEventListener('submit', showRegistration);
   }
 
   const loginForm = document.getElementById('loginForm');
+
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
