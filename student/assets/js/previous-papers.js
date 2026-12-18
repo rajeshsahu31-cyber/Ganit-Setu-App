@@ -322,6 +322,56 @@
       .pp-test-result{background:#fff;border:1px solid #d6e8fa;border-radius:16px;padding:18px;text-align:center;margin-top:12px}
       .pp-test-score{font-size:30px;font-weight:900;color:#0870df}
       @media(max-width:560px){.pp-test-heading h2{font-size:16px}.pp-test-text{font-size:14px}.pp-test-option{font-size:12px;padding:9px}.pp-test-nav button{min-height:43px;font-size:12px}}
+      /* Free Test visual language: same compact blue test shell, without changing quiz logic. */
+      .pp-test{max-width:760px;margin:10px auto;color:#102e58;font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}
+      .pp-test-top{gap:10px;margin-bottom:13px}
+      .pp-test-back{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid #cfe5fa;background:#f0f8ff;color:#0867d8;font-size:24px}
+      .pp-test-heading h2{font-size:20px;line-height:1.35;color:#123b72;font-weight:800}
+      .pp-test-heading p{font-size:12px;color:#6a84a0}
+      .pp-test-timer{min-width:84px;border:1px solid #ffbcbc;border-radius:14px;padding:7px 10px}
+      .pp-test-timer small{font-size:10px}
+      .pp-test-timer span{display:block;font-size:16px;line-height:1.3}
+      .pp-test-progress{border:1px solid #d6e8fa;border-radius:17px;padding:12px 14px;margin-bottom:13px}
+      .pp-test-progress-line{font-size:12px;color:#244b77}
+      .pp-test-track{height:9px;background:#dcecf9;margin-top:8px}
+      .pp-test-fill{border-radius:99px;background:linear-gradient(90deg,#0874e6,#1b91f4)}
+      .pp-test-question{background:linear-gradient(145deg,#f2f9ff,#fff);border:1px solid #c8e4fb;border-radius:19px;padding:17px 15px 15px}
+      .pp-test-qhead{align-items:center;margin-bottom:12px}
+      .pp-test-badge{background:linear-gradient(100deg,#0874e6,#178ff4);border-radius:18px;padding:6px 12px;font-size:13px}
+      .pp-test-mark{border-radius:13px;padding:6px 10px;font-size:12px}
+      .pp-test-session{font-size:12px;border-radius:10px;padding:5px 8px;margin-bottom:10px}
+      .pp-test-text{font-size:17px;line-height:1.75;color:#172f50;font-weight:600;overflow-wrap:anywhere}
+      .pp-test-options{gap:10px;margin-top:14px}
+      .pp-test-option{align-items:flex-start;gap:10px;border:1.5px solid #dce7f0;border-radius:14px;padding:11px 12px;color:#1c2f49;font:600 14px/1.55 "Noto Sans Devanagari",sans-serif;overflow-wrap:anywhere}
+      .pp-test-option b{width:31px;height:31px;border-radius:50%;background:#edf3f8;color:#183858;flex:0 0 31px;font-size:13px}
+      .pp-test-option.selected{border-color:#087cf0;background:#eef8ff}
+      .pp-test-option.selected b{background:#087cf0;color:#fff}
+      .pp-test-hint{border:1px solid #cfe5fa;background:#eef8ff;color:#0867d8;border-radius:10px;padding:8px 11px;margin-top:12px}
+      .pp-test-nav{gap:10px;margin-top:14px}
+      .pp-test-nav button{min-height:50px;border-radius:14px;font:800 14px "Noto Sans Devanagari",sans-serif}
+      .pp-test-prev{border:1px solid #cfe1ef;background:#eef6fb;color:#6a839c}
+      .pp-test-next{background:linear-gradient(100deg,#0870df,#087ff2)}
+      .pp-test-note{background:#eef8ff;border-radius:12px;padding:9px 10px;color:#66809a;font-size:11px;line-height:1.5}
+      .pp-test-result{border:1px solid #d6e8fa;border-radius:16px}
+      @media(max-width:560px){
+        .pp-test{margin:6px auto}
+        .pp-test-top{gap:7px}
+        .pp-test-back{width:36px;height:36px;flex-basis:36px;font-size:21px}
+        .pp-test-heading h2{font-size:16px}
+        .pp-test-heading p{font-size:10px}
+        .pp-test-timer{min-width:72px;padding:5px 7px;border-radius:11px}
+        .pp-test-timer small{font-size:8px}
+        .pp-test-timer span{font-size:13px}
+        .pp-test-progress{padding:10px 11px;border-radius:14px}
+        .pp-test-progress-line{font-size:10px}
+        .pp-test-track{height:7px}
+        .pp-test-question{padding:13px 11px 12px;border-radius:16px}
+        .pp-test-badge{font-size:11px;padding:5px 9px}
+        .pp-test-mark{font-size:10px}
+        .pp-test-text{font-size:14px}
+        .pp-test-option{font-size:12px;padding:9px}
+        .pp-test-nav button{min-height:43px;font-size:12px}
+      }
       </style>
       <div class="pp-test">
         <div class="pp-test-top">
