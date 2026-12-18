@@ -35,9 +35,57 @@ function renderStudentPhoto(name, photoUrl){
   }
 }
 
+
+
+// Home Page labels follow the student's saved medium. This runs once after
+// the profile row is loaded; it does not observe or repeatedly rewrite the DOM.
+function applyStudentHomeLanguage(medium) {
+  const isEnglish = medium === 'English';
+  const lang = isEnglish ? 'en' : 'hi';
+  const labels = {
+    brand: isEnglish ? 'Ganit Setu' : 'गणित सेतु',
+    tagline: isEnglish ? 'Learn • Practice • Progress' : 'सीखें • अभ्यास करें • आगे बढ़ें',
+    home: isEnglish ? 'Home' : 'होम',
+    profile: isEnglish ? 'My Profile' : 'मेरी प्रोफाइल',
+    results: isEnglish ? 'My Results' : 'मेरे परिणाम',
+    leaderboard: isEnglish ? 'Leaderboard' : 'लीडरबोर्ड',
+    progress: isEnglish ? 'My Progress' : 'मेरी प्रगति',
+    contact: isEnglish ? 'Help / Contact' : 'सहायता / संपर्क करें',
+    about: isEnglish ? 'About Ganit Setu' : 'गणित सेतु के बारे में',
+    settings: isEnglish ? 'Settings' : 'सेटिंग्स',
+    logout: isEnglish ? 'Log Out' : 'लॉगआउट',
+    greeting: isEnglish ? 'Hello,' : 'नमस्ते,',
+    myRank: isEnglish ? 'My Rank' : 'मेरी रैंक',
+    freeTest: isEnglish ? 'Free Test' : 'निःशुल्क टेस्ट',
+    previousPaper: isEnglish ? 'Previous Year Papers' : 'पिछले वर्षों के प्रश्नपत्र',
+    textbook: isEnglish ? 'Textbook Solutions' : 'पाठ्यपुस्तक के हल',
+    modelPaper: isEnglish ? 'MPBSE Official Model Papers' : 'MPBSE आधिकारिक मॉडल पेपर',
+    topperBooks: isEnglish ? 'Topper Answer Books' : 'टॉपरों की उत्तर पुस्तिकाएँ',
+    syllabus: isEnglish ? 'Syllabus' : 'पाठ्यक्रम',
+    blueprint: isEnglish ? 'Exam Blueprint' : 'परीक्षा अंक-योजना',
+    paperPractice: isEnglish ? 'Previous Year Questions Practice' : 'पिछले वर्षों के प्रश्नों का अभ्यास',
+    homework: isEnglish ? 'Homework' : 'होमवर्क',
+    instructions: isEnglish ? 'Instructions' : 'निर्देश',
+    special: isEnglish ? 'Special' : 'विशेष',
+    ranking: isEnglish ? 'Ranking' : 'रैंकिंग'
+  };
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (Object.prototype.hasOwnProperty.call(labels, key)) el.textContent = labels[key];
+  });
+  const nav = document.querySelector('[data-i18n-aria="bottomNav"]');
+  if (nav) nav.setAttribute('aria-label', isEnglish ? 'Main navigation' : 'मुख्य नेविगेशन');
+  const classEl = document.getElementById('studentClass');
+  if (classEl) {
+    const cls = Number(sessionStorage.getItem('ganit_setu_student_class'));
+    if (cls) classEl.textContent = isEnglish ? `Class ${cls}` : `कक्षा ${cls}वीं`;
+  }
+}
+
 function renderStudentProfile(student){
   const name=student.full_name || 'विद्यार्थी';
-  const className=student.class_level ? `कक्षा ${student.class_level}वीं` : '—';
+  const className=student.class_level ? (student.medium === 'English' ? `Class ${student.class_level}` : `कक्षा ${student.class_level}वीं`) : '—';
 
   setText('studentNameTop', name.split(/\s+/)[0] || name);
   setText('studentName', name);
@@ -89,6 +137,7 @@ async function loadStudentProfile(){
     sessionStorage.setItem('ganit_setu_student_name', data.full_name || '');
     sessionStorage.setItem('ganit_setu_student_class', String(data.class_level || ''));
     sessionStorage.setItem('ganit_setu_student_medium', data.medium || '');
+    applyStudentHomeLanguage(data.medium || 'Hindi');
     sessionStorage.setItem('ganit_setu_student_school', data.school_name || '');
 
   }catch(error){
@@ -104,4 +153,7 @@ async function loadStudentProfile(){
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadStudentProfile);
+document.addEventListener('DOMContentLoaded', () => {
+  applyStudentHomeLanguage(sessionStorage.getItem('ganit_setu_student_medium') || 'Hindi');
+  loadStudentProfile();
+});
