@@ -315,87 +315,114 @@ body{padding-bottom:76px}
   .chapter-detail-table td[colspan] { display:table-cell; text-align:center; white-space:normal; }
 }
 
-/* Restore original horizontal-scroll behavior for individual progress only. */
-@media (max-width:700px) {
+
+
+/* FINAL FIX: restore only the individual progress table to horizontal scroll.
+   Chapter-wise progress rules above are intentionally left unchanged. */
+@media (max-width: 700px) {
   .individual-progress-wrap {
-    display:block;
-    width:100%;
-    max-width:100%;
-    overflow-x:auto;
-    overflow-y:hidden;
-    border:1px solid var(--line);
-    border-radius:12px;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:thin;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 12px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
+
   .individual-progress-table {
-    display:table;
-    width:max-content;
-    min-width:900px;
-    table-layout:auto;
-    border-collapse:separate;
-    border-spacing:0;
-    white-space:nowrap;
+    display: table !important;
+    width: max-content !important;
+    min-width: 900px !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    white-space: nowrap !important;
   }
-  .individual-progress-table thead { display:table-header-group; }
-  .individual-progress-table tbody { display:table-row-group; width:auto; }
+
+  .individual-progress-table thead {
+    display: table-header-group !important;
+  }
+
+  .individual-progress-table tbody {
+    display: table-row-group !important;
+    width: auto !important;
+  }
+
   .individual-progress-table tbody tr {
-    display:table-row;
-    margin:0;
-    padding:0;
-    border:0;
-    border-radius:0;
-    background:transparent;
-    box-shadow:none;
+    display: table-row !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
+
   .individual-progress-table th,
   .individual-progress-table td {
-    display:table-cell;
-    min-width:78px;
-    padding:10px 9px;
-    text-align:center;
-    vertical-align:middle;
-    white-space:nowrap;
-    overflow-wrap:normal;
-    font-size:11px;
-    line-height:1.35;
-    border:0;
-    border-bottom:1px solid #edf0f5;
-    background:#fff;
+    display: table-cell !important;
+    min-width: 82px !important;
+    padding: 11px 10px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    background: #fff !important;
+    font-size: 12px !important;
   }
+
   .individual-progress-table th {
-    position:sticky;
-    top:0;
-    z-index:3;
-    background:#f2f5fb;
-    color:#43516a;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 3 !important;
+    background: #f2f5fb !important;
+    color: #43516a !important;
   }
+
   .individual-progress-table th:first-child,
-  .individual-progress-table td:first-child {
-    position:sticky;
-    left:0;
-    z-index:2;
-    min-width:155px;
-    width:155px;
-    max-width:155px;
-    text-align:left;
-    white-space:normal;
-    overflow-wrap:anywhere;
-    background:#fff;
-    box-shadow:3px 0 5px rgba(25,40,70,.07);
+  .individual-progress-table td.student-identity {
+    position: sticky !important;
+    left: 0 !important;
+    min-width: 150px !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    text-align: left !important;
+    white-space: normal !important;
+    background: #fff !important;
+    z-index: 2 !important;
+    box-shadow: 3px 0 5px rgba(25, 40, 70, .07) !important;
   }
+
   .individual-progress-table th:first-child {
-    z-index:4;
-    background:#f2f5fb;
+    z-index: 4 !important;
+    background: #f2f5fb !important;
   }
-  .individual-progress-table td:first-child {
-    font-size:12px;
+
+  .individual-progress-table td.student-identity {
+    display: table-cell !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
   }
-  .individual-progress-table td:first-child::before,
-  .individual-progress-table td::before { display:none !important; content:none !important; }
+
+  .individual-progress-table td.student-identity::before,
+  .individual-progress-table td[data-label]::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .individual-progress-table td small {
+    display: inline !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+  }
+
   .individual-progress-table td[colspan] {
-    display:table-cell;
-    text-align:center;
-    white-space:normal;
+    display: table-cell !important;
+    text-align: center !important;
+    white-space: normal !important;
   }
 }
