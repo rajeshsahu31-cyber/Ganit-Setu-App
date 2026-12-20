@@ -178,3 +178,21 @@ body{padding-bottom:76px}
 .progress-updated{font-size:11px;color:var(--muted)}
 .progress-footnote{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
 @media(max-width:700px){.progress-class-tabs{display:grid;grid-template-columns:1fr 1fr}.progress-tab{padding:10px 6px}.progress-updated{max-width:105px;text-align:right}}
+
+
+/* Chapter-wise progress section - compact desktop/mobile layout */
+.chapter-progress-panel{margin-top:18px}
+.chapter-progress-note{font-size:12px;color:#7a5b16;background:#fff8e8;border:1px solid #f1dfb5;border-radius:9px;padding:9px 11px;margin:12px 0}
+.chapter-progress-tabs{margin:12px 0}
+.chapter-student-card{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
+.chapter-student-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#f7f9fd}
+.chapter-student-heading strong,.chapter-student-heading small{display:block}
+.chapter-student-heading small{font-size:11px;color:var(--muted);margin-top:3px}
+.chapter-pending-badge{font-size:11px;color:#805b13;background:#fff1ce;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.chapter-table-wrap{overflow-x:auto}
+.chapter-detail-table{width:100%;border-collapse:collapse;min-width:480px}
+.chapter-detail-table th,.chapter-detail-table td{font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid #edf0f5}
+.chapter-detail-table th{background:#fbfcfe;color:#596579;font-weight:700}
+.chapter-detail-table tr:last-child td{border-bottom:0}
+.chapter-pending{color:#8a6a25}
+@media(max-width:700px){.chapter-student-heading{align-items:flex-start}.chapter-progress-panel{padding:14px}.chapter-detail-table th,.chapter-detail-table td{padding:8px;font-size:11px}}
