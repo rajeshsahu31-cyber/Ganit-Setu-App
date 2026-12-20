@@ -47,6 +47,15 @@ function esc(value = '') {
 let questions = [], currentIndex = 0, answers = [];
 let startedAt = 0, timerHandle = null, currentTestMeta = null, currentLockedTestId = null;
 
+function pickRandomQuestions(items, count = 10) {
+  const pool = [...(items || [])];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}
+
 async function loadQuestions(classLevel, chapterNumber = null) {
   let q = supabaseClient
     .from('questions')
@@ -208,6 +217,32 @@ async function createTestAndQuestions() {
   const m = currentTestMeta;
   if (!m) throw new Error('Test की जानकारी उपलब्ध नहीं है।');
 
+  // Free Test (chapter_practice): हर attempt के लिए नया test_id और नया random paper.
+  // Course Progress और Daily Test की मौजूदा stable-test व्यवस्था यथावत रहेगी।
+  if (m.testType === 'chapter_practice') {
+    const { data: created, error: createError } = await supabaseClient
+      .from('tests')
+      .insert({
+        title: `${m.title} • Attempt ${Date.now()}`,
+        test_type: 'chapter_practice',
+        class_level: m.classLevel,
+        chapter_from: m.chapterFrom,
+        chapter_to: m.chapterTo,
+        question_count: questions.length,
+        duration_minutes: m.durationMinutes || 10,
+        status: 'active'
+      })
+      .select('id')
+      .single();
+    if (createError) throw new Error('Free Test record नहीं बन पाया: ' + createError.message);
+    const { error: syncError } = await supabaseClient.rpc('sync_ganit_test_questions', {
+      p_test_id: Number(created.id),
+      p_question_ids: questions.map(q => Number(q.id))
+    });
+    if (syncError) throw new Error('Free Test के प्रश्न save नहीं हुए: ' + syncError.message);
+    return Number(created.id);
+  }
+
   // सबसे पहले existing test खोजें.
   // इससे एक ही Course/Chapter/Daily test के लिए हर बार नया test_id नहीं बनेगा.
   const { data: existing, error: findError } = await supabaseClient
@@ -303,6 +338,8 @@ function getAttemptLockKey() {
 }
 
 async function ensureTestIsUnlocked(testId) {
+  // Free Test को असीमित बार देने की अनुमति है। हर बार नया test_id बनता है।
+  if (currentTestMeta && currentTestMeta.testType === 'chapter_practice') return true;
   const localKey = getAttemptLockKey();
   if (localStorage.getItem(localKey) === 'submitted') {
     throw new Error('🔒 आप यह टेस्ट पहले ही दे चुके हैं। इसे दोबारा नहीं दिया जा सकता।');
@@ -403,7 +440,9 @@ async function submitTest(testBoxId, messageBoxId) {
 
     // Second protection layer: after a successful submit, lock this logical test
     // immediately in the same browser as well.
-    localStorage.setItem(getAttemptLockKey(), 'submitted');
+    if (!currentTestMeta || currentTestMeta.testType !== 'chapter_practice') {
+      localStorage.setItem(getAttemptLockKey(), 'submitted');
+    }
 
     // Result उसी visible test box में दिखाएँ,
     // ताकि hidden setup section के कारण Success message गायब न हो।
@@ -414,7 +453,6 @@ async function submitTest(testBoxId, messageBoxId) {
         सही उत्तर: <b>${r.correct}/${r.total}</b><br>
         गलत उत्तर: <b>${r.wrong}</b><br>
         बिना उत्तर: <b>${r.unattempted}</b><br>
-        प्रतिशत: <b>${r.percentage}%</b><br><br>
         <small>✓ Result Supabase में save हो गया है।</small><br><br>
         <button class="primary-btn" onclick="location.href='test-types.html'">
           टेस्ट पेज पर जाएँ
@@ -552,7 +590,7 @@ function setupChapterTest() {
     }
 
     try {
-      questions = (await loadQuestions(classLevel, chapter)).slice(0,10);
+      questions = pickRandomQuestions(await loadQuestions(classLevel, chapter), 10);
 
       if (questions.length < 10) {
         throw new Error(`इस अध्याय में अभी ${questions.length} Questions हैं। 10 Questions उपलब्ध होने चाहिए।`);

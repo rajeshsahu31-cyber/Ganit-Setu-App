@@ -76,14 +76,13 @@ function renderTopThree(data){
   el.innerHTML=data.slice(0,3).map((r,index)=>{
     const rank=Number(r.rank_no)||index+1;
     const medal=rank===1?'🥇':rank===2?'🥈':'🥉';
-    const percentage=Number(r.percentage||0).toFixed(1);
     return `<div class="champion-card rank-${rank}${rank===1?' first':''}">
       <div class="medal">${medal}</div>
       <div class="champion-photo">${homePhotoHtml(r)}</div>
       <h3>${escapeHomeHtml(r.full_name||'विद्यार्थी')}</h3>
       <small>${escapeHomeHtml(r.student_code||'')}</small>
       <small>🏫 ${escapeHomeHtml(r.school_name||'विद्यालय —')}</small>
-      <div class="champion-score">${escapeHomeHtml(r.score??0)}/${escapeHomeHtml(r.total_marks??0)} • ${percentage}%</div>
+      <div class="champion-score">${escapeHomeHtml(r.score??0)} अंक</div>
     </div>`;
   }).join('');
 }
@@ -106,7 +105,6 @@ function renderTopTen(data){
   }
 
   const cards=rows.map(r=>{
-    const percentage=Number(r.percentage||0).toFixed(1);
     const timeSeconds=timeValue(r);
     const timeText=Number.isFinite(timeSeconds) && timeSeconds < 999999999 ? formatHomeDuration(timeSeconds) : '—';
     const classText=r.class_level ? `कक्षा ${escapeHomeHtml(r.class_level)}` : 'कक्षा —';
@@ -118,7 +116,7 @@ function renderTopTen(data){
         <b>${escapeHomeHtml(r.full_name||'विद्यार्थी')}</b>
         <small>🏫 ${escapeHomeHtml(r.school_name||'विद्यालय —')}</small>
         <small>📚 ${classText}</small>
-        <div class="winner-score">🎯 ${escapeHomeHtml(r.score??0)}/${escapeHomeHtml(r.total_marks??0)} • ${percentage}%</div>
+        <div class="winner-score">🎯 ${escapeHomeHtml(r.score??0)} अंक</div>
         <small>⏱️ ${escapeHomeHtml(timeText)}</small>
         <small>📝 ${escapeHomeHtml(testText)}</small>
       </div>
@@ -241,55 +239,15 @@ function buildCombinedCourseLeaderboard(testRows){
 }
 
 async function loadHomeLeaderboard(){
-  setHomeLeaderboardMessage('लीडरबोर्ड लोड हो रहा है...');
+  setHomeLeaderboardMessage('Free Test की रैंकिंग लोड हो रही है...');
   const classLevel=await getHomeStudentClass();
-
-  if(classLevel!==9&&classLevel!==10){
-    setHomeLeaderboardMessage('<b>Student की Class जानकारी नहीं मिली।</b>');
-    return;
-  }
-
-  const {data:tests,error:testsError}=await supabaseClient.rpc('get_ganit_leaderboard_tests',{p_class_level:classLevel});
-  if(testsError){
-    console.error(testsError);
-    setHomeLeaderboardMessage(`<b>Leaderboard load नहीं हुआ:</b> ${escapeHomeHtml(testsError.message)}`);
-    return;
-  }
-
-  const courseTests=(tests||[]).filter(t=>String(t.test_type||'').toLowerCase()==='course_progress');
-  if(!courseTests.length){
-    setHomeLeaderboardMessage('<b>अभी मुख्य प्रगति टेस्ट का कोई Result उपलब्ध नहीं है।</b>');
-    return;
-  }
-
-  const collected=[];
-  for(const test of courseTests){
-    const {data,error}=await supabaseClient.rpc('get_ganit_leaderboard',{
-      p_class_level:classLevel,p_test_id:Number(test.test_id)
-    });
-    if(error){ console.error('Course leaderboard error:',error); continue; }
-    for(const row of (data||[])) collected.push({test,row});
-  }
-
-  const selectedData=buildCombinedCourseLeaderboard(collected);
-  if(!selectedData.length){
-    setHomeLeaderboardMessage('<b>अभी मुख्य प्रगति टेस्ट का कोई Result उपलब्ध नहीं है।</b>');
-    return;
-  }
-
-  homeWinnerData=selectedData.slice(0,10);
-  setHomeDateFromResults(homeWinnerData);
-  renderTopThree(homeWinnerData);
-  renderTopTen(homeWinnerData);
-  updateMyRank(homeWinnerData);
-  startAutoScroll();
-
-  try{
-    homeWinnerData=await addHomeProfilePhotos(homeWinnerData);
-    renderTopThree(homeWinnerData);
-    renderTopTen(homeWinnerData);
-    updateMyRank(homeWinnerData);
-  }catch(e){ console.error('Home photo enhancement error:',e); }
+  if(classLevel!==9&&classLevel!==10){setHomeLeaderboardMessage('<b>Student की Class जानकारी नहीं मिली।</b>');return;}
+  const {data,error}=await supabaseClient.rpc('get_ganit_free_test_leaderboard',{p_class_level:classLevel,p_school_name:null});
+  if(error){console.error(error);setHomeLeaderboardMessage(`<b>Leaderboard load नहीं हुआ:</b> ${escapeHomeHtml(error.message)}`);return;}
+  if(!data||!data.length){setHomeLeaderboardMessage('<b>अभी Free Test का कोई Result उपलब्ध नहीं है।</b>');return;}
+  homeWinnerData=await addHomeProfilePhotos(data.slice(0,10));
+  setHomeDateFromResults();
+  renderTopThree(homeWinnerData);renderTopTen(homeWinnerData);updateMyRank(homeWinnerData);startAutoScroll();
 }
 
 document.addEventListener('DOMContentLoaded',loadHomeLeaderboard);
