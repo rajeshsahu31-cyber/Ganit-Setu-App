@@ -36,3 +36,67 @@ body{background:#f3f6fc;color:#17233d}
 .lb-my-rank-label{font-size:13px;font-weight:800;color:#244d89}
 .lb-my-overall-rank strong{font-size:30px;line-height:1.2;color:#173b70}
 .lb-my-overall-rank small{font-size:12px;color:#53657f}
+
+/* Compact two-column leaderboard: keep both Top 10 lists visible together */
+.leaderboard-page{width:min(1120px,96%);margin:12px auto 82px}
+.lb-hero{padding:13px 20px;border-radius:16px}
+.lb-hero h1{font-size:22px;margin:3px 0 4px}
+.lb-hero p{font-size:12px;line-height:1.35}
+.lb-kicker{font-size:10px}
+.lb-section{margin-top:10px;padding:12px 14px;border-radius:15px}
+.lb-section-heading{font-size:15px;margin:0 0 9px;gap:7px}
+.lb-section-heading .lb-heading-icon{width:27px;height:27px;border-radius:8px;font-size:14px}
+.lb-podium{gap:8px;margin-top:4px}
+.lb-podium-card{padding:8px 6px 7px;border-radius:11px}
+.lb-podium-card.rank-1{padding-top:11px}
+.lb-podium-medal{font-size:21px;margin-bottom:3px}
+.lb-podium-place{font-size:9px;margin-bottom:3px}
+.lb-podium-name{font-size:11px;line-height:1.2}
+.lb-podium-id{font-size:9px;margin-top:2px}
+.lb-podium-score{font-size:10px;margin-top:5px;padding:4px 7px}
+.lb-my-overall-rank{margin:8px 0 0;padding:7px 10px;gap:2px;border-radius:11px}
+.lb-my-rank-label{font-size:10px}
+.lb-my-overall-rank strong{font-size:20px}
+.lb-my-overall-rank small{font-size:9px}
+.lb-ranking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.lb-ranking-panel{min-width:0;margin-top:10px;padding:10px 11px}
+.lb-ranking-panel .lb-section-heading{font-size:13px;white-space:nowrap}
+.lb-ranking-panel .lb-heading-icon{width:24px;height:24px;flex:0 0 24px}
+.lb-list{gap:4px}
+.lb-row{grid-template-columns:25px minmax(0,1fr) auto;gap:5px;padding:5px 6px;border-radius:8px}
+.lb-rank{width:23px;height:23px;border-radius:7px;font-size:10px}
+.lb-student-name{font-size:10px;line-height:1.15}
+.lb-student-id{font-size:8px;margin-top:1px}
+.lb-score{font-size:9px;padding:4px 5px;border-radius:7px}
+.lb-empty{padding:10px;font-size:11px}
+@media(max-width:600px){
+ .leaderboard-page{width:96%;margin:8px auto 76px}
+ .lb-hero{padding:11px 13px;border-radius:13px}
+ .lb-hero h1{font-size:19px}
+ .lb-hero p{font-size:10px;max-width:88%}
+ .lb-hero:after{font-size:38px;right:9px;top:8px}
+ .lb-section{padding:9px 8px;margin-top:8px;border-radius:12px}
+ .lb-section-heading{font-size:12px;margin-bottom:7px}
+ .lb-podium{gap:5px}
+ .lb-podium-card{padding:7px 3px 6px}
+ .lb-podium-card.rank-1{padding-top:9px}
+ .lb-podium-medal{font-size:18px}
+ .lb-podium-place{font-size:8px}
+ .lb-podium-name{font-size:9px}
+ .lb-podium-id{font-size:8px}
+ .lb-podium-score{font-size:9px;padding:3px 5px;margin-top:4px}
+ .lb-my-overall-rank{margin-top:6px;padding:6px 7px}
+ .lb-my-rank-label{font-size:9px}
+ .lb-my-overall-rank strong{font-size:18px}
+ .lb-my-overall-rank small{font-size:8px}
+ .lb-ranking-grid{gap:6px}
+ .lb-ranking-panel{padding:8px 5px;margin-top:7px}
+ .lb-ranking-panel .lb-section-heading{font-size:10px;gap:4px;white-space:normal;line-height:1.15}
+ .lb-ranking-panel .lb-heading-icon{width:20px;height:20px;flex-basis:20px;font-size:11px}
+ .lb-row{grid-template-columns:20px minmax(0,1fr) auto;gap:3px;padding:4px 3px;border-radius:6px}
+ .lb-rank{width:19px;height:19px;font-size:8px;border-radius:5px}
+ .lb-student-name{font-size:8.5px;line-height:1.1}
+ .lb-student-id{font-size:7px}
+ .lb-score{font-size:8px;padding:3px 4px}
+}
+@media(max-width:350px){.lb-ranking-grid{gap:4px}.lb-ranking-panel{padding-left:3px;padding-right:3px}.lb-student-name{font-size:8px}.lb-score{font-size:7px}}
