@@ -242,19 +242,75 @@ body{padding-bottom:76px}
 }
 
 
-/* Mobile chapter progress: keep chapter name fixed while metric columns scroll */
-@media (max-width: 700px) {
-  .chapter-table-wrap { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
-  .chapter-detail-table { display:table; width:max-content; min-width:850px; table-layout:auto; border-collapse:separate; border-spacing:0; white-space:nowrap; }
+/* Corrected mobile layout: independent student cards + sticky chapter column */
+@media (max-width:700px) {
+  /* Individual progress remains as readable student cards. */
+  .individual-progress-wrap { overflow:visible; border:0; border-radius:0; }
+  .individual-progress-table { width:100%; min-width:0; table-layout:fixed; border-collapse:separate; border-spacing:0 10px; white-space:normal; }
+  .individual-progress-table thead { display:none; }
+  .individual-progress-table tbody { display:block; width:100%; }
+  .individual-progress-table tbody tr {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px;
+    margin:0 0 12px; padding:10px 12px; border:1px solid var(--line);
+    border-radius:14px; background:#fff; box-shadow:0 1px 2px rgba(20,35,70,.03);
+  }
+  .individual-progress-table tbody td {
+    display:flex; min-width:0; align-items:center; justify-content:space-between;
+    gap:6px; padding:10px 2px; text-align:right; border:0;
+    border-bottom:1px solid #eef1f5; background:transparent;
+    white-space:normal; overflow-wrap:normal; word-break:normal;
+    font-size:12px; line-height:1.35;
+  }
+  .individual-progress-table tbody td::before {
+    content:attr(data-label); flex:0 1 43%; min-width:0; text-align:left;
+    color:var(--muted); font-size:11px; font-weight:600;
+  }
+  .individual-progress-table tbody td.student-identity {
+    grid-column:1/-1; display:block; text-align:left; padding:8px 2px 12px;
+    border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .individual-progress-table tbody td.student-identity::before { display:none; }
+  .individual-progress-table tbody td[data-label="नवीनतम"] { align-items:flex-start; }
+  .individual-progress-table tbody td[data-label="नवीनतम"] small {
+    display:inline-block; flex:0 0 auto; white-space:nowrap; font-size:10px;
+  }
+  .individual-progress-table tbody td:last-child { border-bottom:0; }
+  .individual-progress-table td[colspan] { grid-column:1/-1; display:block; text-align:center; padding:14px 4px; }
+  .individual-progress-table td[colspan]::before { display:none; }
+
+  /* Chapter report is a real horizontal table. Chapter name stays pinned. */
+  .chapter-table-wrap {
+    display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden;
+    border:1px solid var(--line); border-radius:10px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+  }
+  .chapter-detail-table {
+    display:table; width:max-content; min-width:850px; table-layout:auto;
+    border-collapse:separate; border-spacing:0; white-space:nowrap;
+  }
   .chapter-detail-table thead { display:table-header-group; }
   .chapter-detail-table tbody { display:table-row-group; width:auto; }
-  .chapter-detail-table tr { display:table-row; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
-  .chapter-detail-table th,.chapter-detail-table td { display:table-cell; min-width:72px; padding:10px 9px; font-size:11px; line-height:1.35; text-align:center; white-space:nowrap; overflow-wrap:normal; border-bottom:1px solid #edf0f5; background:#fff; }
-  .chapter-detail-table th { position:sticky; top:0; z-index:3; background:#f7f9fd; }
-  .chapter-detail-table th:first-child,.chapter-detail-table td.chapter-name-cell { position:sticky; left:0; min-width:155px; width:155px; max-width:155px; text-align:left; white-space:normal; overflow-wrap:anywhere; background:#fff; z-index:2; box-shadow:3px 0 5px rgba(25,40,70,.07); }
+  .chapter-detail-table tr {
+    display:table-row; margin:0; padding:0; border:0; border-radius:0;
+    background:transparent; box-shadow:none;
+  }
+  .chapter-detail-table th,
+  .chapter-detail-table td {
+    display:table-cell; min-width:70px; padding:9px 9px; font-size:11px;
+    line-height:1.35; text-align:center; white-space:nowrap; overflow-wrap:normal;
+    border:0; border-bottom:1px solid #edf0f5; background:#fff;
+  }
+  .chapter-detail-table th {
+    position:sticky; top:0; z-index:3; background:#f7f9fd;
+  }
+  .chapter-detail-table th:first-child,
+  .chapter-detail-table td.chapter-name-cell {
+    position:sticky; left:0; min-width:155px; width:155px; max-width:155px;
+    text-align:left; white-space:normal; overflow-wrap:anywhere;
+    background:#fff; z-index:2; box-shadow:3px 0 5px rgba(25,40,70,.07);
+  }
   .chapter-detail-table th:first-child { z-index:4; background:#f7f9fd; }
   .chapter-detail-table td.chapter-name-cell { font-weight:700; font-size:12px; }
-  .chapter-detail-table td.chapter-name-cell::before,.chapter-detail-table td[data-label]::before { display:none; content:none; }
+  .chapter-detail-table td::before { display:none !important; content:none !important; }
   .chapter-detail-table td[colspan] { display:table-cell; text-align:center; white-space:normal; }
-  .chapter-table-help { font-size:10px; line-height:1.5; }
 }
