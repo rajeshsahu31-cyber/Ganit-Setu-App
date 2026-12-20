@@ -331,6 +331,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     ).textContent =
       class10Average.toFixed(1) + '%';
 
+    // Compact, responsive class-performance chart.
+    document.getElementById('class9AverageLabel').textContent =
+      class9Average.toFixed(1) + '%';
+    document.getElementById('class10AverageLabel').textContent =
+      class10Average.toFixed(1) + '%';
+    document.getElementById('class9Bar').style.width =
+      Math.max(0, Math.min(100, class9Average)) + '%';
+    document.getElementById('class10Bar').style.width =
+      Math.max(0, Math.min(100, class10Average)) + '%';
+
 
     document.getElementById(
       'class9Tests'
