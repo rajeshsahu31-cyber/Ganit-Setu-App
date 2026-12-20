@@ -124,3 +124,18 @@
  .compact-student-list .student-row span:first-child{font-size:10px}
  .compact-student-list .student-row .status{margin-top:4px}
 }
+
+
+/* Compact teacher welcome panel above the student list */
+.teacher-welcome-compact{padding:15px 19px;min-height:0;border-radius:16px;margin-bottom:12px}
+.teacher-welcome-compact h1{font-size:22px;margin:2px 0 5px}
+.teacher-welcome-compact p{font-size:13px;margin:3px 0;line-height:1.4}
+.teacher-welcome-compact .eyebrow{font-size:10px;letter-spacing:1.5px}
+.teacher-welcome-compact .brand-badge{width:62px;height:62px;font-size:20px}
+.teacher-welcome-compact .brand-badge small{font-size:10px}
+@media(max-width:700px){
+ .teacher-welcome-compact{padding:12px 14px}
+ .teacher-welcome-compact h1{font-size:19px}
+ .teacher-welcome-compact .brand-badge{width:48px;height:48px;font-size:17px}
+ .teacher-welcome-compact .brand-badge small{font-size:9px}
+}
