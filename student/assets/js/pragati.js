@@ -16,7 +16,7 @@
     $('totalTests').textContent=rows.length;$('totalBestScore').textContent=totalBest;$('chaptersAttempted').textContent=chapters.filter(x=>x.attempted).length;
     $('chapterList').innerHTML=chapters.map(x=>{
       const score=x.attempted?x.best:0, width=Math.max(0,Math.min(100,score*10));
-      return `<div class="chapter-row ${x.attempted?'':'not-attempted'}"><span class="chapter-name">अध्याय ${x.chapter}</span><div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div><span class="chapter-score">${x.attempted?`${score} / 10`:'—'}</span></div>`;
+      return `<div class="chapter-row ${x.attempted?'':'not-attempted'}"><span class="chapter-meta"><b class="chapter-name">अध्याय ${x.chapter}</b><small class="chapter-attempts">${x.attempts} प्रयास</small></span><div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div><span class="chapter-score">${x.attempted?`${score} / 10`:'—'}</span></div>`;
     }).join('');
     const recent=rows.slice().sort((a,b)=>new Date(b.submitted_at||0)-new Date(a.submitted_at||0)).slice(0,8);
     $('attemptHistory').innerHTML=recent.length?recent.map(r=>{
@@ -46,5 +46,13 @@
       catch(e){console.error(e);showError('अध्ययन-अभ्यास का रिकॉर्ड लोड नहीं हुआ: '+e.message);}
     }
   }
-  document.addEventListener('DOMContentLoaded',load);
+  function bindProgressTabs(){
+    const tabs=[...document.querySelectorAll('[data-progress-tab]')];
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      const key=tab.dataset.progressTab;
+      tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));
+      document.querySelectorAll('.progress-panel').forEach(panel=>{panel.hidden=panel.id!==`panel-${key}`;});
+    }));
+  }
+  document.addEventListener('DOMContentLoaded',()=>{bindProgressTabs();load();});
 })();
