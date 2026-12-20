@@ -320,17 +320,6 @@ document.addEventListener('DOMContentLoaded', async () => {
        Show Class Data
     ===================================== */
 
-    document.getElementById(
-      'class9Average'
-    ).textContent =
-      class9Average.toFixed(1) + '%';
-
-
-    document.getElementById(
-      'class10Average'
-    ).textContent =
-      class10Average.toFixed(1) + '%';
-
     // Compact, responsive class-performance chart.
     document.getElementById('class9AverageLabel').textContent =
       class9Average.toFixed(1) + '%';
