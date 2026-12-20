@@ -32,31 +32,9 @@
 
 <main class="page">
 
-<!-- School Students: compact, always visible at top -->
-<section class="panel compact school-students-home">
-  <div class="section-head">
-    <div>
-      <h2>👨‍🎓 आपके विद्यालय के विद्यार्थी</h2>
-      <p class="muted">कक्षा 9वीं और 10वीं की सूची</p>
-    </div>
-    <input class="search" id="studentSearch" placeholder="विद्यार्थी खोजें..." oninput="filterStudents()">
-  </div>
-  <div class="school-student-columns">
-    <section class="school-class-box">
-      <h3>📘 कक्षा 9वीं <span class="student-count" id="class9Count">0</span></h3>
-      <div id="class9List" class="compact-student-list"></div>
-    </section>
-    <section class="school-class-box">
-      <h3>📕 कक्षा 10वीं <span class="student-count" id="class10Count">0</span></h3>
-      <div id="class10List" class="compact-student-list"></div>
-    </section>
-  </div>
-</section>
-
-
 <!-- Welcome -->
 
-<section class="welcome-card">
+<section class="welcome-card teacher-welcome-compact">
 
   <div>
 
@@ -81,6 +59,29 @@
     <small>गणित सेतु</small>
   </div>
 
+</section>
+
+
+
+<!-- School Students: compact, always visible at top -->
+<section class="panel compact school-students-home">
+  <div class="section-head">
+    <div>
+      <h2>👨‍🎓 आपके विद्यालय के विद्यार्थी</h2>
+      <p class="muted">कक्षा 9वीं और 10वीं की सूची</p>
+    </div>
+    <input class="search" id="studentSearch" placeholder="विद्यार्थी खोजें..." oninput="filterStudents()">
+  </div>
+  <div class="school-student-columns">
+    <section class="school-class-box">
+      <h3>📘 कक्षा 9वीं <span class="student-count" id="class9Count">0</span></h3>
+      <div id="class9List" class="compact-student-list"></div>
+    </section>
+    <section class="school-class-box">
+      <h3>📕 कक्षा 10वीं <span class="student-count" id="class10Count">0</span></h3>
+      <div id="class10List" class="compact-student-list"></div>
+    </section>
+  </div>
 </section>
 
 
