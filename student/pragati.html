@@ -42,8 +42,21 @@
           <div class="stat-card"><span class="stat-icon">📚</span><b id="chaptersAttempted">—</b><small>अभ्यास किए अध्याय</small></div>
         </section>
       </section>
-      <section class="card"><div class="card-head"><h2>📚 अध्यायवार सर्वश्रेष्ठ अंक</h2><span class="pill">अधिकतम 10 अंक / अध्याय</span></div><p class="hint">हर अध्याय का Best Score और टेस्ट प्रयासों की संख्या।</p><div id="chapterList" class="chapter-list"><div class="loading">प्रगति लोड हो रही है…</div></div></section>
-      <section class="card"><div class="card-head"><h2>🕘 हाल के Free Test प्रयास</h2></div><div id="attemptHistory" class="attempt-list"><div class="loading">रिकॉर्ड लोड हो रहा है…</div></div></section>
+      <section class="card free-detail-card">
+        <nav class="free-detail-tabs" role="tablist" aria-label="Free Test विवरण">
+          <button type="button" class="free-detail-tab" id="tab-chapters" role="tab" aria-controls="panel-chapters" aria-selected="true" data-free-detail-tab="chapters">📚 अध्यायवार अंक</button>
+          <button type="button" class="free-detail-tab" id="tab-attempts" role="tab" aria-controls="panel-attempts" aria-selected="false" data-free-detail-tab="attempts">🕘 हाल के प्रयास</button>
+        </nav>
+        <section class="free-detail-panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters">
+          <div class="card-head"><h2>📚 अध्यायवार सर्वश्रेष्ठ अंक</h2><span class="pill">अधिकतम 10 अंक / अध्याय</span></div>
+          <p class="hint">हर अध्याय का Best Score और टेस्ट प्रयासों की संख्या।</p>
+          <div id="chapterList" class="chapter-list"><div class="loading">प्रगति लोड हो रही है…</div></div>
+        </section>
+        <section class="free-detail-panel" id="panel-attempts" role="tabpanel" aria-labelledby="tab-attempts" hidden>
+          <div class="card-head"><h2>🕘 हाल के Free Test प्रयास</h2></div>
+          <div id="attemptHistory" class="attempt-list"><div class="loading">रिकॉर्ड लोड हो रहा है…</div></div>
+        </section>
+      </section>
     </section>
 
     <section class="progress-panel" id="panel-papers" role="tabpanel" aria-labelledby="tab-papers" hidden>
