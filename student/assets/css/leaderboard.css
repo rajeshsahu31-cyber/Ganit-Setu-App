@@ -29,3 +29,10 @@ body{background:#f3f6fc;color:#17233d}
 .lb-empty{padding:20px;text-align:center;color:#6c7890;background:#f8faff;border:1px dashed #d7e0ef;border-radius:14px;font-size:14px}
 .lb-error{padding:14px;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;color:#9f1239;line-height:1.5}
 @media(max-width:600px){.leaderboard-page{width:92%;margin-top:14px}.lb-hero{padding:20px 18px;border-radius:18px}.lb-hero h1{font-size:23px}.lb-hero:after{right:12px;font-size:52px}.lb-section{padding:15px 12px;border-radius:17px;margin-top:15px}.lb-section-heading{font-size:16px;margin-bottom:13px}.lb-podium{gap:7px}.lb-podium-card{padding:12px 5px 11px;border-radius:13px}.lb-podium-card.rank-1{padding-top:17px}.lb-podium-medal{font-size:24px}.lb-podium-name{font-size:11px}.lb-podium-id{font-size:10px}.lb-podium-score{font-size:10px;padding:5px 7px}.lb-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 9px}.lb-rank{width:30px;height:30px}.lb-student-name{font-size:12px}.lb-student-id{font-size:10px}.lb-score{font-size:11px;padding:6px 7px}}
+
+
+/* Current student's overall position across all schools in their own class */
+.lb-my-overall-rank{margin:16px 0 2px;padding:16px 18px;border:1px solid #c9d9f4;border-radius:16px;background:linear-gradient(135deg,#edf5ff,#f7fbff);display:flex;flex-direction:column;gap:5px;text-align:center}
+.lb-my-rank-label{font-size:13px;font-weight:800;color:#244d89}
+.lb-my-overall-rank strong{font-size:30px;line-height:1.2;color:#173b70}
+.lb-my-overall-rank small{font-size:12px;color:#53657f}
