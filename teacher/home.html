@@ -86,6 +86,31 @@
 
 
 
+<!-- Individual Student Progress -->
+<section class="panel compact individual-progress-panel">
+  <div class="section-head">
+    <div>
+      <h2>📈 विद्यार्थियों की व्यक्तिगत प्रगति</h2>
+      <p class="muted">हर विद्यार्थी के टेस्ट और अंकों की वास्तविक स्थिति</p>
+    </div>
+    <span class="progress-updated" id="progressUpdated">डेटा लोड हो रहा है...</span>
+  </div>
+  <div class="progress-class-tabs" role="tablist" aria-label="कक्षा चुनें">
+    <button type="button" class="progress-tab active" data-class="9" role="tab" aria-selected="true">📘 कक्षा 9वीं</button>
+    <button type="button" class="progress-tab" data-class="10" role="tab" aria-selected="false">📕 कक्षा 10वीं</button>
+  </div>
+  <div class="individual-progress-wrap">
+    <table class="individual-progress-table">
+      <thead><tr>
+        <th>विद्यार्थी</th><th>आज टेस्ट</th><th>कुल टेस्ट</th><th>औसत</th><th>सर्वश्रेष्ठ</th><th>नवीनतम</th><th>सुधार</th><th>सही उत्तर</th><th>7 दिन सक्रिय</th>
+      </tr></thead>
+      <tbody id="individualProgressBody"><tr><td colspan="9" class="progress-loading">विद्यार्थियों की प्रगति लोड हो रही है...</td></tr></tbody>
+    </table>
+  </div>
+  <p class="progress-footnote">औसत और सही उत्तर प्रतिशत सभी जमा किए गए टेस्ट प्रयासों पर आधारित हैं। सुधार = पहले प्रयास से नवीनतम प्रयास के प्रतिशत का अंतर।</p>
+</section>
+
+
 <!-- School Live Summary -->
 
 <section class="school-card">
@@ -319,6 +344,7 @@
 
 <script src="assets/js/app.js"></script>
 <script src="assets/js/students.js"></script>
+<script src="assets/js/individual-progress.js"></script>
 
 
 </body>
