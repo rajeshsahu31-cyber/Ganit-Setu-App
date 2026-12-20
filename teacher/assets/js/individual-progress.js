@@ -40,6 +40,7 @@
       const average = percentages.reduce((x,y)=>x+y,0)/a.length;
       const best = Math.max(...percentages);
       const latest = a[a.length-1];
+      const first = a[0];
       const previous = a.length > 1 ? a[a.length - 2] : latest;
       const improvement = num(latest.percentage)-num(previous.percentage);
       const todayKey = localDateKey(new Date());
@@ -55,10 +56,10 @@
       const bestScore = `${best.toFixed(1)}%`;
       const averageScore = `${(average/10).toFixed(1)} / 10`;
       return `<tr>
-        <td><span class="progress-student-name">${safe(student.full_name)}</span><span class="progress-student-id">${safe(student.student_id)}</span></td>
-        <td>${todayCount}</td><td>${a.length}</td><td class="progress-neutral">${averageScore}</td>
-        <td class="progress-good">${bestScore}</td><td>${lastScore} <small>(${pct(latest.percentage)})</small></td>
-        <td class="${improvementClass}">${improvementText}</td><td>${pct(correctRate)}</td><td>${activeDays}/7 दिन</td>
+        <td class="student-identity"><span class="progress-student-name">${safe(student.full_name)}</span><span class="progress-student-id">${safe(student.student_id)}</span></td>
+        <td data-label="आज टेस्ट">${todayCount}</td><td data-label="कुल टेस्ट">${a.length}</td><td data-label="औसत" class="progress-neutral">${averageScore}</td>
+        <td data-label="सर्वश्रेष्ठ" class="progress-good">${bestScore}</td><td data-label="नवीनतम">${lastScore} <small>(${pct(latest.percentage)})</small></td>
+        <td data-label="सुधार" class="${improvementClass}">${improvementText}</td><td data-label="सही उत्तर">${pct(correctRate)}</td><td data-label="7 दिन सक्रिय">${activeDays}/7 दिन</td>
       </tr>`;
     }).join('');
   }

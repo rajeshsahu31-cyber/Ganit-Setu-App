@@ -71,15 +71,15 @@
         const improve = row.improvement === null || row.improvement === undefined
           ? '—' : `${Number(row.improvement) > 0 ? '+' : ''}${Number(row.improvement).toFixed(2)}`;
         return `<tr>
-          <td class="chapter-name-cell">${safe(row.chapter_name)}</td>
-          <td>${Number(row.test_count || 0)}</td>
-          <td>${display(row.average_score)}</td>
-          <td>${display(row.best_score)}</td>
-          <td>${display(row.latest_score)}</td>
-          <td>${improve}</td>
-          <td>${Number(row.total_questions || 0)}</td>
-          <td>${display(row.correct_percentage, '%')}</td>
-          <td><span class="${performanceClass(status)}">${safe(status)}</span></td>
+          <td class="chapter-name-cell" data-label="अध्याय">${safe(row.chapter_name)}</td>
+          <td data-label="टेस्ट">${Number(row.test_count || 0)}</td>
+          <td data-label="औसत">${display(row.average_score)}</td>
+          <td data-label="बेस्ट">${display(row.best_score)}</td>
+          <td data-label="नवीनतम">${display(row.latest_score)}</td>
+          <td data-label="सुधार">${improve}</td>
+          <td data-label="प्रश्न">${Number(row.total_questions || 0)}</td>
+          <td data-label="सही %">${display(row.correct_percentage, '%')}</td>
+          <td data-label="प्रदर्शन"><span class="${performanceClass(status)}">${safe(status)}</span></td>
         </tr>`;
       }).join('');
 
@@ -97,7 +97,7 @@
             <tbody>${tableRows || '<tr><td colspan="9">कोई रिपोर्ट उपलब्ध नहीं है।</td></tr>'}</tbody>
           </table>
         </div>
-        <p class="chapter-table-help">केवल सबमिट किए गए Chapter Practice / Free Test शामिल हैं। औसत, बेस्ट और नवीनतम अंक 10 में से हैं। सुधार = पहले प्रयास से नवीनतम प्रयास का अंतर। सही % = सभी प्रयासों में सही उत्तरों का प्रतिशत।</p>`;
+        <p class="chapter-table-help">केवल सबमिट किए गए Chapter Practice / Free Test शामिल हैं। औसत, बेस्ट और नवीनतम अंक 10 में से हैं। सुधार = नवीनतम टेस्ट और उससे ठीक पहले वाले टेस्ट के अंकों का अंतर। सही % = सभी प्रयासों में सही उत्तरों का प्रतिशत।</p>`;
     } catch (error) {
       if (thisRequest !== requestNo) return;
       console.error('Chapter Progress RPC Error:', error);
