@@ -1,0 +1,242 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,'Noto Sans Devanagari',sans-serif}a{text-decoration:none;color:inherit}
+:root{--blue:#2155c7;--dark:#14213d;--line:#dfe5ef;--muted:#687489;--soft:#eef3ff}
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#eef3ff,#fff)}
+.auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 15px 40px #1b2a5015}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:25px}.logo-mark,.logo-small,.brand-badge{background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;border-radius:16px}.logo-mark{width:58px;height:58px;font-size:22px}.brand h1{margin:0;font-size:27px}.brand p{margin:4px 0;color:var(--muted)}
+.form-box h2{margin-bottom:4px}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:16px 0 7px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:16px}.primary-btn,.outline-btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;font-size:16px;font-weight:700;text-align:center;cursor:pointer}.primary-btn{background:var(--blue);color:#fff;margin-top:20px}.outline-btn{background:#fff;border:1px solid var(--blue);color:var(--blue)}.demo-note{font-size:12px;color:#8993a5;text-align:center;margin-top:18px}
+.topbar,.simple-header{min-height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}.brand-inline{display:flex;align-items:center;gap:9px}.logo-small{width:34px;height:34px;border-radius:10px}.tag{font-size:12px;background:var(--soft);color:var(--blue);padding:5px 8px;border-radius:8px}.simple-header a{color:var(--blue);font-weight:700}.mini-brand{font-weight:800}
+.page{width:min(1050px,92%);margin:28px auto}.narrow{width:min(700px,92%)}.welcome-card{background:linear-gradient(120deg,#eaf0ff,#fff);border:1px solid #dce5ff;border-radius:22px;padding:30px;display:flex;justify-content:space-between;align-items:center}.welcome-card h1{margin:4px 0 10px;font-size:30px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:700}.brand-badge{width:115px;height:115px;text-align:center;font-size:30px;flex-shrink:0}.brand-badge small{font-size:13px}
+.school-card{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:16px 0}.school-card div,.summary-row div,.progress-cards div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.school-card span,.school-card small{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.home-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.action-card,.type-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:.2s}.action-card:hover,.type-card:hover{transform:translateY(-3px);border-color:#aebff0}.action-card span,.type-card span{font-size:35px}.action-card h2,.type-card h2{margin:14px 0 8px}.action-card p,.type-card p{margin:0;color:var(--muted);line-height:1.5}.highlight{background:linear-gradient(145deg,#fff,#eef3ff)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}.compact{margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.section-head h1,.section-head h2{margin:0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat{border:1px solid var(--line);border-radius:15px;padding:18px}.stat span{font-size:25px}.stat b{display:block;font-size:25px;margin-top:7px}.stat small{color:var(--muted)}
+.search{width:min(280px,100%)}.table-wrap{margin-top:20px}.table-head,.student-row,.result-row{display:grid;gap:12px;padding:15px 8px;border-bottom:1px solid var(--line);align-items:center}.table-head{background:#f7f9fd;font-weight:700}.student-table,.student-row{grid-template-columns:1fr 2fr 1fr 1fr}.result-table,.result-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr}.status{font-size:12px;background:#eaf8f1;color:#14734b;padding:6px 9px;border-radius:20px;width:max-content}.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.summary-row small{display:block;color:var(--muted)}.summary-row b{font-size:26px}
+.tet-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.type-card{text-align:center}.type-card b{display:block;color:var(--blue);margin-top:18px}.test-panel{min-height:450px}.test-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px}.question-box{font-size:22px;line-height:1.6;font-weight:700;background:#f7f9fd;border-radius:16px;padding:22px;margin:20px 0}.options{display:grid;gap:12px}.options button{padding:17px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:16px;cursor:pointer}.options button.selected{border-color:var(--blue);background:var(--soft);color:var(--blue);font-weight:700}.test-nav{display:flex;gap:12px;margin-top:24px}.test-nav>*{flex:1}.success-box{margin-top:20px;background:#ecf8f1;border:1px solid #b9e3ca;border-radius:14px;padding:16px;color:#12613f}
+.progress-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.progress-cards span{display:block;color:var(--muted);font-size:13px}.progress-cards b{font-size:28px}.mini-result{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.home-actions,.tet-grid{grid-template-columns:1fr}.school-card{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.summary-row,.progress-cards{grid-template-columns:1fr}.welcome-card{padding:22px}.brand-badge{width:75px;height:75px;font-size:22px}.student-table,.student-row{grid-template-columns:1fr 1.4fr 1fr}.student-table span:nth-child(4),.student-row span:nth-child(4){display:none}.result-table,.result-row{grid-template-columns:1.5fr 1fr 1fr}.result-table span:nth-child(4),.result-table span:nth-child(5),.result-row span:nth-child(4),.result-row span:nth-child(5){display:none}.test-meta{flex-wrap:wrap}.page{margin-top:18px}.topbar,.simple-header{padding:0 4%}}
+.auth-switch{text-align:center;color:var(--muted);margin:16px 0 0}.auth-switch a{color:var(--blue);font-weight:700}
+.set-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}.set-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;transition:.2s}.set-card:hover{transform:translateY(-3px);border-color:#aebff0}.set-card span{font-size:38px}.set-card h2{margin:14px 0 8px}.set-card p{margin:0;color:var(--muted);line-height:1.5}.set-card b{display:block;color:var(--blue);margin-top:18px}.result-entry{margin-top:24px;padding:20px;border:1px solid #dce5ff;border-radius:18px;background:linear-gradient(145deg,#fff,#f4f7ff);display:flex;align-items:center;justify-content:space-between;gap:18px}.result-entry>div{display:flex;align-items:center;gap:14px}.result-entry span{font-size:34px}.result-entry h2{margin:0 0 5px;font-size:20px}.result-entry p{margin:0;color:var(--muted)}.outline-inline{border:1px solid var(--blue);color:var(--blue);font-weight:700;padding:11px 15px;border-radius:10px;white-space:nowrap}.empty-results{text-align:center;padding:45px 15px;color:var(--muted)}.empty-results span{font-size:50px}.empty-results h2{color:var(--dark);margin-bottom:8px}
+@media(max-width:700px){.set-grid{grid-template-columns:1fr}.result-entry{align-items:flex-start;flex-direction:column}.outline-inline{width:100%;text-align:center}}
+
+
+/* =========================================
+   GANIT SETU CUSTOM APP POPUP
+========================================= */
+.ganit-popup-overlay{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(15,23,42,.52);
+  backdrop-filter:blur(3px);
+}
+.ganit-popup-overlay.show{display:flex}
+.ganit-popup-card{
+  width:min(420px,100%);
+  background:#fff;
+  border-radius:24px;
+  padding:26px 22px 20px;
+  box-shadow:0 24px 70px rgba(0,0,0,.25);
+  text-align:center;
+  animation:ganitPopupIn .18s ease-out;
+}
+.ganit-popup-icon{
+  width:58px;
+  height:58px;
+  margin:0 auto 14px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#eef3ff;
+  font-size:28px;
+}
+.ganit-popup-message{
+  color:#172033;
+  font-size:17px;
+  line-height:1.55;
+  white-space:pre-line;
+  margin:0 0 20px;
+}
+.ganit-popup-ok{
+  min-width:120px;
+  padding:12px 22px;
+  border:0;
+  border-radius:12px;
+  background:var(--blue,#2155c7);
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+@keyframes ganitPopupIn{
+  from{opacity:0;transform:scale(.94) translateY(8px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.uppercase-input{text-transform:uppercase}
+
+/* Daily Homework & Instructions */
+.action-card.homework-card{border-color:#b8d8c8;background:linear-gradient(145deg,#fff,#effaf4)}
+.action-card.instructions-card{border-color:#c7d2fa;background:linear-gradient(145deg,#fff,#f1f4ff)}
+.feature-page{width:min(1100px,94%);margin:24px auto 50px}
+.feature-hero{background:linear-gradient(120deg,#eaf0ff,#fff);border:1px solid #dce5ff;border-radius:18px;padding:22px;margin-bottom:18px}
+.feature-hero h1{margin:4px 0 8px;font-size:26px}.feature-hero p{margin:0;color:var(--muted);line-height:1.5}
+.feature-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feature-field label{margin:0 0 7px}.feature-field select,.feature-field input,.feature-field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit}
+.feature-field textarea{min-height:90px;resize:vertical}.feature-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.feature-btn{border:0;border-radius:11px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.feature-btn.secondary{background:#eef3ff;color:var(--blue);border:1px solid #d7e1ff}.feature-btn:disabled{opacity:.55;cursor:not-allowed}
+.feature-note{font-size:13px;color:var(--muted);line-height:1.5}.question-list,.people-list,.assignment-list{display:grid;gap:10px;margin-top:14px}
+.question-item,.person-item,.assignment-item{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;gap:12px;align-items:flex-start}
+.question-item input,.person-item input{width:auto;margin-top:4px}.question-item .qbody,.person-item .pbody{flex:1;line-height:1.5}.qmeta{font-size:12px;color:var(--muted);margin-bottom:5px}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#eef3ff;color:#2155c7;font-size:12px}
+.feature-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature-stat{background:#f7f9fd;border:1px solid var(--line);padding:14px;border-radius:12px}.feature-stat b{display:block;font-size:24px}.feature-stat small{color:var(--muted)}
+.feature-table{width:100%;border-collapse:collapse;margin-top:12px}.feature-table th,.feature-table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}.feature-table th{background:#f7f9fd}.status-select{padding:8px;border:1px solid var(--line);border-radius:8px}
+.empty-state{padding:22px;text-align:center;color:var(--muted);background:#f8faff;border-radius:12px}.back-link{color:var(--blue);font-weight:700;display:inline-block;margin-bottom:12px}
+@media(max-width:700px){.feature-grid{grid-template-columns:1fr}.feature-stats{grid-template-columns:1fr 1fr}.feature-panel{padding:15px}.feature-table{display:block;overflow-x:auto;white-space:nowrap}.feature-hero h1{font-size:22px}}
+
+
+/* Compact school student list on teacher home */
+.school-students-home{margin-bottom:16px;padding:16px}
+.school-students-home .section-head{margin-bottom:10px}
+.school-students-home .section-head h2{font-size:19px}
+.school-students-home .section-head p{margin:4px 0 0;font-size:13px}
+.school-student-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.school-class-box{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.school-class-box h3{font-size:15px;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between}
+.student-count{font-size:12px;background:#eef3ff;color:var(--blue);padding:3px 8px;border-radius:20px}
+.compact-student-list{display:grid;gap:5px}
+.compact-student-list .student-row{display:flex;justify-content:space-between;gap:8px;padding:8px 7px;border:1px solid #edf0f5;border-radius:8px;font-size:13px;text-decoration:none;color:inherit}
+.compact-student-list .student-row span:first-child{font-size:11px;color:var(--muted);white-space:nowrap}
+.compact-student-list .student-row span:nth-child(2){flex:1;min-width:0}
+.compact-student-list .student-row span:nth-child(3){display:none}
+.compact-student-list .student-row .status{font-size:10px;padding:3px 6px}
+.school-students-home .search{max-width:210px;padding:9px 10px}
+@media(max-width:700px){
+ .school-student-columns{grid-template-columns:1fr 1fr;gap:8px}
+ .school-students-home{padding:12px}
+ .school-students-home .section-head{align-items:flex-start;flex-direction:column}
+ .school-students-home .search{max-width:none;width:100%}
+ .school-class-box{padding:8px}
+ .compact-student-list .student-row{display:block;padding:7px;font-size:12px}
+ .compact-student-list .student-row span{display:block}
+ .compact-student-list .student-row span:first-child{font-size:10px}
+ .compact-student-list .student-row .status{margin-top:4px}
+}
+
+
+/* Compact teacher welcome panel above the student list */
+.teacher-welcome-compact{padding:15px 19px;min-height:0;border-radius:16px;margin-bottom:12px}
+.teacher-welcome-compact h1{font-size:22px;margin:2px 0 5px}
+.teacher-welcome-compact p{font-size:13px;margin:3px 0;line-height:1.4}
+.teacher-welcome-compact .eyebrow{font-size:10px;letter-spacing:1.5px}
+.teacher-welcome-compact .brand-badge{width:62px;height:62px;font-size:20px}
+.teacher-welcome-compact .brand-badge small{font-size:10px}
+@media(max-width:700px){
+ .teacher-welcome-compact{padding:12px 14px}
+ .teacher-welcome-compact h1{font-size:19px}
+ .teacher-welcome-compact .brand-badge{width:48px;height:48px;font-size:17px}
+ .teacher-welcome-compact .brand-badge small{font-size:9px}
+}
+
+
+/* Teacher portal bottom navigation */
+.teacher-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 18px rgba(20,35,70,.08)}
+.teacher-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:45px;text-decoration:none;color:var(--muted);border-radius:9px}
+.teacher-bottom-nav a span{font-size:19px;line-height:1.1}
+.teacher-bottom-nav a small{font-size:10px;font-weight:700}
+.teacher-bottom-nav a.active{color:var(--blue);background:#eef3ff}
+body{padding-bottom:76px}
+.daily-work-card{border-color:#c7d2fa;background:linear-gradient(145deg,#fff,#f1f4ff)}
+.daily-work-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.daily-work-option{display:flex;align-items:center;gap:13px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:inherit}
+.daily-work-option>span{font-size:30px}
+.daily-work-option div{flex:1;min-width:0}
+.daily-work-option h2{font-size:18px;margin:0 0 5px}
+.daily-work-option p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+.daily-work-option>b{font-size:12px;color:var(--blue);white-space:nowrap}
+@media(max-width:700px){.daily-work-options{grid-template-columns:1fr}.daily-work-option{padding:14px}.teacher-bottom-nav a small{font-size:9px}}
+
+
+/* Individual student progress on Teacher Home */
+.individual-progress-panel{overflow:hidden}
+.progress-class-tabs{display:flex;gap:8px;margin:16px 0 12px}
+.progress-tab{border:1px solid var(--line);background:#f7f9fd;color:var(--dark);padding:9px 16px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.progress-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.individual-progress-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.individual-progress-table{width:100%;min-width:900px;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.individual-progress-table th{background:#f2f5fb;color:#43516a;text-align:center;padding:11px 9px;font-size:11px;border-bottom:1px solid var(--line)}
+.individual-progress-table td{padding:12px 9px;text-align:center;border-bottom:1px solid #edf0f5;font-variant-numeric:tabular-nums}
+.individual-progress-table tbody tr:last-child td{border-bottom:0}
+.individual-progress-table td:first-child,.individual-progress-table th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.individual-progress-table th:first-child{background:#f2f5fb;z-index:2}
+.progress-student-name{font-weight:700;color:var(--dark)}
+.progress-student-id{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.progress-good{color:#13804a;font-weight:700}.progress-low{color:#c24135;font-weight:700}.progress-neutral{color:#536176;font-weight:700}
+.progress-loading,.progress-empty{text-align:center!important;color:var(--muted);padding:20px!important}
+.progress-updated{font-size:11px;color:var(--muted)}
+.progress-footnote{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
+@media(max-width:700px){.progress-class-tabs{display:grid;grid-template-columns:1fr 1fr}.progress-tab{padding:10px 6px}.progress-updated{max-width:105px;text-align:right}}
+
+
+/* Chapter-wise progress: one student selector and one horizontal chapter table */
+.chapter-progress-panel{margin-top:18px}
+.chapter-progress-note{font-size:12px;color:#7a5b16;background:#fff8e8;border:1px solid #f1dfb5;border-radius:9px;padding:9px 11px;margin:12px 0}
+.chapter-progress-tabs{margin:12px 0}
+.chapter-student-selector{display:flex;align-items:center;gap:10px;margin:12px 0}
+.chapter-student-selector label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chapter-student-selector select{max-width:360px;min-width:220px;background:#fff}
+.chapter-selected-student{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin:10px 0;background:#f7f9fd;border:1px solid var(--line);border-radius:10px}
+.chapter-selected-student strong,.chapter-selected-student small{display:block}
+.chapter-selected-student small{font-size:11px;color:var(--muted);margin-top:3px}
+.chapter-pending-badge{font-size:11px;color:#805b13;background:#fff1ce;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.chapter-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.chapter-detail-table{width:100%;min-width:900px;border-collapse:collapse;white-space:nowrap}
+.chapter-detail-table th,.chapter-detail-table td{font-size:11px;text-align:center;padding:8px 9px;border-bottom:1px solid #edf0f5}
+.chapter-detail-table th{position:sticky;top:0;background:#f7f9fd;color:#596579;font-weight:700;z-index:1}
+.chapter-detail-table th:first-child,.chapter-detail-table td:first-child{text-align:left;min-width:190px}
+.chapter-detail-table tr:last-child td{border-bottom:0}
+.chapter-name-cell{font-weight:600;color:var(--text)}
+.chapter-pending{font-size:10px;color:#8a6a25;background:#fff8e8;padding:3px 6px;border-radius:12px}
+.chapter-table-help{font-size:10px;line-height:1.5;color:var(--muted);margin:8px 2px 0}
+@media(max-width:700px){.chapter-progress-panel{padding:12px}.chapter-student-selector{align-items:stretch;flex-direction:column;gap:5px}.chapter-student-selector select{max-width:none;width:100%;min-width:0}.chapter-selected-student{align-items:flex-start;flex-direction:column}.chapter-detail-table{min-width:850px}.chapter-detail-table th,.chapter-detail-table td{padding:7px 8px;font-size:10px}}
+
+
+/* Compact mobile-friendly school performance chart */
+.school-chart-panel{padding:20px;margin-bottom:18px}.chart-hint{font-size:12px;color:var(--muted)}.school-chart-list{display:grid;gap:22px;margin-top:22px}.school-chart-row{min-width:0}.school-chart-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.school-chart-label strong{font-size:15px}.school-chart-label b{font-size:18px;color:var(--dark);font-variant-numeric:tabular-nums}.school-chart-track{height:13px;background:#edf1f7;border-radius:20px;overflow:hidden}.school-chart-fill{height:100%;border-radius:20px;transition:width .35s ease}.class9-fill{background:#3977d5}.class10-fill{background:#e49a35}.school-chart-row small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.school-chart-note{font-size:12px;color:var(--muted);margin:18px 0 0}@media(max-width:700px){.school-card{grid-template-columns:1.2fr 1fr 1fr;gap:8px}.school-card div{padding:12px 10px;min-width:0}.school-card b{font-size:14px;overflow-wrap:anywhere}.school-card span{font-size:11px}.panel.compact{padding:16px;border-radius:16px}.school-chart-panel{padding:16px}.school-chart-list{gap:20px}.school-chart-label strong{font-size:14px}.school-chart-label b{font-size:17px}}
+
+/* Mobile-first teacher dashboard refinements: keep every table value inside the screen */
+@media (max-width:700px){
+  .topbar{padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;min-height:0}
+  .brand-inline{gap:6px;min-width:0;flex:1 1 100%}
+  .brand-inline>b{font-size:17px;line-height:1.2}
+  .brand-inline .tag{font-size:11px;white-space:nowrap}
+  .teacher-mini{width:100%;font-size:13px;text-align:right;line-height:1.3}
+  .page{width:100%;padding-left:12px;padding-right:12px;overflow-x:hidden}
+  .panel,.welcome-card,.school-card{min-width:0;max-width:100%}
+  .section-head{gap:8px;align-items:flex-start}
+  .section-head h2{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+  .section-head p{font-size:13px;line-height:1.45}
+  .individual-progress-wrap,.chapter-table-wrap{overflow:visible;border:0;border-radius:0}
+  .individual-progress-table,.chapter-detail-table{width:100%;min-width:0;white-space:normal;table-layout:fixed;border-collapse:separate;border-spacing:0 9px}
+  .individual-progress-table thead,.chapter-detail-table thead{display:none}
+  .individual-progress-table tbody,.chapter-detail-table tbody{display:block;width:100%}
+  .individual-progress-table tbody tr,.chapter-detail-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(20,35,70,.03)}
+  .individual-progress-table tbody td,.chapter-detail-table tbody td{display:flex;min-width:0;align-items:flex-start;justify-content:space-between;gap:6px;padding:8px 2px;text-align:right;border:0;border-bottom:1px solid #eef1f5;background:transparent;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.35}
+  .individual-progress-table tbody td::before,.chapter-detail-table tbody td::before{content:attr(data-label);flex:0 1 48%;text-align:left;color:var(--muted);font-size:11px;font-weight:600}
+  .individual-progress-table tbody td.student-identity,.chapter-detail-table tbody td.chapter-name-cell{grid-column:1/-1;display:block;text-align:left;padding:8px 2px 10px;border-bottom:1px solid var(--line);font-size:14px}
+  .individual-progress-table tbody td.student-identity::before,.chapter-detail-table tbody td.chapter-name-cell::before{display:none}
+  .individual-progress-table tbody td:last-child,.chapter-detail-table tbody td:last-child{border-bottom:0}
+  .individual-progress-table tbody td small{font-size:10px}
+  .chapter-detail-table tbody td[data-label="प्रदर्शन"]{grid-column:1/-1;align-items:center}
+  .chapter-detail-table tbody td[data-label="प्रदर्शन"]::before{flex-basis:35%}
+  .chapter-detail-table tbody td.chapter-name-cell{font-weight:700}
+  .individual-progress-table td[colspan],.chapter-detail-table td[colspan]{grid-column:1/-1;display:block;text-align:center;padding:14px 4px}
+  .individual-progress-table td[colspan]::before,.chapter-detail-table td[colspan]::before{display:none}
+  .progress-footnote,.chapter-table-help{font-size:11px;line-height:1.55}
+  .chapter-selected-student{gap:8px}
+  .chapter-pending-badge{white-space:normal;max-width:100%}
+  .progress-tab,.chapter-tab{min-width:0;font-size:12px;line-height:1.35}
+  .school-students-home .section-head h2{font-size:18px}
+}
