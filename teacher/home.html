@@ -112,20 +112,20 @@
 
 
 
-<!-- Chapter-wise Student Progress (UI ready; data integration pending) -->
+<!-- Chapter-wise Student Progress (Supabase RPC connected) -->
 <section class="panel compact chapter-progress-panel">
   <div class="section-head">
     <div>
       <h2>📚 विद्यार्थियों की अध्यायवार प्रगति</h2>
       <p class="muted">किस विद्यार्थी ने किस अध्याय का टेस्ट दिया और उसका प्रदर्शन</p>
     </div>
-    <span class="progress-updated">Supabase डेटा कनेक्शन बाकी</span>
+    <span class="progress-updated">Free Chapter Test</span>
   </div>
   <div class="progress-class-tabs chapter-progress-tabs" role="tablist" aria-label="अध्यायवार कक्षा चुनें">
     <button type="button" class="chapter-tab active" data-class="9" role="tab" aria-selected="true">📘 कक्षा 9वीं</button>
     <button type="button" class="chapter-tab" data-class="10" role="tab" aria-selected="false">📕 कक्षा 10वीं</button>
   </div>
-  <div class="chapter-progress-note">कक्षा और विद्यार्थी चुनें। सभी अध्यायों की जानकारी एक ही टेबल में दिखाई जाएगी। वास्तविक टेस्ट संख्या और अंक Supabase अध्यायवार डेटा जुड़ने के बाद भरेंगे।</div>
+  <div class="chapter-progress-note">कक्षा और विद्यार्थी चुनें। केवल Free Chapter Test के सबमिट किए गए प्रयासों की अध्यायवार रिपोर्ट दिखाई जाएगी।</div>
   <div class="chapter-student-selector">
     <label for="chapterStudentSelect">विद्यार्थी चुनें</label>
     <select id="chapterStudentSelect" class="search" aria-label="अध्यायवार प्रगति के लिए विद्यार्थी चुनें">
