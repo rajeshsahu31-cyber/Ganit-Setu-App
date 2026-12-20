@@ -341,6 +341,11 @@ async function loadStudents() {
       allStudents
     );
 
+    // Home Page पर कक्षा अनुसार व्यक्तिगत प्रगति भी लोड करें।
+    if (typeof loadIndividualProgress === 'function') {
+      loadIndividualProgress(allStudents);
+    }
+
 
   } catch (error) {
 
