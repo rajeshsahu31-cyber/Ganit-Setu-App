@@ -1,30 +1,29 @@
-const topTen = document.getElementById('topTen');
 const podium = document.getElementById('podium');
+const topTen = document.getElementById('topTen');
+const schoolTopTen = document.getElementById('schoolTopTen');
 function escapeHtml(v='') { return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 function medal(rank){return rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':`#${rank}`;}
-function renderBoard(rows){
+function rankClass(rank){return rank===1?'gold':rank===2?'silver':rank===3?'bronze':'';}
+function renderPodium(rows){
  const top=rows.slice(0,3);
- podium.innerHTML=top.length?top.map(r=>`<div class="podium-card"><div class="podium-rank">${medal(Number(r.rank_no))}</div><b>${escapeHtml(r.full_name)}</b><small>${escapeHtml(r.student_code)}</small><strong>${Number(r.score||0)} अंक</strong></div>`).join(''):'<p>अभी कोई Free Test परिणाम उपलब्ध नहीं है।</p>';
- topTen.innerHTML=rows.slice(0,10).map(r=>`<div class="rank-row"><span class="rank-medal"><b>${medal(Number(r.rank_no))}</b></span><span class="rank-student"><b>${escapeHtml(r.full_name)}</b><br><small>${escapeHtml(r.student_code)}</small></span><span class="rank-score"><b>${Number(r.score||0)} अंक</b></span></div>`).join('');
+ podium.innerHTML=top.length?top.map(r=>`<article class="lb-podium-card rank-${Number(r.rank_no)}"><div class="lb-podium-medal">${medal(Number(r.rank_no))}</div><div class="lb-podium-place">${Number(r.rank_no)===1?'प्रथम स्थान':Number(r.rank_no)===2?'द्वितीय स्थान':'तृतीय स्थान'}</div><div class="lb-podium-name">${escapeHtml(r.full_name)}</div><small class="lb-podium-id">${escapeHtml(r.student_code)}</small><div class="lb-podium-score">${Number(r.score||0)} अंक</div></article>`).join(''):'<div class="lb-empty">अभी कोई Free Test परिणाम उपलब्ध नहीं है।</div>';
+}
+function renderList(target,rows,emptyText){
+ target.innerHTML=rows.length?rows.slice(0,10).map(r=>`<div class="lb-row"><span class="lb-rank ${rankClass(Number(r.rank_no))}">${medal(Number(r.rank_no))}</span><span class="lb-student"><span class="lb-student-name">${escapeHtml(r.full_name)}</span><small class="lb-student-id">${escapeHtml(r.student_code)}</small></span><span class="lb-score">${Number(r.score||0)} अंक</span></div>`).join(''):`<div class="lb-empty">${emptyText}</div>`;
 }
 async function initLeaderboard(){
  const code=sessionStorage.getItem('ganit_setu_student_id');
- if(!code){podium.innerHTML='<div class="error-box">कृपया पहले Student Login करें।</div>';return;}
- let cls=Number(sessionStorage.getItem('ganit_setu_student_class'));
+ if(!code){podium.innerHTML='<div class="lb-error">कृपया पहले Student Login करें।</div>';return;}
  const {data:student,error}=await supabaseClient.from('students').select('id,class_level,school_name').eq('student_id',code).maybeSingle();
- if(error||!student){podium.innerHTML='<div class="error-box">विद्यार्थी की जानकारी नहीं मिली।</div>';return;}
- cls=Number(student.class_level||cls);
+ if(error||!student){podium.innerHTML='<div class="lb-error">विद्यार्थी की जानकारी नहीं मिली।</div>';return;}
+ const cls=Number(student.class_level||sessionStorage.getItem('ganit_setu_student_class'));
  const {data:globalRows,error:globalError}=await supabaseClient.rpc('get_ganit_free_test_leaderboard',{p_class_level:cls,p_school_name:null});
- if(globalError){podium.innerHTML=`<div class="error-box">Leaderboard load नहीं हुआ: ${escapeHtml(globalError.message)}</div>`;return;}
+ if(globalError){podium.innerHTML=`<div class="lb-error">Leaderboard load नहीं हुआ: ${escapeHtml(globalError.message)}</div>`;return;}
  const {data:schoolRows,error:schoolError}=await supabaseClient.rpc('get_ganit_free_test_leaderboard',{p_class_level:cls,p_school_name:student.school_name||''});
- if(schoolError){podium.innerHTML=`<div class="error-box">School ranking load नहीं हुई: ${escapeHtml(schoolError.message)}</div>`;return;}
- const global=globalRows||[]; const school=schoolRows||[];
- podium.innerHTML=`<h2 style="width:100%">सभी विद्यार्थियों की रैंकिंग</h2>`;
- renderBoard(global);
- const section=document.createElement('section');section.innerHTML='<h2 class="section-title">आपके विद्यालय की रैंकिंग</h2><div class="podium" id="schoolPodium"></div><div class="list-table" id="schoolTopTen"></div>';
- document.querySelector('.panel')?.appendChild(section);
- const sp=section.querySelector('#schoolPodium'), st=section.querySelector('#schoolTopTen');
- sp.innerHTML=school.slice(0,3).map(r=>`<div class="podium-card"><div class="podium-rank">${medal(Number(r.rank_no))}</div><b>${escapeHtml(r.full_name)}</b><strong>${Number(r.score||0)} अंक</strong></div>`).join('')||'<p>अभी विद्यालय का कोई परिणाम नहीं है।</p>';
- st.innerHTML=school.slice(0,10).map(r=>`<div class="rank-row"><b>${medal(Number(r.rank_no))}</b><span>${escapeHtml(r.full_name)}</span><strong>${Number(r.score||0)} अंक</strong></div>`).join('');
+ if(schoolError){podium.innerHTML=`<div class="lb-error">School ranking load नहीं हुई: ${escapeHtml(schoolError.message)}</div>`;return;}
+ const global=globalRows||[],school=schoolRows||[];
+ renderPodium(global);
+ renderList(topTen,global,'अभी कोई Free Test परिणाम उपलब्ध नहीं है।');
+ renderList(schoolTopTen,school,'आपके विद्यालय में अभी कोई Free Test परिणाम उपलब्ध नहीं है।');
 }
 document.addEventListener('DOMContentLoaded',initLeaderboard);
