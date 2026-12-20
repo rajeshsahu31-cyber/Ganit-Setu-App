@@ -28,14 +28,16 @@
       <small>आपकी कक्षा के सभी विद्यालयों के विद्यार्थियों में</small>
     </div>
   </section>
-  <section class="lb-section" aria-labelledby="topTenHeading">
-    <h2 class="lb-section-heading" id="topTenHeading"><span class="lb-heading-icon">⭐</span> टॉप 10 विद्यार्थी</h2>
-    <div class="lb-list" id="topTen"><div class="lb-empty">सूची लोड हो रही है...</div></div>
-  </section>
-  <section class="lb-section" aria-labelledby="schoolHeading">
-    <h2 class="lb-section-heading" id="schoolHeading"><span class="lb-heading-icon">🏫</span> आपके विद्यालय की रैंकिंग</h2>
-    <div class="lb-list" id="schoolTopTen"><div class="lb-empty">विद्यालय की रैंकिंग लोड हो रही है...</div></div>
-  </section>
+  <div class="lb-ranking-grid">
+    <section class="lb-section lb-ranking-panel" aria-labelledby="topTenHeading">
+      <h2 class="lb-section-heading" id="topTenHeading"><span class="lb-heading-icon">⭐</span> टॉप 10 विद्यार्थी</h2>
+      <div class="lb-list" id="topTen"><div class="lb-empty">सूची लोड हो रही है...</div></div>
+    </section>
+    <section class="lb-section lb-ranking-panel" aria-labelledby="schoolHeading">
+      <h2 class="lb-section-heading" id="schoolHeading"><span class="lb-heading-icon">🏫</span> आपके विद्यालय की रैंकिंग</h2>
+      <div class="lb-list" id="schoolTopTen"><div class="lb-empty">विद्यालय की रैंकिंग लोड हो रही है...</div></div>
+    </section>
+  </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase.js"></script>
