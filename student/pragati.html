@@ -1,80 +1,40 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>गणित सेतु | मेरी प्रगति</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/pragati.css">
-  <link rel="stylesheet" href="assets/css/bottom-nav.css">
+  <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/pragati.css"><link rel="stylesheet" href="assets/css/bottom-nav.css"><link rel="stylesheet" href="assets/css/practice-progress.css">
+  <style>
+    .progress-content{max-width:720px;margin:auto}.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-card{min-width:0}.stat-card b{font-size:clamp(18px,5vw,25px)}
+    .chapter-row{grid-template-columns:minmax(82px,1fr) minmax(70px,2fr) auto}.chapter-score{font-size:12px;font-weight:800;color:#176078;white-space:nowrap}
+    .practice-progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.practice-progress-card{border:1px solid #dceef3;border-radius:15px;padding:13px;background:#f8fcff}.practice-progress-card h3{font-size:14px;margin:0 0 8px;color:#14556c}.practice-count{font-size:25px;font-weight:900;color:#075985}.practice-caption{font-size:11px;color:#607984}.practice-recent{font-size:11px;line-height:1.6;color:#526f7a;margin-top:8px}.attempt-list{display:grid;gap:8px}.attempt-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e2edf2;border-radius:12px;font-size:12px}.attempt-row b{color:#075985;white-space:nowrap}.empty-note{font-size:12px;color:#70848c;text-align:center;padding:16px 8px}
+    @media(max-width:420px){.summary-grid{gap:6px}.stat-card{padding:10px 3px}.stat-card small{font-size:9px}.practice-progress-grid{grid-template-columns:1fr}.chapter-row{grid-template-columns:72px minmax(40px,1fr) auto}}
+  </style>
 </head>
 <body>
 <div class="progress-page">
-  <header class="progress-topbar">
-    <button class="back-btn" onclick="history.back()" aria-label="वापस">←</button>
-    <div class="brand-wrap">
-      <img src="assets/images/ganit-setu-logo.webp" alt="गणित सेतु">
-      <div><strong>गणित सेतु</strong><small>सीखें • अभ्यास करें • आगे बढ़ें</small></div>
-    </div>
-    <a class="profile-mini" href="profile.html" aria-label="मेरी प्रोफाइल">👤</a>
-  </header>
-
+  <header class="progress-topbar"><button class="back-btn" onclick="history.back()" aria-label="वापस">←</button><div class="brand-wrap"><img src="assets/images/ganit-setu-logo.webp" alt="गणित सेतु"><div><strong>गणित सेतु</strong><small>सीखें • अभ्यास करें • आगे बढ़ें</small></div></div><a class="profile-mini" href="profile.html" aria-label="मेरी प्रोफाइल">👤</a></header>
   <main class="progress-content">
-    <h1>मेरी प्रगति 📊</h1>
-    <p class="page-subtitle">शुरुआत से अब तक आपके प्रदर्शन का सार</p>
-
+    <h1>मेरी प्रगति 📊</h1><p class="page-subtitle">Free Test और आपके अध्ययन-अभ्यास का रिकॉर्ड</p>
     <div id="progressError" class="error-box" hidden></div>
-
-    <section class="summary-grid">
-      <div class="stat-card"><span class="stat-icon">📝</span><b id="totalTests">—</b><small>कुल टेस्ट</small></div>
-      <div class="stat-card"><span class="stat-icon">📈</span><b id="avgScore">—</b><small>औसत स्कोर</small></div>
-      <div class="stat-card"><span class="stat-icon">🏆</span><b id="bestScore">—</b><small>सर्वश्रेष्ठ</small></div>
-    </section>
-
     <section class="card">
-      <div class="card-head"><h2>📚 अध्यायवार प्रदर्शन</h2><span id="classLabel" class="pill">कक्षा —</span></div>
-      <p class="hint">हर अध्याय का अब तक का उपलब्ध प्रदर्शन। बिना प्रयास वाले अध्याय में — रहेगा।</p>
-      <div id="chapterList" class="chapter-list"><div class="loading">प्रगति लोड हो रही है…</div></div>
+      <div class="card-head"><h2>🏆 Free Test प्रदर्शन</h2><span id="classLabel" class="pill">कक्षा —</span></div>
+      <p class="hint">केवल Free Test के रिकॉर्ड। प्रत्येक अध्याय का सर्वश्रेष्ठ स्कोर कुल अंकों में जोड़ा गया है।</p>
+      <section class="summary-grid">
+        <div class="stat-card"><span class="stat-icon">📝</span><b id="totalTests">—</b><small>कुल प्रयास</small></div>
+        <div class="stat-card"><span class="stat-icon">🏆</span><b id="totalBestScore">—</b><small>कुल Best Score</small></div>
+        <div class="stat-card"><span class="stat-icon">📚</span><b id="chaptersAttempted">—</b><small>अभ्यास किए अध्याय</small></div>
+      </section>
     </section>
-
-    <section class="card">
-      <div class="card-head"><h2>🎯 अब तक का प्रदर्शन</h2><span class="pill">सभी टेस्ट</span></div>
-      <div class="donut-row">
-        <div id="donut" class="donut"><div id="donutCenter">—</div></div>
-        <div class="legend">
-          <div><i class="dot correct"></i><span>सही</span><b id="correctCount">—</b></div>
-          <div><i class="dot wrong"></i><span>गलत</span><b id="wrongCount">—</b></div>
-          <div><i class="dot unanswered"></i><span>अनुत्तरित</span><b id="unansweredCount">—</b></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head"><h2>📈 समय के साथ सुधार</h2><span class="pill">पुराने → नए</span></div>
-      <div id="trend" class="trend-chart"><div class="loading">ग्राफ तैयार हो रहा है…</div></div>
-    </section>
-
-    <section class="quote-card">
-      <div class="quote-text">“हर सही उत्तर आपकी मेहनत की जीत है, और हर गलती अगली सफलता की सीढ़ी।”</div>
-      <div class="quote-author">— गणित सेतु</div>
-    </section>
+    <section class="card"><div class="card-head"><h2>📚 अध्यायवार सर्वश्रेष्ठ अंक</h2><span class="pill">अधिकतम 10 अंक</span></div><p class="hint">हर अध्याय में अब तक का सबसे अच्छा Free Test स्कोर।</p><div id="chapterList" class="chapter-list"><div class="loading">प्रगति लोड हो रही है…</div></div></section>
+    <section class="card"><div class="card-head"><h2>🕘 हाल के Free Test प्रयास</h2></div><div id="attemptHistory" class="attempt-list"><div class="loading">रिकॉर्ड लोड हो रहा है…</div></div></section>
+    <section class="card"><div class="card-head"><h2>📖 अध्ययन एवं अभ्यास प्रगति</h2><span class="pill">टेस्ट स्कोर से अलग</span></div><p class="hint">विद्यार्थी द्वारा “अभ्यास पूरा हुआ” दबाने पर ही प्रश्न पूरा माना जाएगा।</p><div class="practice-progress-grid">
+      <div class="practice-progress-card"><h3>📘 पाठ्यपुस्तक के हल</h3><div class="practice-count" id="textbookDone">0</div><div class="practice-caption">पूरे किए गए प्रश्न</div><div class="practice-recent" id="textbookRecent">अभी कोई अभ्यास पूरा नहीं हुआ।</div></div>
+      <div class="practice-progress-card"><h3>📝 पिछले वर्षों के प्रश्नपत्र</h3><div class="practice-count" id="papersDone">0</div><div class="practice-caption">पूरे किए गए प्रश्न</div><div class="practice-recent" id="papersRecent">अभी कोई अभ्यास पूरा नहीं हुआ।</div></div>
+    </div></section>
+    <section class="quote-card"><div class="quote-text">“हर पूरा किया गया अभ्यास आपको सफलता के एक कदम और करीब ले जाता है।”</div><div class="quote-author">— गणित सेतु</div></section>
   </main>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase.js"></script>
-<script src="assets/js/pragati.js"></script>
-
-
-<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
-  <a href="home.html" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a>
-  <a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label">होमवर्क</span></a>
-  <a href="daily-instructions.html" data-page="daily-instructions"><span class="nav-icon">📢</span><span class="nav-label">निर्देश</span></a>
-  <a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label">विशेष</span></a>
-  <a href="leaderboard.html" data-page="leaderboard"><span class="nav-icon">🏆</span><span class="nav-label">रैंकिंग</span></a>
-  <a href="pragati.html" data-page="pragati" class="active"><span class="nav-icon">📈</span><span class="nav-label">प्रगति</span></a>
-  <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a>
-</nav>
-
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase.js"></script><script src="assets/js/practice-progress.js"></script><script src="assets/js/pragati.js"></script>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन"><a href="home.html" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a><a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label">होमवर्क</span></a><a href="daily-instructions.html" data-page="daily-instructions"><span class="nav-icon">📢</span><span class="nav-label">निर्देश</span></a><a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label">विशेष</span></a><a href="leaderboard.html" data-page="leaderboard"><span class="nav-icon">🏆</span><span class="nav-label">रैंकिंग</span></a><a href="pragati.html" data-page="pragati" class="active"><span class="nav-icon">📈</span><span class="nav-label">प्रगति</span></a><a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a></nav>
+</body></html>
