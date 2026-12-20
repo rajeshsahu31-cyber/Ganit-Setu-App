@@ -1,0 +1,4 @@
+.practice-complete-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 15px;border:1px solid #1769aa;border-radius:11px;background:#1769aa;color:#fff;font:700 14px inherit;cursor:pointer;transition:background .15s ease,border-color .15s ease;}
+.practice-complete-btn:hover{background:#10558e}.practice-complete-btn:disabled{cursor:default;opacity:1}.practice-complete-btn.practice-done{background:#eaf8ef;border-color:#9bd5ad;color:#18733b}
+.bs-practice-row,.pp-practice-row{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:#f8fbff;border-top:1px solid #e8eef5}
+@media(max-width:560px){.practice-complete-btn{width:100%;min-height:43px}.bs-practice-row,.pp-practice-row{padding:9px}}
