@@ -46,6 +46,14 @@
       catch(e){console.error(e);showError('अध्ययन-अभ्यास का रिकॉर्ड लोड नहीं हुआ: '+e.message);}
     }
   }
+  function bindFreeDetailTabs(){
+    const tabs=[...document.querySelectorAll('[data-free-detail-tab]')];
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      const key=tab.dataset.freeDetailTab;
+      tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));
+      document.querySelectorAll('.free-detail-panel').forEach(panel=>{panel.hidden=panel.id!==`panel-${key}`;});
+    }));
+  }
   function bindProgressTabs(){
     const tabs=[...document.querySelectorAll('[data-progress-tab]')];
     tabs.forEach(tab=>tab.addEventListener('click',()=>{
@@ -54,5 +62,5 @@
       document.querySelectorAll('.progress-panel').forEach(panel=>{panel.hidden=panel.id!==`panel-${key}`;});
     }));
   }
-  document.addEventListener('DOMContentLoaded',()=>{bindProgressTabs();load();});
+  document.addEventListener('DOMContentLoaded',()=>{bindProgressTabs();bindFreeDetailTabs();load();});
 })();
