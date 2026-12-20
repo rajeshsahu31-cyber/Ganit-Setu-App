@@ -95,3 +95,32 @@
 .feature-table{width:100%;border-collapse:collapse;margin-top:12px}.feature-table th,.feature-table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}.feature-table th{background:#f7f9fd}.status-select{padding:8px;border:1px solid var(--line);border-radius:8px}
 .empty-state{padding:22px;text-align:center;color:var(--muted);background:#f8faff;border-radius:12px}.back-link{color:var(--blue);font-weight:700;display:inline-block;margin-bottom:12px}
 @media(max-width:700px){.feature-grid{grid-template-columns:1fr}.feature-stats{grid-template-columns:1fr 1fr}.feature-panel{padding:15px}.feature-table{display:block;overflow-x:auto;white-space:nowrap}.feature-hero h1{font-size:22px}}
+
+
+/* Compact school student list on teacher home */
+.school-students-home{margin-bottom:16px;padding:16px}
+.school-students-home .section-head{margin-bottom:10px}
+.school-students-home .section-head h2{font-size:19px}
+.school-students-home .section-head p{margin:4px 0 0;font-size:13px}
+.school-student-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.school-class-box{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.school-class-box h3{font-size:15px;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between}
+.student-count{font-size:12px;background:#eef3ff;color:var(--blue);padding:3px 8px;border-radius:20px}
+.compact-student-list{display:grid;gap:5px}
+.compact-student-list .student-row{display:flex;justify-content:space-between;gap:8px;padding:8px 7px;border:1px solid #edf0f5;border-radius:8px;font-size:13px;text-decoration:none;color:inherit}
+.compact-student-list .student-row span:first-child{font-size:11px;color:var(--muted);white-space:nowrap}
+.compact-student-list .student-row span:nth-child(2){flex:1;min-width:0}
+.compact-student-list .student-row span:nth-child(3){display:none}
+.compact-student-list .student-row .status{font-size:10px;padding:3px 6px}
+.school-students-home .search{max-width:210px;padding:9px 10px}
+@media(max-width:700px){
+ .school-student-columns{grid-template-columns:1fr 1fr;gap:8px}
+ .school-students-home{padding:12px}
+ .school-students-home .section-head{align-items:flex-start;flex-direction:column}
+ .school-students-home .search{max-width:none;width:100%}
+ .school-class-box{padding:8px}
+ .compact-student-list .student-row{display:block;padding:7px;font-size:12px}
+ .compact-student-list .student-row span{display:block}
+ .compact-student-list .student-row span:first-child{font-size:10px}
+ .compact-student-list .student-row .status{margin-top:4px}
+}
