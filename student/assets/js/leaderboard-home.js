@@ -12,37 +12,6 @@ function escapeHomeHtml(v='') {
   );
 }
 
-function homeInitials(name='विद्यार्थी'){
-  return String(name).trim().split(/\s+/).filter(Boolean)
-    .map(x => x[0]).join('').slice(0,2).toUpperCase() || 'वि';
-}
-
-function homePhotoHtml(student){
-  const name=student.full_name || 'विद्यार्थी';
-  const photoUrl=student.photo_url || '';
-  if(photoUrl){
-    return `<img src="${escapeHomeHtml(photoUrl)}" alt="${escapeHomeHtml(name)}" onerror="this.remove();this.parentElement.textContent='${escapeHomeHtml(homeInitials(name))}'">`;
-  }
-  return escapeHomeHtml(homeInitials(name));
-}
-
-async function addHomeProfilePhotos(rows){
-  if(!rows || !rows.length) return rows || [];
-  const ids=[...new Set(rows.map(r=>String(r.student_code || '').trim()).filter(Boolean))];
-  if(!ids.length) return rows;
-
-  const {data,error}=await supabaseClient.from('students')
-    .select('student_id,photo_url,school_name,class_level').in('student_id',ids);
-
-  if(error){ console.error('Home profile photos load error:',error); return rows; }
-
-  const profileMap=new Map((data || []).map(s=>[String(s.student_id),s]));
-  return rows.map(r=>{
-    const p=profileMap.get(String(r.student_code)) || {};
-    return {...r, photo_url:p.photo_url || r.photo_url || '', school_name:p.school_name || r.school_name || '', class_level:p.class_level ?? r.class_level ?? ''};
-  });
-}
-
 function setHomeLeaderboardMessage(message){
   const topThree=document.getElementById('topThree');
   const track=document.getElementById('winnerTrack');
@@ -78,7 +47,6 @@ function renderTopThree(data){
     const medal=rank===1?'🥇':rank===2?'🥈':'🥉';
     return `<div class="champion-card rank-${rank}${rank===1?' first':''}">
       <div class="medal">${medal}</div>
-      <div class="champion-photo">${homePhotoHtml(r)}</div>
       <h3>${escapeHomeHtml(r.full_name||'विद्यार्थी')}</h3>
       <small>${escapeHomeHtml(r.student_code||'')}</small>
       <small>🏫 ${escapeHomeHtml(r.school_name||'विद्यालय —')}</small>
@@ -111,7 +79,6 @@ function renderTopTen(data){
     const testText=cleanHomeTestTitle(r.test_title || r.title || 'मुख्य प्रगति टेस्ट');
     return `<div class="winner-card">
       <div class="winner-number">#${escapeHomeHtml(r.rank_no)}</div>
-      <div class="mini-photo">${homePhotoHtml(r)}</div>
       <div class="winner-info">
         <b>${escapeHomeHtml(r.full_name||'विद्यार्थी')}</b>
         <small>🏫 ${escapeHomeHtml(r.school_name||'विद्यालय —')}</small>
@@ -245,7 +212,7 @@ async function loadHomeLeaderboard(){
   const {data,error}=await supabaseClient.rpc('get_ganit_free_test_leaderboard',{p_class_level:classLevel,p_school_name:null});
   if(error){console.error(error);setHomeLeaderboardMessage(`<b>Leaderboard load नहीं हुआ:</b> ${escapeHomeHtml(error.message)}`);return;}
   if(!data||!data.length){setHomeLeaderboardMessage('<b>अभी Free Test का कोई Result उपलब्ध नहीं है।</b>');return;}
-  homeWinnerData=await addHomeProfilePhotos(data.slice(0,10));
+  homeWinnerData=data.slice(0,10);
   setHomeDateFromResults();
   renderTopThree(homeWinnerData);renderTopTen(homeWinnerData);
   // Rank पूरे leaderboard से निकालें, केवल Top 10 से नहीं।
