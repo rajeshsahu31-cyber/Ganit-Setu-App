@@ -205,3 +205,56 @@ body{padding-bottom:76px}
 
 /* Compact mobile-friendly school performance chart */
 .school-chart-panel{padding:20px;margin-bottom:18px}.chart-hint{font-size:12px;color:var(--muted)}.school-chart-list{display:grid;gap:22px;margin-top:22px}.school-chart-row{min-width:0}.school-chart-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.school-chart-label strong{font-size:15px}.school-chart-label b{font-size:18px;color:var(--dark);font-variant-numeric:tabular-nums}.school-chart-track{height:13px;background:#edf1f7;border-radius:20px;overflow:hidden}.school-chart-fill{height:100%;border-radius:20px;transition:width .35s ease}.class9-fill{background:#3977d5}.class10-fill{background:#e49a35}.school-chart-row small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.school-chart-note{font-size:12px;color:var(--muted);margin:18px 0 0}@media(max-width:700px){.school-card{grid-template-columns:1.2fr 1fr 1fr;gap:8px}.school-card div{padding:12px 10px;min-width:0}.school-card b{font-size:14px;overflow-wrap:anywhere}.school-card span{font-size:11px}.panel.compact{padding:16px;border-radius:16px}.school-chart-panel{padding:16px}.school-chart-list{gap:20px}.school-chart-label strong{font-size:14px}.school-chart-label b{font-size:17px}}
+
+/* Mobile-first teacher dashboard refinements: keep every table value inside the screen */
+@media (max-width:700px){
+  .topbar{padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;min-height:0}
+  .brand-inline{gap:6px;min-width:0;flex:1 1 100%}
+  .brand-inline>b{font-size:17px;line-height:1.2}
+  .brand-inline .tag{font-size:11px;white-space:nowrap}
+  .teacher-mini{width:100%;font-size:13px;text-align:right;line-height:1.3}
+  .page{width:100%;padding-left:12px;padding-right:12px;overflow-x:hidden}
+  .panel,.welcome-card,.school-card{min-width:0;max-width:100%}
+  .section-head{gap:8px;align-items:flex-start}
+  .section-head h2{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+  .section-head p{font-size:13px;line-height:1.45}
+  .individual-progress-wrap,.chapter-table-wrap{overflow:visible;border:0;border-radius:0}
+  .individual-progress-table,.chapter-detail-table{width:100%;min-width:0;white-space:normal;table-layout:fixed;border-collapse:separate;border-spacing:0 9px}
+  .individual-progress-table thead,.chapter-detail-table thead{display:none}
+  .individual-progress-table tbody,.chapter-detail-table tbody{display:block;width:100%}
+  .individual-progress-table tbody tr,.chapter-detail-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(20,35,70,.03)}
+  .individual-progress-table tbody td,.chapter-detail-table tbody td{display:flex;min-width:0;align-items:flex-start;justify-content:space-between;gap:6px;padding:8px 2px;text-align:right;border:0;border-bottom:1px solid #eef1f5;background:transparent;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.35}
+  .individual-progress-table tbody td::before,.chapter-detail-table tbody td::before{content:attr(data-label);flex:0 1 48%;text-align:left;color:var(--muted);font-size:11px;font-weight:600}
+  .individual-progress-table tbody td.student-identity,.chapter-detail-table tbody td.chapter-name-cell{grid-column:1/-1;display:block;text-align:left;padding:8px 2px 10px;border-bottom:1px solid var(--line);font-size:14px}
+  .individual-progress-table tbody td.student-identity::before,.chapter-detail-table tbody td.chapter-name-cell::before{display:none}
+  .individual-progress-table tbody td:last-child,.chapter-detail-table tbody td:last-child{border-bottom:0}
+  .individual-progress-table tbody td small{font-size:10px}
+  .chapter-detail-table tbody td[data-label="प्रदर्शन"]{grid-column:1/-1;align-items:center}
+  .chapter-detail-table tbody td[data-label="प्रदर्शन"]::before{flex-basis:35%}
+  .chapter-detail-table tbody td.chapter-name-cell{font-weight:700}
+  .individual-progress-table td[colspan],.chapter-detail-table td[colspan]{grid-column:1/-1;display:block;text-align:center;padding:14px 4px}
+  .individual-progress-table td[colspan]::before,.chapter-detail-table td[colspan]::before{display:none}
+  .progress-footnote,.chapter-table-help{font-size:11px;line-height:1.55}
+  .chapter-selected-student{gap:8px}
+  .chapter-pending-badge{white-space:normal;max-width:100%}
+  .progress-tab,.chapter-tab{min-width:0;font-size:12px;line-height:1.35}
+  .school-students-home .section-head h2{font-size:18px}
+}
+
+
+/* Mobile chapter progress: keep chapter name fixed while metric columns scroll */
+@media (max-width: 700px) {
+  .chapter-table-wrap { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; border:1px solid var(--line); border-radius:10px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+  .chapter-detail-table { display:table; width:max-content; min-width:850px; table-layout:auto; border-collapse:separate; border-spacing:0; white-space:nowrap; }
+  .chapter-detail-table thead { display:table-header-group; }
+  .chapter-detail-table tbody { display:table-row-group; width:auto; }
+  .chapter-detail-table tr { display:table-row; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+  .chapter-detail-table th,.chapter-detail-table td { display:table-cell; min-width:72px; padding:10px 9px; font-size:11px; line-height:1.35; text-align:center; white-space:nowrap; overflow-wrap:normal; border-bottom:1px solid #edf0f5; background:#fff; }
+  .chapter-detail-table th { position:sticky; top:0; z-index:3; background:#f7f9fd; }
+  .chapter-detail-table th:first-child,.chapter-detail-table td.chapter-name-cell { position:sticky; left:0; min-width:155px; width:155px; max-width:155px; text-align:left; white-space:normal; overflow-wrap:anywhere; background:#fff; z-index:2; box-shadow:3px 0 5px rgba(25,40,70,.07); }
+  .chapter-detail-table th:first-child { z-index:4; background:#f7f9fd; }
+  .chapter-detail-table td.chapter-name-cell { font-weight:700; font-size:12px; }
+  .chapter-detail-table td.chapter-name-cell::before,.chapter-detail-table td[data-label]::before { display:none; content:none; }
+  .chapter-detail-table td[colspan] { display:table-cell; text-align:center; white-space:normal; }
+  .chapter-table-help { font-size:10px; line-height:1.5; }
+}
