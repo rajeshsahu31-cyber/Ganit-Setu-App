@@ -40,8 +40,8 @@
       const average = percentages.reduce((x,y)=>x+y,0)/a.length;
       const best = Math.max(...percentages);
       const latest = a[a.length-1];
-      const first = a[0];
-      const improvement = num(latest.percentage)-num(first.percentage);
+      const previous = a.length > 1 ? a[a.length - 2] : latest;
+      const improvement = num(latest.percentage)-num(previous.percentage);
       const todayKey = localDateKey(new Date());
       const todayCount = a.filter(x => localDateKey(x.submitted_at) === todayKey).length;
       const since = new Date(); since.setHours(0,0,0,0); since.setDate(since.getDate()-6);
