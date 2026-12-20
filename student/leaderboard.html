@@ -5,36 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>लीडरबोर्ड | गणित सेतु</title>
 <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/bottom-nav.css">
+<link rel="stylesheet" href="assets/css/leaderboard.css">
+<link rel="stylesheet" href="assets/css/bottom-nav.css">
 </head>
 <body>
 <header class="simple-header">
   <a href="home.html">← होम</a>
-  <div class="mini-brand">🏆 लीडरबोर्ड</div>
+  <div class="mini-brand">🏆 गणित सेतु रैंकिंग</div>
 </header>
-
-<main class="page">
-<section class="panel">
-  <h1>लीडरबोर्ड</h1>
-  <p class="muted">केवल Free Test: हर अध्याय के सर्वश्रेष्ठ अंक जोड़कर कुल स्कोर। समान स्कोर पर समान Rank।</p>
-
-
-
-  <h2 class="section-title">सभी विद्यालयों के विद्यार्थी</h2>
-  <div class="podium" id="podium">
-    <div style="width:100%;text-align:center;padding:28px 12px;">लोड हो रहा है...</div>
-  </div>
-
-  <h2 class="section-title">टॉप 10</h2>
-  <div class="list-table" id="topTen"></div>
-</section>
+<main class="leaderboard-page">
+  <section class="lb-hero">
+    <div class="lb-kicker">GANIT SETU · FREE TEST</div>
+    <h1>लीडरबोर्ड</h1>
+    <p>हर अध्याय के सर्वश्रेष्ठ Free Test अंक जोड़कर कुल स्कोर बनाया जाता है। समान स्कोर होने पर विद्यार्थियों को समान Rank मिलती है।</p>
+  </section>
+  <section class="lb-section" aria-labelledby="globalHeading">
+    <h2 class="lb-section-heading" id="globalHeading"><span class="lb-heading-icon">🏆</span> सभी विद्यालयों के विद्यार्थी</h2>
+    <div class="lb-podium" id="podium"><div class="lb-empty">रैंकिंग लोड हो रही है...</div></div>
+  </section>
+  <section class="lb-section" aria-labelledby="topTenHeading">
+    <h2 class="lb-section-heading" id="topTenHeading"><span class="lb-heading-icon">⭐</span> टॉप 10 विद्यार्थी</h2>
+    <div class="lb-list" id="topTen"><div class="lb-empty">सूची लोड हो रही है...</div></div>
+  </section>
+  <section class="lb-section" aria-labelledby="schoolHeading">
+    <h2 class="lb-section-heading" id="schoolHeading"><span class="lb-heading-icon">🏫</span> आपके विद्यालय की रैंकिंग</h2>
+    <div class="lb-list" id="schoolTopTen"><div class="lb-empty">विद्यालय की रैंकिंग लोड हो रही है...</div></div>
+  </section>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase.js"></script>
 <script src="assets/js/leaderboard.js"></script>
-
-
 <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
   <a href="home.html" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a>
   <a href="daily-homework.html" data-page="daily-homework"><span class="nav-icon">📚</span><span class="nav-label">होमवर्क</span></a>
@@ -44,6 +44,5 @@
   <a href="pragati.html" data-page="pragati"><span class="nav-icon">📈</span><span class="nav-label">प्रगति</span></a>
   <a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a>
 </nav>
-
 </body>
 </html>
