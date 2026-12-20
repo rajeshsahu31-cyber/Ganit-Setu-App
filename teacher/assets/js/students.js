@@ -345,6 +345,9 @@ async function loadStudents() {
     if (typeof loadIndividualProgress === 'function') {
       loadIndividualProgress(allStudents);
     }
+    if (typeof loadChapterProgress === 'function') {
+      loadChapterProgress(allStudents);
+    }
 
 
   } catch (error) {
