@@ -135,6 +135,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('class10Students').textContent =
       class10Students.length;
 
+    // The chart uses separate IDs from the live-summary student counters.
+    const class9ChartStudents = document.getElementById('class9ChartStudents');
+    if (class9ChartStudents) class9ChartStudents.textContent = class9Students.length;
+    const class10ChartStudents = document.getElementById('class10ChartStudents');
+    if (class10ChartStudents) class10ChartStudents.textContent = class10Students.length;
+
 
     /* =====================================
        अगर Students नहीं हैं
