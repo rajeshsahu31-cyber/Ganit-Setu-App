@@ -30,16 +30,11 @@
 <main class="today-result-wrap">
 <section class="today-head">
   <h1>📋 मेरे परिणाम</h1>
-  <p>आज के टेस्ट का परिणाम देखें</p>
+  <p>केवल Free Test के सर्वश्रेष्ठ अध्यायवार अंक देखें</p>
 </section>
 <section class="today-card">
-  <label class="today-label" for="testSelect">📝 Test Type चुनें</label>
-  <select id="testSelect">
-    <option value="course_progress">कोर्स टेस्ट</option>
-    <option value="chapter_practice">अध्याय टेस्ट</option>
-    <option value="daily">Practice Test</option>
-  </select>
-  <div class="today-note">यहाँ केवल आज के परिणाम दिखाए जाएंगे। जिस टेस्ट को आज नहीं दिया है, उसका परिणाम उपलब्ध नहीं होगा।</div>
+  <input type="hidden" id="testSelect" value="chapter_practice">
+  <div class="today-note">हर अध्याय में आपका सर्वश्रेष्ठ Free Test स्कोर दिखाया जाएगा। अन्य टेस्ट इसमें शामिल नहीं होंगे।</div>
 </section>
 <section class="today-card">
   <div id="resultList"><div class="today-empty">परिणाम लोड हो रहा है...</div></div>
