@@ -314,3 +314,180 @@ body{padding-bottom:76px}
   .chapter-detail-table td::before { display:none !important; content:none !important; }
   .chapter-detail-table td[colspan] { display:table-cell; text-align:center; white-space:normal; }
 }
+
+
+/* FINAL FIX: isolate mobile layouts for the two different progress reports. */
+@media (max-width:700px) {
+  /* Individual progress: keep the existing two-column student cards. */
+  .individual-progress-wrap {
+    display:block !important;
+    overflow:visible !important;
+    width:100% !important;
+    border:0 !important;
+  }
+  .individual-progress-table {
+    display:table !important;
+    width:100% !important;
+    min-width:0 !important;
+    table-layout:fixed !important;
+    border-collapse:separate !important;
+    border-spacing:0 10px !important;
+    white-space:normal !important;
+  }
+  .individual-progress-table thead { display:none !important; }
+  .individual-progress-table tbody { display:block !important; width:100% !important; }
+  .individual-progress-table tbody tr {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:0 10px !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+    margin:0 0 12px !important;
+    padding:10px 12px !important;
+    border:1px solid var(--line) !important;
+    border-radius:14px !important;
+    background:#fff !important;
+  }
+  .individual-progress-table tbody td {
+    display:flex !important;
+    min-width:0 !important;
+    align-items:flex-start !important;
+    justify-content:space-between !important;
+    gap:5px !important;
+    box-sizing:border-box !important;
+    padding:9px 2px !important;
+    text-align:right !important;
+    white-space:normal !important;
+    overflow-wrap:break-word !important;
+    word-break:normal !important;
+    font-size:12px !important;
+    line-height:1.35 !important;
+    border:0 !important;
+    border-bottom:1px solid #eef1f5 !important;
+  }
+  .individual-progress-table tbody td::before {
+    content:attr(data-label) !important;
+    display:block !important;
+    flex:0 1 43% !important;
+    min-width:0 !important;
+    text-align:left !important;
+    white-space:normal !important;
+    color:var(--muted) !important;
+    font-size:11px !important;
+    font-weight:600 !important;
+  }
+  .individual-progress-table tbody td.student-identity {
+    grid-column:1 / -1 !important;
+    display:block !important;
+    text-align:left !important;
+    padding:8px 2px 12px !important;
+    border-bottom:1px solid var(--line) !important;
+    font-size:14px !important;
+  }
+  .individual-progress-table tbody td.student-identity::before { display:none !important; content:none !important; }
+  .individual-progress-table tbody td[data-label="नवीनतम"] {
+    align-items:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+  .individual-progress-table tbody td[data-label="नवीनतम"] small {
+    display:block !important;
+    flex:0 0 100% !important;
+    margin-left:auto !important;
+    white-space:nowrap !important;
+    font-size:10px !important;
+  }
+  .individual-progress-table tbody td:last-child { border-bottom:0 !important; }
+  .individual-progress-table td[colspan] {
+    grid-column:1 / -1 !important;
+    display:block !important;
+    text-align:center !important;
+  }
+  .individual-progress-table td[colspan]::before { display:none !important; }
+
+  /* Chapter progress: preserve a real table; only the first column is sticky. */
+  .chapter-table-wrap {
+    display:block !important;
+    position:relative !important;
+    width:100% !important;
+    max-width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    border:1px solid var(--line) !important;
+    border-radius:10px !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  .chapter-detail-table {
+    display:table !important;
+    width:max-content !important;
+    min-width:850px !important;
+    table-layout:auto !important;
+    border-collapse:separate !important;
+    border-spacing:0 !important;
+    white-space:nowrap !important;
+  }
+  .chapter-detail-table thead { display:table-header-group !important; }
+  .chapter-detail-table tbody { display:table-row-group !important; width:auto !important; }
+  .chapter-detail-table tr {
+    display:table-row !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  .chapter-detail-table th,
+  .chapter-detail-table td {
+    display:table-cell !important;
+    min-width:72px !important;
+    padding:9px 9px !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+    overflow-wrap:normal !important;
+    font-size:11px !important;
+    line-height:1.35 !important;
+    background:#fff !important;
+    border:0 !important;
+    border-bottom:1px solid #edf0f5 !important;
+  }
+  .chapter-detail-table th {
+    position:sticky !important;
+    top:0 !important;
+    z-index:4 !important;
+    background:#f2f5fb !important;
+  }
+  .chapter-detail-table th:first-child,
+  .chapter-detail-table td.chapter-name-cell {
+    position:sticky !important;
+    left:0 !important;
+    z-index:3 !important;
+    width:155px !important;
+    min-width:155px !important;
+    max-width:155px !important;
+    text-align:left !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    background:#fff !important;
+    box-shadow:3px 0 6px rgba(25,40,70,.08) !important;
+  }
+  .chapter-detail-table th:first-child {
+    z-index:5 !important;
+    background:#f2f5fb !important;
+  }
+  .chapter-detail-table td.chapter-name-cell {
+    display:table-cell !important;
+    font-weight:700 !important;
+    font-size:12px !important;
+  }
+  .chapter-detail-table td::before,
+  .chapter-detail-table td.chapter-name-cell::before {
+    display:none !important;
+    content:none !important;
+  }
+  .chapter-detail-table td[colspan] {
+    display:table-cell !important;
+    text-align:center !important;
+    white-space:normal !important;
+  }
+}
