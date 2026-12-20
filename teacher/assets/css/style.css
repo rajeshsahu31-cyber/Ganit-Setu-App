@@ -180,19 +180,24 @@ body{padding-bottom:76px}
 @media(max-width:700px){.progress-class-tabs{display:grid;grid-template-columns:1fr 1fr}.progress-tab{padding:10px 6px}.progress-updated{max-width:105px;text-align:right}}
 
 
-/* Chapter-wise progress section - compact desktop/mobile layout */
+/* Chapter-wise progress: one student selector and one horizontal chapter table */
 .chapter-progress-panel{margin-top:18px}
 .chapter-progress-note{font-size:12px;color:#7a5b16;background:#fff8e8;border:1px solid #f1dfb5;border-radius:9px;padding:9px 11px;margin:12px 0}
 .chapter-progress-tabs{margin:12px 0}
-.chapter-student-card{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:#fff}
-.chapter-student-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#f7f9fd}
-.chapter-student-heading strong,.chapter-student-heading small{display:block}
-.chapter-student-heading small{font-size:11px;color:var(--muted);margin-top:3px}
+.chapter-student-selector{display:flex;align-items:center;gap:10px;margin:12px 0}
+.chapter-student-selector label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chapter-student-selector select{max-width:360px;min-width:220px;background:#fff}
+.chapter-selected-student{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin:10px 0;background:#f7f9fd;border:1px solid var(--line);border-radius:10px}
+.chapter-selected-student strong,.chapter-selected-student small{display:block}
+.chapter-selected-student small{font-size:11px;color:var(--muted);margin-top:3px}
 .chapter-pending-badge{font-size:11px;color:#805b13;background:#fff1ce;border-radius:20px;padding:5px 8px;white-space:nowrap}
-.chapter-table-wrap{overflow-x:auto}
-.chapter-detail-table{width:100%;border-collapse:collapse;min-width:480px}
-.chapter-detail-table th,.chapter-detail-table td{font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid #edf0f5}
-.chapter-detail-table th{background:#fbfcfe;color:#596579;font-weight:700}
+.chapter-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.chapter-detail-table{width:100%;min-width:900px;border-collapse:collapse;white-space:nowrap}
+.chapter-detail-table th,.chapter-detail-table td{font-size:11px;text-align:center;padding:8px 9px;border-bottom:1px solid #edf0f5}
+.chapter-detail-table th{position:sticky;top:0;background:#f7f9fd;color:#596579;font-weight:700;z-index:1}
+.chapter-detail-table th:first-child,.chapter-detail-table td:first-child{text-align:left;min-width:190px}
 .chapter-detail-table tr:last-child td{border-bottom:0}
-.chapter-pending{color:#8a6a25}
-@media(max-width:700px){.chapter-student-heading{align-items:flex-start}.chapter-progress-panel{padding:14px}.chapter-detail-table th,.chapter-detail-table td{padding:8px;font-size:11px}}
+.chapter-name-cell{font-weight:600;color:var(--text)}
+.chapter-pending{font-size:10px;color:#8a6a25;background:#fff8e8;padding:3px 6px;border-radius:12px}
+.chapter-table-help{font-size:10px;line-height:1.5;color:var(--muted);margin:8px 2px 0}
+@media(max-width:700px){.chapter-progress-panel{padding:12px}.chapter-student-selector{align-items:stretch;flex-direction:column;gap:5px}.chapter-student-selector select{max-width:none;width:100%;min-width:0}.chapter-selected-student{align-items:flex-start;flex-direction:column}.chapter-detail-table{min-width:850px}.chapter-detail-table th,.chapter-detail-table td{padding:7px 8px;font-size:10px}}
