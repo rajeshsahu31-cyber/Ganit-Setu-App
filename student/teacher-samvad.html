@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शिक्षक संवाद | गणित सेतु</title>
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/bottom-nav.css">
+<style>
+.ts-wrap{max-width:900px;margin:16px auto 88px;padding:0 13px}.ts-head{background:linear-gradient(135deg,#145fc5,#438fe5);color:#fff;border-radius:18px;padding:18px}.ts-head h1{font-size:22px;margin:0 0 5px}.ts-head p{font-size:13px;margin:0;line-height:1.5}
+.ts-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.ts-tab{border:1px solid #d9e4f2;background:#fff;color:#40536b;border-radius:12px;padding:11px 5px;font-weight:800;font-size:13px;cursor:pointer}.ts-tab.active{background:#eaf3ff;border-color:#2878d4;color:#145fc5}.ts-panel{display:none}.ts-panel.active{display:block}.ts-panel .work-wrap{max-width:none;margin:0;padding:0}.ts-panel .work-head{display:none}.ts-chat{background:#fff;border:1px solid #dce6f2;border-radius:15px;padding:18px;margin-top:12px;text-align:center;color:#52647a}.ts-chat .chat-icon{font-size:38px;margin-bottom:8px}.ts-chat h2{font-size:18px;color:#18324d;margin:0 0 8px}.ts-chat p{font-size:13px;line-height:1.6;margin:0}.ts-coming{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:20px;background:#fff3d6;color:#805900;font-size:12px;font-weight:700}
+@media(max-width:480px){.ts-wrap{padding:0 10px}.ts-head{padding:16px}.ts-tab{font-size:12px;padding:10px 3px}}
+</style></head><body>
+<header class="simple-header"><a href="home.html">← होम</a><b>💬 शिक्षक संवाद</b></header>
+<main class="ts-wrap"><section class="ts-head"><h1>💬 शिक्षक संवाद</h1><p>अपने विषय शिक्षक से जुड़ें, होमवर्क प्राप्त करें, सूचनाएँ देखें और पढ़ाई से जुड़े सवाल पूछें।</p></section>
+<div class="ts-tabs" role="tablist" aria-label="शिक्षक संवाद"><button class="ts-tab active" type="button" role="tab" aria-selected="true" data-tab="homework">📝 होमवर्क</button><button class="ts-tab" type="button" role="tab" aria-selected="false" data-tab="instructions">📢 सूचना</button><button class="ts-tab" type="button" role="tab" aria-selected="false" data-tab="chat">💬 चैट</button></div>
+<section class="ts-panel active" id="panel-homework" role="tabpanel"><div class="work-wrap"><div id="homeworkList"><div class="work-card work-empty">गृहकार्य लोड हो रहा है...</div></div></div></section>
+<section class="ts-panel" id="panel-instructions" role="tabpanel"><div class="work-wrap"><div id="instructionList"><div class="work-card work-empty">सूचनाएँ लोड हो रही हैं...</div></div></div></section>
+<section class="ts-panel" id="panel-chat" role="tabpanel"><div class="ts-chat"><div class="chat-icon">💬</div><h2>शिक्षक से चैट</h2><p>यहाँ विद्यार्थी अपने विषय शिक्षक से पढ़ाई से जुड़े सवाल पूछ सकेंगे और बातचीत कर सकेंगे।</p><span class="ts-coming">चैट सुविधा जल्द उपलब्ध होगी</span></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase.js"></script><script src="assets/js/daily-homework.js"></script><script src="assets/js/daily-instructions.js"></script>
+<script>
+(function(){const tabs=[...document.querySelectorAll('.ts-tab')];function activate(name){tabs.forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('.ts-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));}tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));})();
+</script>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+<a href="home.html" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">होम</span></a>
+<a href="teacher-samvad.html" data-page="teacher-samvad"><span class="nav-icon">💬</span><span class="nav-label">शिक्षक संवाद</span></a>
+<a href="special-teacher-questions.html" data-page="special-teacher-questions"><span class="nav-icon">⭐</span><span class="nav-label">विशेष</span></a>
+<a href="profile.html" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span></a>
+</nav>
+</body></html>
