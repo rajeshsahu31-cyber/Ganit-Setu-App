@@ -157,3 +157,24 @@ body{padding-bottom:76px}
 .daily-work-option p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
 .daily-work-option>b{font-size:12px;color:var(--blue);white-space:nowrap}
 @media(max-width:700px){.daily-work-options{grid-template-columns:1fr}.daily-work-option{padding:14px}.teacher-bottom-nav a small{font-size:9px}}
+
+
+/* Individual student progress on Teacher Home */
+.individual-progress-panel{overflow:hidden}
+.progress-class-tabs{display:flex;gap:8px;margin:16px 0 12px}
+.progress-tab{border:1px solid var(--line);background:#f7f9fd;color:var(--dark);padding:9px 16px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.progress-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.individual-progress-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.individual-progress-table{width:100%;min-width:900px;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.individual-progress-table th{background:#f2f5fb;color:#43516a;text-align:center;padding:11px 9px;font-size:11px;border-bottom:1px solid var(--line)}
+.individual-progress-table td{padding:12px 9px;text-align:center;border-bottom:1px solid #edf0f5;font-variant-numeric:tabular-nums}
+.individual-progress-table tbody tr:last-child td{border-bottom:0}
+.individual-progress-table td:first-child,.individual-progress-table th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.individual-progress-table th:first-child{background:#f2f5fb;z-index:2}
+.progress-student-name{font-weight:700;color:var(--dark)}
+.progress-student-id{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.progress-good{color:#13804a;font-weight:700}.progress-low{color:#c24135;font-weight:700}.progress-neutral{color:#536176;font-weight:700}
+.progress-loading,.progress-empty{text-align:center!important;color:var(--muted);padding:20px!important}
+.progress-updated{font-size:11px;color:var(--muted)}
+.progress-footnote{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
+@media(max-width:700px){.progress-class-tabs{display:grid;grid-template-columns:1fr 1fr}.progress-tab{padding:10px 6px}.progress-updated{max-width:105px;text-align:right}}
