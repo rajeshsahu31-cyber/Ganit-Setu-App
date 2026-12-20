@@ -1,7 +1,7 @@
 // ============================================
 // GANIT SETU - HOME MAIN LEADERBOARD
-// केवल Course Progress Test का एक Combined Leaderboard
-// Ranking: Percentage DESC -> कम समय -> पहले Submit
+// केवल Free Test: प्रत्येक अध्याय के Best Score का संयुक्त योग
+// Ranking: कुल अंक DESC; समान अंक पर समान Rank
 // ============================================
 
 let homeWinnerData = [];
@@ -247,7 +247,10 @@ async function loadHomeLeaderboard(){
   if(!data||!data.length){setHomeLeaderboardMessage('<b>अभी Free Test का कोई Result उपलब्ध नहीं है।</b>');return;}
   homeWinnerData=await addHomeProfilePhotos(data.slice(0,10));
   setHomeDateFromResults();
-  renderTopThree(homeWinnerData);renderTopTen(homeWinnerData);updateMyRank(homeWinnerData);startAutoScroll();
+  renderTopThree(homeWinnerData);renderTopTen(homeWinnerData);
+  // Rank पूरे leaderboard से निकालें, केवल Top 10 से नहीं।
+  updateMyRank(data);
+  startAutoScroll();
 }
 
 document.addEventListener('DOMContentLoaded',loadHomeLeaderboard);
