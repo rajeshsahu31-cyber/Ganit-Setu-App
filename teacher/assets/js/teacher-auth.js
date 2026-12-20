@@ -109,7 +109,7 @@ async function teacherLogin() {
     sessionStorage.setItem('ganit_setu_teacher_token', sessionToken);
     saveTeacherSession(teacher);
     status.textContent = '✅ लॉगिन सफल।';
-    location.href = 'students.html';
+    location.href = 'home.html';
   } catch (error) {
     console.error('Teacher Login Error:', error);
     status.textContent = '❌ लॉगिन नहीं हो सका।';
