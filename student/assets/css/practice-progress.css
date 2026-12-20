@@ -2,3 +2,10 @@
 .practice-complete-btn:hover{background:#10558e}.practice-complete-btn:disabled{cursor:default;opacity:1}.practice-complete-btn.practice-done{background:#eaf8ef;border-color:#9bd5ad;color:#18733b}
 .bs-practice-row,.pp-practice-row{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:#f8fbff;border-top:1px solid #e8eef5}
 @media(max-width:560px){.practice-complete-btn{width:100%;min-height:43px}.bs-practice-row,.pp-practice-row{padding:9px}}
+
+/* Separate tabs for Free Test chapter scores and recent attempts */
+.free-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px;padding:5px;background:#f0f6fb;border:1px solid #e0ebf3;border-radius:13px}
+.free-detail-tab{min-width:0;border:1px solid transparent;border-radius:10px;background:transparent;color:#315568;padding:11px 8px;font-size:clamp(12px,3vw,14px);font-weight:800;line-height:1.3;cursor:pointer}
+.free-detail-tab[aria-selected="true"]{background:#1268d6;color:#fff;border-color:#1268d6;box-shadow:0 3px 9px rgba(18,104,214,.16)}
+.free-detail-panel[hidden]{display:none!important}
+.free-detail-panel .card-head{margin-top:2px}
