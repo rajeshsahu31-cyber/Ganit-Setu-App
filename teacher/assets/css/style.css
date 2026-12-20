@@ -317,21 +317,18 @@ body{padding-bottom:76px}
 
 
 
-/* FINAL FIX: restore only the individual progress table to horizontal scroll.
-   Chapter-wise progress rules above are intentionally left unchanged. */
+/* FINAL MOBILE TABLE RULES — keep the two reports independent */
 @media (max-width: 700px) {
+  /* Individual progress: original wide table with student identity pinned. */
   .individual-progress-wrap {
     display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     border: 1px solid var(--line) !important;
     border-radius: 12px !important;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
   }
-
   .individual-progress-table {
     display: table !important;
     width: max-content !important;
@@ -341,26 +338,14 @@ body{padding-bottom:76px}
     border-spacing: 0 !important;
     white-space: nowrap !important;
   }
-
-  .individual-progress-table thead {
-    display: table-header-group !important;
-  }
-
-  .individual-progress-table tbody {
-    display: table-row-group !important;
-    width: auto !important;
-  }
-
+  .individual-progress-table thead { display: table-header-group !important; }
+  .individual-progress-table tbody { display: table-row-group !important; width: auto !important; }
   .individual-progress-table tbody tr {
     display: table-row !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    margin: 0 !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important;
   }
-
   .individual-progress-table th,
   .individual-progress-table td {
     display: table-cell !important;
@@ -374,55 +359,82 @@ body{padding-bottom:76px}
     background: #fff !important;
     font-size: 12px !important;
   }
-
   .individual-progress-table th {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 3 !important;
+    position: sticky !important; top: 0 !important; z-index: 3 !important;
     background: #f2f5fb !important;
-    color: #43516a !important;
   }
-
   .individual-progress-table th:first-child,
   .individual-progress-table td.student-identity {
-    position: sticky !important;
-    left: 0 !important;
-    min-width: 150px !important;
-    width: 150px !important;
-    max-width: 150px !important;
-    text-align: left !important;
-    white-space: normal !important;
-    background: #fff !important;
-    z-index: 2 !important;
-    box-shadow: 3px 0 5px rgba(25, 40, 70, .07) !important;
+    position: sticky !important; left: 0 !important;
+    min-width: 150px !important; width: 150px !important; max-width: 150px !important;
+    text-align: left !important; white-space: normal !important;
+    background: #fff !important; z-index: 2 !important;
+    box-shadow: 3px 0 5px rgba(25,40,70,.07) !important;
   }
-
-  .individual-progress-table th:first-child {
-    z-index: 4 !important;
-    background: #f2f5fb !important;
-  }
-
-  .individual-progress-table td.student-identity {
-    display: table-cell !important;
-    font-weight: 700 !important;
-    font-size: 12px !important;
-  }
-
+  .individual-progress-table th:first-child { z-index: 4 !important; background: #f2f5fb !important; }
+  .individual-progress-table td.student-identity { display: table-cell !important; font-weight: 700 !important; }
   .individual-progress-table td.student-identity::before,
-  .individual-progress-table td[data-label]::before {
-    display: none !important;
-    content: none !important;
-  }
+  .individual-progress-table td[data-label]::before { display: none !important; content: none !important; }
+  .individual-progress-table td small { display: inline !important; white-space: nowrap !important; font-size: 10px !important; }
+  .individual-progress-table td[colspan] { display: table-cell !important; text-align: center !important; white-space: normal !important; }
 
-  .individual-progress-table td small {
-    display: inline !important;
+  /* Chapter progress: keep the already-working sticky chapter column and horizontal scroll. */
+  .chapter-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y;
+  }
+  .chapter-detail-table {
+    display: table !important;
+    width: max-content !important;
+    min-width: 900px !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
     white-space: nowrap !important;
-    font-size: 10px !important;
   }
-
-  .individual-progress-table td[colspan] {
+  .chapter-detail-table thead { display: table-header-group !important; }
+  .chapter-detail-table tbody { display: table-row-group !important; width: auto !important; }
+  .chapter-detail-table tr {
+    display: table-row !important;
+    margin: 0 !important; padding: 0 !important;
+    border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important;
+  }
+  .chapter-detail-table th,
+  .chapter-detail-table td {
     display: table-cell !important;
+    min-width: 76px !important;
+    padding: 10px 9px !important;
     text-align: center !important;
-    white-space: normal !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf0f5 !important;
+    background: #fff !important;
+    font-size: 11px !important;
   }
+  .chapter-detail-table th {
+    position: sticky !important; top: 0 !important; z-index: 3 !important;
+    background: #f7f9fd !important;
+  }
+  .chapter-detail-table th:first-child,
+  .chapter-detail-table td.chapter-name-cell {
+    position: sticky !important; left: 0 !important;
+    min-width: 155px !important; width: 155px !important; max-width: 155px !important;
+    text-align: left !important; white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    background: #fff !important; z-index: 2 !important;
+    box-shadow: 3px 0 5px rgba(25,40,70,.07) !important;
+  }
+  .chapter-detail-table th:first-child { z-index: 4 !important; background: #f7f9fd !important; }
+  .chapter-detail-table td.chapter-name-cell { font-weight: 700 !important; }
+  .chapter-detail-table td::before { display: none !important; content: none !important; }
+  .chapter-detail-table td[colspan] { display: table-cell !important; text-align: center !important; white-space: normal !important; }
 }
