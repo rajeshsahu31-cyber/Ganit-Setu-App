@@ -107,7 +107,7 @@ function questionCard(q,i,total,page){
  const part=page?.partLabel?`<span class="bs-part-label">${hi()?'उपप्रश्न':'Part'} (${esc(page.partLabel)})</span>`:'';
  const solution=page?.solutionHtml??solutionMarkup(q);
  const solutionTitle=page?.partLabel?'':`<div class="bs-hand-s-title">${L.solution} — ${L.question} ${esc(q.question_number)} ${part}</div>`;
- return `<article class="bs-hand-card bs-single-question-page" data-question-card="${i}"><div class="bs-hand-head"><span>${esc(L.page)} · ${esc(q.exercise_number)}</span><span>${L.question} ${esc(q.question_number)}${q.marks?` · ${esc(q.marks)} ${hi()?'अंक':'marks'}`:''}</span></div><div class="bs-hand-paper"><div class="bs-hand-qtitle">${L.question} ${esc(q.question_number)}.</div><div class="bs-hand-question">${safe(q.question_html)}</div>${qi}${qt}${solutionTitle}<div class="bs-hand-solution">${solution}</div>${si}${st}</div><div class="bs-export-actions"><button type="button" class="bs-export-btn" data-one-image="${i}">⬇ ${L.image}</button><button type="button" class="bs-export-btn" data-one-pdf="${i}">⬇ ${L.pdf}</button></div></article>`;
+ return `<article class="bs-hand-card bs-single-question-page" data-question-card="${i}"><div class="bs-hand-head"><span>${esc(L.page)} · ${esc(q.exercise_number)}</span><span>${L.question} ${esc(q.question_number)}${q.marks?` · ${esc(q.marks)} ${hi()?'अंक':'marks'}`:''}</span></div><div class="bs-hand-paper"><div class="bs-hand-qtitle">${L.question} ${esc(q.question_number)}.</div><div class="bs-hand-question">${safe(q.question_html)}</div>${qi}${qt}${solutionTitle}<div class="bs-hand-solution">${solution}</div>${si}${st}</div><div class="bs-export-actions"><button type="button" class="bs-export-btn" data-one-image="${i}">⬇ ${L.image}</button><button type="button" class="bs-export-btn" data-one-pdf="${i}">⬇ ${L.pdf}</button></div><div class="bs-practice-row"><button type="button" class="practice-complete-btn" data-practice-key="${esc(q.id)}">अभ्यास पूरा हुआ</button></div></article>`;
 }
 function fixHindiPunctuation(scope){
 const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode(node){
@@ -144,6 +144,14 @@ function showQuestions(ex){
  root.querySelectorAll('[data-one-image]').forEach(b=>b.onclick=()=>exportOne(+b.dataset.oneImage,'png',b));
  root.querySelectorAll('[data-one-pdf]').forEach(b=>b.onclick=()=>exportOne(+b.dataset.onePdf,'pdf',b));
  $('bsAllPdf').onclick=()=>exportAll(displayPages.length,$('bsAllPdf'));
+ if(window.GanitPracticeProgress){
+   const classLevel=Number(cls);
+   window.GanitPracticeProgress.bind(root,'textbook',classLevel,button=>{
+     const page=displayPages[Number(button.closest('[data-question-card]')?.dataset.questionCard)||0];
+     const q=page?.q||{};
+     return {chapter_number:q.chapter_number,exercise_number:q.exercise_number,question_number:q.question_number,chapter_title:q.chapter_title};
+   }).catch(e=>{console.error(e);root.insertAdjacentHTML('afterbegin',`<div class="bs-empty">अभ्यास प्रगति लोड नहीं हुई: ${esc(e.message)}</div>`);});
+ }
  $('bsPrevSubpage').onclick=()=>showDisplayPage(activeDisplayPage-1);
  $('bsNextSubpage').onclick=()=>showDisplayPage(activeDisplayPage+1);
  showDisplayPage(0);
@@ -165,7 +173,7 @@ async function captureFacebookCard(card){
  if(document.fonts?.ready)await document.fonts.ready;
  await Promise.all([...card.querySelectorAll('img')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;})));
  return window.html2canvas(card,{scale:1,useCORS:true,backgroundColor:'#fffef9',logging:false,windowWidth:1100,onclone:doc=>{
-  doc.querySelectorAll('.bs-export-actions').forEach(x=>x.remove());
+  doc.querySelectorAll('.bs-export-actions,.bs-practice-row').forEach(x=>x.remove());
   // Move the original small card header into the Facebook image's top banner.
   doc.querySelectorAll('.bs-hand-head').forEach(x=>x.remove());
   const target=doc.querySelector(`[data-question-card="${card.dataset.questionCard}"]`);
@@ -228,7 +236,7 @@ const pageW=190,pageH=277,scale=pageW/canvas.width,maxSlice=Math.max(1,Math.floo
 let y=0,page=0;while(y<canvas.height){const h=Math.min(maxSlice,canvas.height-y);const slice=document.createElement('canvas');slice.width=canvas.width;slice.height=h;const ctx=slice.getContext('2d');ctx.fillStyle='#fffef9';ctx.fillRect(0,0,slice.width,slice.height);ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);if(!firstPage||page>0||y>0)pdf.addPage();const mmH=h*scale;pdf.addImage(slice.toDataURL('image/png'),'PNG',10,10,pageW,mmH,undefined,'FAST');y+=h;page++;}
 }
 async function withBusy(btn,fn){const old=btn.textContent;btn.disabled=true;btn.textContent=hi()?'तैयार हो रहा है…':'Preparing…';try{await fn();}catch(e){console.error(e);alert(e.message||'फाइल तैयार नहीं हो सकी।');}finally{btn.disabled=false;btn.textContent=old;}}
-async function captureCard(card){if(!window.html2canvas)throw new Error('इमेज सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।');if(document.fonts?.ready)await document.fonts.ready;return window.html2canvas(card,{scale:2,useCORS:true,backgroundColor:'#fffef9',logging:false,onclone:doc=>{doc.querySelectorAll('.bs-export-actions').forEach(x=>x.remove());doc.querySelectorAll('.bs-hand-paper').forEach(x=>{x.style.overflow='visible';});}});}
+async function captureCard(card){if(!window.html2canvas)throw new Error('इमेज सुविधा लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।');if(document.fonts?.ready)await document.fonts.ready;return window.html2canvas(card,{scale:2,useCORS:true,backgroundColor:'#fffef9',logging:false,onclone:doc=>{doc.querySelectorAll('.bs-export-actions,.bs-practice-row').forEach(x=>x.remove());doc.querySelectorAll('.bs-hand-paper').forEach(x=>{x.style.overflow='visible';});}});}
 function addCanvasSinglePage(pdf,canvas,firstPage){
  const maxW=190,maxH=277,ratio=Math.min(maxW/canvas.width,maxH/canvas.height);
  const w=canvas.width*ratio,h=canvas.height*ratio,x=(210-w)/2,y=(297-h)/2;

@@ -1,116 +1,50 @@
 (function(){
-  const $ = id => document.getElementById(id);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-  const chapterMax = cls => Number(cls)===9 ? 12 : 14;
-  const normalizeClass = v => {
-    const m = String(v ?? '').match(/(?:9|10)/);
-    return m ? Number(m[0]) : 0;
-  };
-
-  function showError(msg){ $('progressError').hidden=false; $('progressError').textContent=msg; }
-  function num(v){ const n=Number(v); return Number.isFinite(n)?n:0; }
-
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
+  const chapterMax=cls=>Number(cls)===9?12:14;
+  const normalizeClass=v=>{const m=String(v??'').match(/(?:9|10)/);return m?Number(m[0]):0;};
+  function showError(message){$('progressError').hidden=false;$('progressError').textContent=message;}
+  function bestByChapter(rows,cls){
+    const n=chapterMax(cls),stats=Array.from({length:n},(_,i)=>({chapter:i+1,best:0,attempts:0,attempted:false}));
+    rows.forEach(r=>{const ch=num(r.chapter_from);if(ch<1||ch>n)return;const score=num(r.score??r.correct_answers);const item=stats[ch-1];item.attempts++;item.attempted=true;if(score>item.best)item.best=score;});
+    return stats;
+  }
+  function renderFreeTest(rows,cls){
+    const chapters=bestByChapter(rows,cls);const totalBest=chapters.reduce((sum,x)=>sum+(x.attempted?x.best:0),0);
+    $('totalTests').textContent=rows.length;$('totalBestScore').textContent=totalBest;$('chaptersAttempted').textContent=chapters.filter(x=>x.attempted).length;
+    $('chapterList').innerHTML=chapters.map(x=>{
+      const score=x.attempted?x.best:0, width=Math.max(0,Math.min(100,score*10));
+      return `<div class="chapter-row ${x.attempted?'':'not-attempted'}"><span class="chapter-name">अध्याय ${x.chapter}</span><div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div><span class="chapter-score">${x.attempted?`${score} / 10`:'—'}</span></div>`;
+    }).join('');
+    const recent=rows.slice().sort((a,b)=>new Date(b.submitted_at||0)-new Date(a.submitted_at||0)).slice(0,8);
+    $('attemptHistory').innerHTML=recent.length?recent.map(r=>{
+      const d=r.submitted_at?new Intl.DateTimeFormat('hi-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(r.submitted_at)):'तारीख उपलब्ध नहीं';
+      return `<div class="attempt-row"><span>अध्याय ${esc(r.chapter_from||'—')} • ${esc(d)}</span><b>${num(r.score??r.correct_answers)} / 10 अंक</b></div>`;
+    }).join(''):'<div class="empty-note">अभी कोई Free Test प्रयास उपलब्ध नहीं है।</div>';
+  }
+  function renderPractice(rows){
+    const book=rows.filter(r=>r.source_type==='textbook'),papers=rows.filter(r=>r.source_type==='previous_paper');
+    $('textbookDone').textContent=book.length;$('papersDone').textContent=papers.length;
+    const recentLine=list=>{if(!list.length)return 'अभी कोई अभ्यास पूरा नहीं हुआ।';const latest=list[0],d=latest.completed_at?new Intl.DateTimeFormat('hi-IN',{day:'2-digit',month:'short'}).format(new Date(latest.completed_at)):'—';const x=latest.details||{};const bits=[];if(x.chapter_number)bits.push(`अध्याय ${x.chapter_number}`);if(x.exercise_number)bits.push(`प्रश्नावली ${x.exercise_number}`);if(x.exam_year)bits.push(`सत्र ${x.exam_year}`);return `हाल का अभ्यास: ${bits.join(' • ')||'प्रश्न पूरा'} (${d})`;};
+    $('textbookRecent').textContent=recentLine(book);$('papersRecent').textContent=recentLine(papers);
+  }
   async function load(){
-    const code=sessionStorage.getItem('ganit_setu_student_id');
-    if(!code){ showError('कृपया पहले Student Login करें।'); return; }
-    if(typeof supabaseClient === 'undefined'){ showError('Supabase connection उपलब्ध नहीं है।'); return; }
-
-    // पहले existing Results RPC से real data लें। यही Student Results page भी उपयोग करता है।
-    const {data:rows,error}=await supabaseClient.rpc('get_ganit_student_results',{p_student_code:code});
-    if(error){
-      console.error('Progress RPC error:', error);
-      showError('प्रगति डेटा लोड नहीं हो सका: '+error.message);
-      return;
-    }
-
-    const raw=Array.isArray(rows)?rows:[];
-    if(!raw.length){
-      $('classLabel').textContent='कक्षा —';
-      renderSummary([]); renderChapters([],0); renderDonut([]); renderTrend([]);
-      return;
-    }
-
-    // RPC में class_level text हो सकता है (जैसे "10", "कक्षा 10वीं"), इसलिए normalize करें।
-    let cls=normalizeClass(raw[0]?.class_level);
-
-    // यदि RPC की rows में class अलग-अलग हो तो session student record से exact class लें।
-    const {data:student}=await supabaseClient
-      .from('students')
-      .select('student_id,full_name,class_level')
-      .eq('student_id',code)
-      .maybeSingle();
-    if(student?.class_level) cls=normalizeClass(student.class_level) || cls;
-
-    if(cls!==9 && cls!==10){
-      showError('विद्यार्थी की कक्षा 9 या 10 नहीं मिली।');
-      return;
-    }
+    const code=sessionStorage.getItem('ganit_setu_student_id');if(!code){showError('कृपया पहले Student Login करें।');return;}
+    if(typeof supabaseClient==='undefined'){showError('Supabase connection उपलब्ध नहीं है।');return;}
+    const {data:student,error:studentError}=await supabaseClient.from('students').select('student_id,full_name,class_level,status').eq('student_id',code).maybeSingle();
+    if(studentError||!student){showError('विद्यार्थी की जानकारी नहीं मिली।');return;}
+    const cls=normalizeClass(student.class_level);if(![9,10].includes(cls)){showError('विद्यार्थी की कक्षा 9 या 10 नहीं मिली।');return;}
     $('classLabel').textContent=`कक्षा ${cls}वीं`;
-
-    const all=raw
-      .filter(r=>normalizeClass(r.class_level)===cls)
-      .sort((a,b)=>new Date(a.submitted_at||0)-new Date(b.submitted_at||0));
-
-    renderSummary(all);
-    renderChapters(all,cls);
-    renderDonut(all);
-    renderTrend(all);
+    const {data:allResults,error}=await supabaseClient.rpc('get_ganit_student_results',{p_student_code:code});
+    if(error){console.error(error);showError('Free Test का रिकॉर्ड लोड नहीं हुआ: '+error.message);return;}
+    const freeRows=(Array.isArray(allResults)?allResults:[]).filter(r=>normalizeClass(r.class_level)===cls&&String(r.test_type||'')==='chapter_practice');
+    renderFreeTest(freeRows,cls);
+    if(window.GanitPracticeProgress){
+      try{const practice=await window.GanitPracticeProgress.get();renderPractice(practice);}
+      catch(e){console.error(e);showError('अध्ययन-अभ्यास का रिकॉर्ड लोड नहीं हुआ: '+e.message);}
+    }
   }
-
-  function renderSummary(rows){
-    $('totalTests').textContent=rows.length || '0';
-    if(!rows.length){ $('avgScore').textContent='—'; $('bestScore').textContent='—'; return; }
-    const percentages=rows.map(r=>num(r.percentage));
-    const avg=percentages.reduce((a,b)=>a+b,0)/percentages.length;
-    $('avgScore').textContent=avg.toFixed(1)+'%';
-    $('bestScore').textContent=Math.max(...percentages).toFixed(1)+'%';
-  }
-
-  function renderChapters(rows,cls){
-    const n=chapterMax(cls);
-    const stats=Array.from({length:n},()=>({correct:0,total:0,attempts:0}));
-    rows.forEach(r=>{
-      const type=String(r.test_type||'');
-      const chFrom=num(r.chapter_from), chTo=num(r.chapter_to);
-      // Exact chapter performance is safely attributable for Chapter Tests.
-      if(type==='chapter_practice' && chFrom>=1 && chFrom<=n){
-        const total=num(r.total_marks || r.total_questions);
-        const correct=num(r.correct_answers ?? r.score);
-        stats[chFrom-1].total+=total; stats[chFrom-1].correct+=correct; stats[chFrom-1].attempts++;
-      }
-      // Daily test is intentionally not assigned across every chapter because it may cover a range.
-    });
-    $('chapterList').innerHTML=stats.map((s,i)=>{
-      if(!s.attempts || !s.total) return `<div class="chapter-row not-attempted"><span class="chapter-name">अध्याय ${i+1}</span><div class="bar-track"></div><span class="chapter-percent">—</span></div>`;
-      const p=Math.max(0,Math.min(100,(s.correct/s.total)*100));
-      return `<div class="chapter-row"><span class="chapter-name">अध्याय ${i+1}</span><div class="bar-track"><div class="bar-fill" style="width:${p.toFixed(1)}%"></div></div><span class="chapter-percent">${p.toFixed(0)}%</span></div>`;
-    }).join('');
-  }
-
-  function renderDonut(rows){
-    let correct=0,total=0;
-    rows.forEach(r=>{ correct+=num(r.correct_answers); total+=num(r.total_marks || r.total_questions); });
-    const wrong=Math.max(0,total-correct);
-    // Existing result RPC does not expose unattempted consistently; treat missing field as 0.
-    const unanswered=Math.max(0,rows.reduce((a,r)=>a+num(r.unanswered_answers ?? r.unattempted ?? r.unanswered_questions),0));
-    $('correctCount').textContent=correct; $('wrongCount').textContent=wrong; $('unansweredCount').textContent=unanswered;
-    const sum=correct+wrong+unanswered;
-    if(!sum){ $('donut').style.background='conic-gradient(#d7e7ec 0 360deg)'; $('donutCenter').textContent='—'; return; }
-    const c=correct/sum*360, w=wrong/sum*360;
-    $('donut').style.background=`conic-gradient(#16a34a 0deg ${c}deg,#ef4444 ${c}deg ${c+w}deg,#d7e7ec ${c+w}deg 360deg)`;
-    $('donutCenter').textContent=Math.round(correct/sum*100)+'%';
-  }
-
-  function renderTrend(rows){
-    if(!rows.length){ $('trend').innerHTML='<div class="loading">अभी पर्याप्त Result उपलब्ध नहीं है।</div>'; return; }
-    const recent=rows.slice(-12);
-    const max=Math.max(100,...recent.map(r=>num(r.percentage)));
-    $('trend').innerHTML=recent.map(r=>{
-      const p=Math.max(0,Math.min(100,num(r.percentage))); const h=(p/max)*100;
-      const d=r.submitted_at?new Intl.DateTimeFormat('hi-IN',{day:'2-digit',month:'short'}).format(new Date(r.submitted_at)):'—';
-      return `<div class="trend-item"><span class="trend-value">${p.toFixed(0)}%</span><div class="trend-bar-wrap"><div class="trend-bar" style="height:${h}%"></div></div><span class="trend-date">${esc(d)}</span></div>`;
-    }).join('');
-  }
-
   document.addEventListener('DOMContentLoaded',load);
 })();
