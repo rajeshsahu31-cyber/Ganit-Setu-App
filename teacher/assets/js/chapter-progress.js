@@ -1,9 +1,9 @@
-/* Chapter-wise progress selector and single compact chapter table.
-   Scores remain unavailable until chapter-level Supabase data is connected. */
+/* Chapter-wise progress: only submitted chapter_practice (Free Test) attempts. */
 (function () {
   let students = [];
   let selectedClass = 9;
   let selectedStudentId = '';
+  let requestNo = 0;
 
   const chapters = {
     9: [
@@ -31,9 +31,83 @@
       .sort((a, b) => String(a.full_name || '').localeCompare(String(b.full_name || ''), 'hi'));
   }
 
-  function render() {
+  function display(value, suffix = '') {
+    return value === null || value === undefined ? '—' : `${Number(value).toFixed(2)}${suffix}`;
+  }
+
+  function performanceClass(label) {
+    if (label === 'बहुत अच्छा') return 'chapter-good';
+    if (label === 'अच्छा') return 'chapter-good';
+    if (label === 'औसत') return 'chapter-average';
+    if (label === 'सुधार आवश्यक') return 'chapter-needs-work';
+    return 'chapter-pending';
+  }
+
+  async function loadReport(student) {
     const host = document.getElementById('chapterProgressContent');
+    if (!host) return;
+    const thisRequest = ++requestNo;
+    const token = sessionStorage.getItem('ganit_setu_teacher_token') || '';
+
+    if (!token) {
+      host.innerHTML = '<div class="progress-empty">शिक्षक का लॉगिन सेशन नहीं मिला। कृपया दोबारा लॉगिन करें।</div>';
+      return;
+    }
+
+    host.innerHTML = '<div class="progress-loading">अध्यायवार परिणाम लोड हो रहे हैं...</div>';
+
+    try {
+      const { data, error } = await supabaseClient.rpc('get_teacher_chapter_progress', {
+        p_token: token,
+        p_student_code: student.student_id,
+        p_class_level: selectedClass
+      });
+      if (error) throw error;
+      if (thisRequest !== requestNo) return;
+
+      const rows = Array.isArray(data) ? data : [];
+      const tableRows = rows.map(row => {
+        const status = row.performance || 'अभी टेस्ट नहीं दिया';
+        const improve = row.improvement === null || row.improvement === undefined
+          ? '—' : `${Number(row.improvement) > 0 ? '+' : ''}${Number(row.improvement).toFixed(2)}`;
+        return `<tr>
+          <td class="chapter-name-cell">${safe(row.chapter_name)}</td>
+          <td>${Number(row.test_count || 0)}</td>
+          <td>${display(row.average_score)}</td>
+          <td>${display(row.best_score)}</td>
+          <td>${display(row.latest_score)}</td>
+          <td>${improve}</td>
+          <td>${Number(row.total_questions || 0)}</td>
+          <td>${display(row.correct_percentage, '%')}</td>
+          <td><span class="${performanceClass(status)}">${safe(status)}</span></td>
+        </tr>`;
+      }).join('');
+
+      host.innerHTML = `
+        <div class="chapter-selected-student">
+          <div><strong>${safe(student.full_name || 'विद्यार्थी')}</strong><small>${safe(student.student_id || '')} · कक्षा ${selectedClass}वीं</small></div>
+          <span class="chapter-pending-badge">केवल Free Chapter Test</span>
+        </div>
+        <div class="chapter-table-wrap">
+          <table class="chapter-detail-table">
+            <thead><tr>
+              <th>अध्याय का नाम</th><th>टेस्ट</th><th>औसत</th><th>बेस्ट</th>
+              <th>नवीनतम</th><th>सुधार</th><th>प्रश्न</th><th>सही %</th><th>प्रदर्शन</th>
+            </tr></thead>
+            <tbody>${tableRows || '<tr><td colspan="9">कोई रिपोर्ट उपलब्ध नहीं है।</td></tr>'}</tbody>
+          </table>
+        </div>
+        <p class="chapter-table-help">केवल सबमिट किए गए Chapter Practice / Free Test शामिल हैं। औसत, बेस्ट और नवीनतम अंक 10 में से हैं। सुधार = पहले प्रयास से नवीनतम प्रयास का अंतर। सही % = सभी प्रयासों में सही उत्तरों का प्रतिशत।</p>`;
+    } catch (error) {
+      if (thisRequest !== requestNo) return;
+      console.error('Chapter Progress RPC Error:', error);
+      host.innerHTML = `<div class="progress-empty">अध्यायवार रिपोर्ट लोड नहीं हो सकी: ${safe(error.message || 'अज्ञात त्रुटि')}</div>`;
+    }
+  }
+
+  function render() {
     const select = document.getElementById('chapterStudentSelect');
+    const host = document.getElementById('chapterProgressContent');
     if (!host || !select) return;
 
     document.querySelectorAll('.chapter-tab').forEach(btn => {
@@ -46,7 +120,6 @@
     if (!list.some(s => String(s.student_id) === selectedStudentId)) {
       selectedStudentId = list.length ? String(list[0].student_id) : '';
     }
-
     select.innerHTML = '<option value="">विद्यार्थी चुनें...</option>' + list.map(s =>
       `<option value="${safe(s.student_id)}">${safe(s.full_name || 'विद्यार्थी')} · ${safe(s.student_id)}</option>`
     ).join('');
@@ -54,32 +127,11 @@
 
     const student = list.find(s => String(s.student_id) === selectedStudentId);
     if (!student) {
+      requestNo++;
       host.innerHTML = '<div class="progress-empty">इस कक्षा में कोई विद्यार्थी नहीं मिला।</div>';
       return;
     }
-
-    const rows = chapters[selectedClass].map(name => `
-      <tr>
-        <td class="chapter-name-cell">${safe(name)}</td>
-        <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
-        <td><span class="chapter-pending">डेटा बाकी</span></td>
-      </tr>`).join('');
-
-    host.innerHTML = `
-      <div class="chapter-selected-student">
-        <div><strong>${safe(student.full_name || 'विद्यार्थी')}</strong><small>${safe(student.student_id || '')} · कक्षा ${selectedClass}वीं</small></div>
-        <span class="chapter-pending-badge">अध्यायवार डेटा कनेक्शन बाकी</span>
-      </div>
-      <div class="chapter-table-wrap">
-        <table class="chapter-detail-table">
-          <thead><tr>
-            <th>अध्याय का नाम</th><th>टेस्ट</th><th>औसत</th><th>बेस्ट</th>
-            <th>नवीनतम</th><th>सुधार</th><th>प्रश्न</th><th>सही %</th><th>प्रदर्शन</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <p class="chapter-table-help">टेस्ट = कुल प्रयास · औसत/बेस्ट/नवीनतम अंक 10 में से · सुधार = पहले और नवीनतम प्रयास का अंतर · सही % = सभी उत्तरों में सही उत्तरों का प्रतिशत।</p>`;
+    loadReport(student);
   }
 
   window.loadChapterProgress = function (list) {
@@ -93,9 +145,8 @@
       selectedStudentId = '';
       render();
     }));
-    const select = document.getElementById('chapterStudentSelect');
-    if (select) select.addEventListener('change', () => {
-      selectedStudentId = select.value;
+    document.getElementById('chapterStudentSelect')?.addEventListener('change', event => {
+      selectedStudentId = event.target.value;
       render();
     });
     render();
