@@ -316,125 +316,20 @@ body{padding-bottom:76px}
 }
 
 
-
-/* FINAL MOBILE TABLE RULES — keep the two reports independent */
-@media (max-width: 700px) {
-  /* Individual progress: original wide table with student identity pinned. */
-  .individual-progress-wrap {
-    display: block !important;
-    width: 100% !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 12px !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  .individual-progress-table {
-    display: table !important;
-    width: max-content !important;
-    min-width: 900px !important;
-    table-layout: auto !important;
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    white-space: nowrap !important;
-  }
-  .individual-progress-table thead { display: table-header-group !important; }
-  .individual-progress-table tbody { display: table-row-group !important; width: auto !important; }
-  .individual-progress-table tbody tr {
-    display: table-row !important;
-    margin: 0 !important; padding: 0 !important;
-    border: 0 !important; border-radius: 0 !important;
-    background: transparent !important; box-shadow: none !important;
-  }
-  .individual-progress-table th,
-  .individual-progress-table td {
-    display: table-cell !important;
-    min-width: 82px !important;
-    padding: 11px 10px !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    vertical-align: middle !important;
-    border: 0 !important;
-    border-bottom: 1px solid #edf0f5 !important;
-    background: #fff !important;
-    font-size: 12px !important;
-  }
-  .individual-progress-table th {
-    position: sticky !important; top: 0 !important; z-index: 3 !important;
-    background: #f2f5fb !important;
-  }
-  .individual-progress-table th:first-child,
-  .individual-progress-table td.student-identity {
-    position: sticky !important; left: 0 !important;
-    min-width: 150px !important; width: 150px !important; max-width: 150px !important;
-    text-align: left !important; white-space: normal !important;
-    background: #fff !important; z-index: 2 !important;
-    box-shadow: 3px 0 5px rgba(25,40,70,.07) !important;
-  }
-  .individual-progress-table th:first-child { z-index: 4 !important; background: #f2f5fb !important; }
-  .individual-progress-table td.student-identity { display: table-cell !important; font-weight: 700 !important; }
-  .individual-progress-table td.student-identity::before,
-  .individual-progress-table td[data-label]::before { display: none !important; content: none !important; }
-  .individual-progress-table td small { display: inline !important; white-space: nowrap !important; font-size: 10px !important; }
-  .individual-progress-table td[colspan] { display: table-cell !important; text-align: center !important; white-space: normal !important; }
-
-  /* Chapter progress: keep the already-working sticky chapter column and horizontal scroll. */
-  .chapter-table-wrap {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    border: 1px solid var(--line) !important;
-    border-radius: 10px !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-x pan-y;
-  }
-  .chapter-detail-table {
-    display: table !important;
-    width: max-content !important;
-    min-width: 900px !important;
-    table-layout: auto !important;
-    border-collapse: separate !important;
-    border-spacing: 0 !important;
-    white-space: nowrap !important;
-  }
-  .chapter-detail-table thead { display: table-header-group !important; }
-  .chapter-detail-table tbody { display: table-row-group !important; width: auto !important; }
-  .chapter-detail-table tr {
-    display: table-row !important;
-    margin: 0 !important; padding: 0 !important;
-    border: 0 !important; border-radius: 0 !important;
-    background: transparent !important; box-shadow: none !important;
-  }
-  .chapter-detail-table th,
-  .chapter-detail-table td {
-    display: table-cell !important;
-    min-width: 76px !important;
-    padding: 10px 9px !important;
-    text-align: center !important;
-    vertical-align: middle !important;
-    white-space: nowrap !important;
-    border: 0 !important;
-    border-bottom: 1px solid #edf0f5 !important;
-    background: #fff !important;
-    font-size: 11px !important;
-  }
-  .chapter-detail-table th {
-    position: sticky !important; top: 0 !important; z-index: 3 !important;
-    background: #f7f9fd !important;
-  }
-  .chapter-detail-table th:first-child,
-  .chapter-detail-table td.chapter-name-cell {
-    position: sticky !important; left: 0 !important;
-    min-width: 155px !important; width: 155px !important; max-width: 155px !important;
-    text-align: left !important; white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    background: #fff !important; z-index: 2 !important;
-    box-shadow: 3px 0 5px rgba(25,40,70,.07) !important;
-  }
-  .chapter-detail-table th:first-child { z-index: 4 !important; background: #f7f9fd !important; }
-  .chapter-detail-table td.chapter-name-cell { font-weight: 700 !important; }
-  .chapter-detail-table td::before { display: none !important; content: none !important; }
-  .chapter-detail-table td[colspan] { display: table-cell !important; text-align: center !important; white-space: normal !important; }
-}
+/* Teacher profile menu and profile page */
+.teacher-menu-wrap{position:relative;display:flex;align-items:center;margin-left:auto}
+.teacher-menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--blue);font-size:23px;cursor:pointer;display:grid;place-items:center}
+.teacher-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:225px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(20,35,70,.16);z-index:30}
+.teacher-dropdown.open{display:block}
+.teacher-dropdown a,.teacher-dropdown button{display:flex;width:100%;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--dark);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.teacher-dropdown a:hover,.teacher-dropdown button:hover{background:var(--soft)}
+.teacher-menu-divider{height:1px;background:var(--line);margin:6px 4px}
+.teacher-logout-btn{color:#b42318!important}
+.teacher-profile-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;max-width:760px;margin:26px auto}
+.teacher-profile-avatar{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:var(--soft);border:3px solid #e7edf8;color:var(--blue);font-size:34px;font-weight:800}
+.teacher-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.teacher-profile-info{padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.teacher-profile-info small{display:block;color:var(--muted);margin-bottom:5px}
+.teacher-profile-info b{overflow-wrap:anywhere}
+.teacher-profile-logout{display:block;width:100%;margin-top:22px;padding:13px 16px;border:0;border-radius:12px;background:#b42318;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.teacher-profile-grid{grid-template-columns:1fr}.teacher-profile-card{padding:18px;margin:18px auto}.topbar{gap:8px;flex-wrap:wrap}.teacher-mini{font-size:13px}}
