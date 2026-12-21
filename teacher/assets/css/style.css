@@ -380,3 +380,98 @@ body{padding-bottom:76px}
 .teacher-mini {
   display: none !important;
 }
+
+
+/* HOME PAGE: अलग-अलग सेक्शन की आसान पहचान के लिए हल्के रंग */
+.teacher-home .school-students-home,
+.school-students-home {
+  background: #eef6ff;
+  border-color: #b9d8ff;
+}
+
+.school-students-home .school-class-box:nth-child(1) {
+  background: #e8f2ff;
+  border-color: #9fc7ff;
+}
+
+.school-students-home .school-class-box:nth-child(2) {
+  background: #fff3e8;
+  border-color: #ffc99b;
+}
+
+.individual-progress-panel {
+  background: #f0fbf5;
+  border-color: #b9e5c8;
+}
+
+.individual-progress-panel .progress-class-tabs {
+  background: #e2f5e9;
+  border-color: #b9e5c8;
+}
+
+.chapter-progress-panel {
+  background: #fff8ed;
+  border-color: #f2d5a8;
+}
+
+.chapter-progress-panel .chapter-progress-tabs {
+  background: #fff0d8;
+  border-color: #f2d5a8;
+}
+
+.school-card {
+  background: #f7f2ff;
+  border: 1px solid #d9c7ff;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.school-card > * {
+  background: #fbf8ff;
+  border-color: #d9c7ff;
+  border-radius: 12px;
+}
+
+.school-card .stats-grid .stat:nth-child(1) {
+  background: #eaf3ff;
+  border-color: #b9d4ff;
+}
+
+.school-card .stats-grid .stat:nth-child(2) {
+  background: #eaf9f0;
+  border-color: #b9e5c8;
+}
+
+.school-card .stats-grid .stat:nth-child(3) {
+  background: #fff5e8;
+  border-color: #f3d1a3;
+}
+
+.school-card .stats-grid .stat:nth-child(4) {
+  background: #f8efff;
+  border-color: #dfc3f5;
+}
+
+.panel.compact:not(.school-students-home):not(.individual-progress-panel):not(.chapter-progress-panel):not(.school-chart-panel) {
+  background: #f1f8ff;
+  border-color: #c3dff5;
+}
+
+.school-chart-panel {
+  background: #f3f7ff;
+  border-color: #c6d5fa;
+}
+
+/* अंदर के कार्ड और टेबल साफ पढ़ने योग्य रहें */
+.school-students-home,
+.individual-progress-panel,
+.chapter-progress-panel,
+.school-chart-panel {
+  color: #243247;
+}
+
+@media (max-width: 600px) {
+  .school-card {
+    padding: 9px;
+  }
+}
