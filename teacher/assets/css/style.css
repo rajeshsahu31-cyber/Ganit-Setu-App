@@ -374,3 +374,9 @@ body{padding-bottom:76px}
     font-size: 8px !important;
   }
 }
+
+
+/* Hide the duplicate greeting in the top header */
+.teacher-mini {
+  display: none !important;
+}
