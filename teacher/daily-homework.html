@@ -51,6 +51,21 @@
 .hw-progress-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
 .hw-progress-box{padding:12px;border:1px solid #e1eaf3;border-radius:12px;background:#f8fbff}.hw-progress-box small{display:block;color:#64748b;font-size:11px}.hw-progress-box strong{display:block;color:#173b60;font-size:22px;margin-top:3px}
 .hw-progress-table{min-width:540px!important}.hw-subtle{font-size:11px;color:#718096}
+.hw-student-progress-list{display:grid;gap:10px;margin:12px 0}
+.hw-student-progress{border:1px solid #dfe8f1;border-radius:13px;background:#fff;overflow:hidden}
+.hw-student-progress>summary{list-style:none;cursor:pointer;padding:12px}
+.hw-student-progress>summary::-webkit-details-marker{display:none}
+.hw-student-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hw-student-identity{min-width:125px;display:flex;flex-direction:column;gap:3px}
+.hw-student-metrics{display:grid;grid-template-columns:repeat(4,minmax(42px,1fr));gap:7px;flex:1;text-align:center}
+.hw-student-metrics span{padding:6px 3px;border-radius:8px;background:#f5f8fb}
+.hw-student-metrics small{display:block;font-size:10px;color:#64748b}
+.hw-student-metrics b{display:block;font-size:16px;color:#173b60}
+.hw-student-metrics .hw-metric-done{color:#16834b}.hw-student-metrics .hw-metric-expired{color:#c2410c}
+.hw-open-hint{display:block;text-align:right;color:#52708c;font-size:11px;margin-top:7px}
+.hw-student-detail-table{min-width:470px!important;margin:0!important}
+.hw-student-progress[open]>summary{background:#f8fbff;border-bottom:1px solid #e6edf4}
+@media(max-width:600px){.hw-student-head{display:block}.hw-student-metrics{margin-top:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.hw-student-identity{min-width:0}.hw-student-metrics span{padding:6px 1px}.hw-student-metrics small{font-size:9px}.hw-student-metrics b{font-size:15px}}
 @media(max-width:600px){.hw-grid{grid-template-columns:1fr}.hw-card{padding:14px}.hw-wrap{padding:0 11px}.hw-intro-icon{width:42px;height:42px;flex-basis:42px}.hw-actions .hw-btn{width:100%}.hw-tabs{gap:5px}.hw-tab{font-size:12px;padding:0 5px}.hw-progress-summary{grid-template-columns:1fr 1fr}.hw-progress-box:last-child{grid-column:1/-1}}
 </style>
 </head>
