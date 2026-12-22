@@ -12,7 +12,7 @@ function getState(h,todayKey){
 }
 function statusInfo(state){
  return {
-  completed:{label:'पूरा किया',icon:'✓',className:'done',detail:'शिक्षक ने आपके गृहकार्य की पूर्णता की पुष्टि कर दी है।'},
+  completed:{label:'पूरा किया',icon:'✓',className:'done',detail:'आपने निर्धारित सभी अध्यायों के टेस्ट सफलतापूर्वक Submit कर दिए हैं।'},
   submitted:{label:'पुष्टि बाकी',icon:'◷',className:'submitted',detail:'आपकी पूर्णता की सूचना शिक्षक को भेज दी गई है। शिक्षक की पुष्टि बाकी है।'},
   expired:{label:'समय समाप्त',icon:'!',className:'expired',detail:'अंतिम तारीख निकल चुकी है। यह गृहकार्य अब समय-सीमा से बाहर है।'},
   pending:{label:'बाकी है',icon:'○',className:'pending',detail:'सामग्री पूरी करने के बाद नीचे दिए बटन से पूर्णता की सूचना दें।'}
@@ -49,7 +49,7 @@ function render(){
   const url=meta?.type==='free_test'?`chapter-test.html?homework_id=${encodeURIComponent(h.homework_id)}`:(isNew?meta.url:(h.title.toLowerCase().includes('पाठ्यपुस्तक')?'textbook-solutions.html':h.title.toLowerCase().includes('प्रश्नपत्र')?'previous-year-paper.html':'chapter-test.html'));
   const typeLabel=meta?.type==='free_test'?'Free Test':meta?.type==='textbook'?'पाठ्यपुस्तक के हल':meta?.type==='previous_paper'?'पिछले सत्र का प्रश्नपत्र':(h.title.toLowerCase().includes('पाठ्यपुस्तक')?'पाठ्यपुस्तक के हल':h.title.toLowerCase().includes('प्रश्नपत्र')?'पिछले सत्र का प्रश्नपत्र':'Free Test');
   let taskDetail='';
-  if(meta?.type==='free_test') taskDetail=`अध्याय ${esc(meta.meta.chapter_from)} से ${esc(meta.meta.chapter_to)} तक प्रत्येक अध्याय के 10 प्रश्नों का टेस्ट क्रम से पूरा करें। सभी अध्याय Submit होने पर गृहकार्य अपने-आप शिक्षक की पुष्टि के लिए भेज दिया जाएगा।`;
+  if(meta?.type==='free_test') taskDetail=`अध्याय ${esc(meta.meta.chapter_from)} से ${esc(meta.meta.chapter_to)} तक प्रत्येक अध्याय के 10 प्रश्नों का टेस्ट क्रम से पूरा करें। सभी अध्यायों के टेस्ट Submit होते ही गृहकार्य अपने-आप पूरा हो जाएगा।`;
   else if(meta?.type==='textbook') taskDetail=`पाठ्यपुस्तक के हल में अध्याय ${esc(meta.meta.chapter)} का अभ्यास ${esc(meta.meta.exercise)} पूरा करें।`;
   else if(meta?.type==='previous_paper') taskDetail=`पिछले सत्र के पेपर में ${esc(meta.meta.year)} का Set ${esc(meta.meta.paper_set)} हल करें।`;
   const issued=(h.created_at_homework||h.created_at||'').slice(0,10);
