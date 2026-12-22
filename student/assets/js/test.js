@@ -731,6 +731,8 @@ function setupCourseTest() {
     $('studentClassInfo').textContent =
       `कक्षा ${classLevel} • कुल ${MAX_CHAPTERS[classLevel]} अध्याय`;
   }
+  const requestedChapter = Number(new URLSearchParams(window.location.search).get('chapter') || 0);
+  if (requestedChapter >= 1 && requestedChapter <= MAX_CHAPTERS[classLevel]) select.value = String(requestedChapter);
 
   $('startCourseBtn').onclick = async () => {
     const chapterTo = Number(select.value);
@@ -868,6 +870,8 @@ function setupChapterTest() {
     $('chapterClassInfo').textContent =
       `कक्षा ${classLevel} • 10 प्रश्न`;
   }
+  const requestedChapter = Number(new URLSearchParams(window.location.search).get('chapter') || 0);
+  if (requestedChapter >= 1 && requestedChapter <= MAX_CHAPTERS[classLevel]) select.value = String(requestedChapter);
 
   $('startChapterBtn').onclick = async () => {
     const chapter = homeworkFreeTestContext ? homeworkFreeTestContext.current : Number(select.value);
@@ -945,6 +949,8 @@ function setupDailyTest() {
     $('dailyClassInfo').textContent =
       `कक्षा ${classLevel} • अधिकतम ${MAX_CHAPTERS[classLevel]} अध्याय`;
   }
+  const requestedChapter = Number(new URLSearchParams(window.location.search).get('chapter') || 0);
+  if (requestedChapter >= 1 && requestedChapter <= MAX_CHAPTERS[classLevel]) select.value = String(requestedChapter);
 
   $('dailyStartBtn').onclick = async () => {
     const message = $('dailyMessage');
