@@ -62,6 +62,7 @@ let startedAt = 0;
 let timerHandle = null;
 let currentTestMeta = null;
 let currentLockedTestId = null;
+let homeworkFreeTestContext = null;
 
 function pickRandomQuestions(items, count = 10) {
   const pool = [...(items || [])];
@@ -633,12 +634,9 @@ async function submitTest(testBoxId, messageBoxId) {
         बिना उत्तर: <b>${r.unattempted}</b><br>
         <small>✓ Result Supabase में save हो गया है।</small>
         <br><br>
-        <button
-          class="primary-btn"
-          onclick="location.href='test-types.html'"
-        >
-          टेस्ट पेज पर जाएँ
-        </button>
+        ${homeworkFreeTestContext && homeworkFreeTestContext.current < homeworkFreeTestContext.to
+          ? `<button class="primary-btn" onclick="location.href='chapter-test.html?homework_id=${encodeURIComponent(homeworkFreeTestContext.id)}&chapter=${homeworkFreeTestContext.current + 1}'">अगला अध्याय शुरू करें (${homeworkFreeTestContext.current + 1}/${homeworkFreeTestContext.to})</button>`
+          : `<button class="primary-btn" onclick="location.href='${homeworkFreeTestContext ? 'teacher-samvad.html' : 'test-types.html'}'">${homeworkFreeTestContext ? 'गृहकार्य सूची पर जाएँ' : 'टेस्ट पेज पर जाएँ'}</button>`}
       </div>
     `;
   } catch (e) {
@@ -801,6 +799,54 @@ function setupCourseTest() {
 // TEST 2: FREE / CHAPTER PRACTICE TEST
 // ============================================
 
+async function loadHomeworkFreeTestContext() {
+  const params = new URLSearchParams(window.location.search);
+  const homeworkId = params.get('homework_id');
+  if (!homeworkId) return;
+
+  const startBtn = $('startChapterBtn');
+  const message = $('chapterMessage');
+  if (startBtn) startBtn.disabled = true;
+  try {
+    const token = sessionStorage.getItem('ganit_setu_student_token') || '';
+    if (!token) throw new Error('विद्यार्थी लॉगिन सत्र नहीं मिला।');
+    const { data, error } = await supabaseClient.rpc('ganit_homework_student_list', { p_token: token });
+    if (error) throw error;
+    const homework = (Array.isArray(data) ? data : []).find(x => String(x.homework_id) === String(homeworkId));
+    if (!homework) throw new Error('यह गृहकार्य आपके खाते में नहीं मिला।');
+    if (homework.status !== 'assigned') throw new Error('यह गृहकार्य पहले ही जमा हो चुका है या इसकी स्थिति बदल चुकी है।');
+    const payload = JSON.parse(homework.instructions || '{}');
+    if (payload.gs_homework_v !== 1 || payload.type !== 'free_test') throw new Error('यह Free Test गृहकार्य नहीं है।');
+    const from = Number(payload.meta?.chapter_from);
+    const to = Number(payload.meta?.chapter_to);
+    if (!from || !to || from > to) throw new Error('गृहकार्य की अध्याय सीमा सही नहीं है।');
+    if (Number(homework.class_level) !== getClassLevel()) throw new Error('यह गृहकार्य दूसरी कक्षा के लिए जारी किया गया है।');
+    const { data: nextChapter, error: progressError } = await supabaseClient.rpc('ganit_homework_free_test_next_chapter', {
+      p_token: token,
+      p_homework_id: homeworkId
+    });
+    if (progressError) throw progressError;
+    const current = Number(nextChapter);
+    if (!current) throw new Error('इस गृहकार्य के सभी अध्याय पहले ही Submit हो चुके हैं। गृहकार्य सूची दोबारा खोलें।');
+
+    homeworkFreeTestContext = { id: String(homeworkId), from, to, current };
+    const select = $('chapterSelect');
+    if (select) {
+      select.value = String(current);
+      select.disabled = true;
+    }
+    const label = document.querySelector('label[for="chapterSelect"]');
+    if (label) label.textContent = `गृहकार्य का अध्याय ${current} (कुल ${from} से ${to})`;
+    const info = $('chapterClassInfo');
+    if (info) info.textContent = `कक्षा ${getClassLevel()} • गृहकार्य अध्याय ${current}/${to} • 10 प्रश्न`;
+    if (startBtn) startBtn.textContent = current < to ? '▶ अध्याय का टेस्ट शुरू करें' : '▶ अंतिम अध्याय का टेस्ट शुरू करें';
+  } catch (e) {
+    if (message) message.innerHTML = `<div class="error-box">${esc(e.message || 'गृहकार्य लोड नहीं हुआ।')}</div>`;
+  } finally {
+    if (startBtn) startBtn.disabled = false;
+  }
+}
+
 function setupChapterTest() {
   if (!$('chapterSelect')) return;
 
@@ -824,7 +870,7 @@ function setupChapterTest() {
   }
 
   $('startChapterBtn').onclick = async () => {
-    const chapter = Number(select.value);
+    const chapter = homeworkFreeTestContext ? homeworkFreeTestContext.current : Number(select.value);
     const message = $('chapterMessage');
 
     if (!chapter) {
@@ -871,6 +917,8 @@ function setupChapterTest() {
         `<div class="error-box">${esc(e.message)}</div>`;
     }
   };
+
+  loadHomeworkFreeTestContext();
 }
 
 // ============================================

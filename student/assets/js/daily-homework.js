@@ -46,10 +46,10 @@ function render(){
   const meta=parse(h.instructions),isNew=!!meta;
   const info=statusInfo(h.state);
   const note=isNew?(meta.note||''):'';
-  const url=isNew?meta.url:(h.title.toLowerCase().includes('पाठ्यपुस्तक')?'textbook-solutions.html':h.title.toLowerCase().includes('प्रश्नपत्र')?'previous-year-paper.html':'chapter-test.html');
+  const url=meta?.type==='free_test'?`chapter-test.html?homework_id=${encodeURIComponent(h.homework_id)}`:(isNew?meta.url:(h.title.toLowerCase().includes('पाठ्यपुस्तक')?'textbook-solutions.html':h.title.toLowerCase().includes('प्रश्नपत्र')?'previous-year-paper.html':'chapter-test.html'));
   const typeLabel=meta?.type==='free_test'?'Free Test':meta?.type==='textbook'?'पाठ्यपुस्तक के हल':meta?.type==='previous_paper'?'पिछले सत्र का प्रश्नपत्र':(h.title.toLowerCase().includes('पाठ्यपुस्तक')?'पाठ्यपुस्तक के हल':h.title.toLowerCase().includes('प्रश्नपत्र')?'पिछले सत्र का प्रश्नपत्र':'Free Test');
   let taskDetail='';
-  if(meta?.type==='free_test') taskDetail=`Free Test में अध्याय ${esc(meta.meta.chapter_from)} से अध्याय ${esc(meta.meta.chapter_to)} तक का टेस्ट करें।`;
+  if(meta?.type==='free_test') taskDetail=`अध्याय ${esc(meta.meta.chapter_from)} से ${esc(meta.meta.chapter_to)} तक प्रत्येक अध्याय के 10 प्रश्नों का टेस्ट क्रम से पूरा करें। सभी अध्याय Submit होने पर गृहकार्य अपने-आप शिक्षक की पुष्टि के लिए भेज दिया जाएगा।`;
   else if(meta?.type==='textbook') taskDetail=`पाठ्यपुस्तक के हल में अध्याय ${esc(meta.meta.chapter)} का अभ्यास ${esc(meta.meta.exercise)} पूरा करें।`;
   else if(meta?.type==='previous_paper') taskDetail=`पिछले सत्र के पेपर में ${esc(meta.meta.year)} का Set ${esc(meta.meta.paper_set)} हल करें।`;
   const issued=(h.created_at_homework||h.created_at||'').slice(0,10);
@@ -62,7 +62,7 @@ function render(){
    <div class="hw-task-box"><span class="hw-task-icon">📘</span><div><b>आपको यह करना है</b><p>${taskDetail||'शिक्षक द्वारा दिया गया गृहकार्य ऐप में उपलब्ध संबंधित सामग्री से पूरा करें।'}</p></div></div>
    ${note?`<div class="hw-teacher-note"><b>शिक्षक के निर्देश</b><p>${esc(note)}</p></div>`:''}
    <div class="hw-card-footer"><p class="hw-state-detail">${info.detail}</p><div class="hw-card-actions"><a class="hw-open-content" href="${esc(url)}"><span>📖</span> सामग्री खोलें <span>→</span></a>
-   ${h.state==='pending'?`<button class="hw-submit-done" type="button" data-homework="${esc(h.homework_id)}">✓ मैंने पूरा कर लिया</button>`:''}
+   ${h.state==='pending' && meta?.type!=='free_test'?`<button class="hw-submit-done" type="button" data-homework="${esc(h.homework_id)}">✓ मैंने पूरा कर लिया</button>`:''}
    </div></div>
   </article>`;
  }).join('');
