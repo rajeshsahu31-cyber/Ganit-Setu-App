@@ -62,6 +62,7 @@
 <nav class="hw-tabs" role="tablist" aria-label="गृहकार्य विकल्प">
  <button class="hw-tab active" id="newHomeworkTab" type="button" role="tab" aria-selected="true" aria-controls="newHomeworkPanel">＋ नया गृहकार्य दें</button>
  <button class="hw-tab" id="givenHomeworkTab" type="button" role="tab" aria-selected="false" aria-controls="givenHomeworkPanel">📋 दिए गए गृहकार्य</button>
+ <button class="hw-tab" id="testProgressTab" type="button" role="tab" aria-selected="false" aria-controls="testProgressPanel">📊 टेस्ट प्रगति</button>
 </nav>
 <section class="hw-card hw-panel" id="newHomeworkPanel" role="tabpanel" aria-labelledby="newHomeworkTab">
  <p class="hw-section-kicker">नया कार्य निर्धारित करें</p><h2>नया गृहकार्य दें</h2>
@@ -82,9 +83,10 @@
  <p class="hw-note">रिपोर्ट में आज की तारीख पहले से चुनी गई है। पुरानी तारीख चुनकर उस दिन जारी गृहकार्य देख सकते हैं।</p>
  <div class="hw-filter-row"><div class="hw-field"><label for="reportDate">गृहकार्य जारी होने की तारीख</label><input id="reportDate" type="date"></div><button class="hw-btn secondary" id="allHomeworkDates" type="button">सभी तारीखें</button></div>
  <div id="homeworkList"><div class="hw-empty">रिकॉर्ड लोड हो रहे हैं…</div></div>
- <div class="hw-divider" style="height:1px;background:#edf1f5;margin:22px 0"></div>
- <p class="hw-section-kicker">शुरुआत से अब तक</p><h2>विद्यार्थियों की कुल टेस्ट प्रगति</h2>
- <p class="hw-note">कक्षा के उपलब्ध टेस्टों में से प्रत्येक विद्यार्थी ने कितने टेस्ट पूरे किए और कितने बाकी हैं।</p>
+</section>
+<section class="hw-card hw-panel" id="testProgressPanel" role="tabpanel" aria-labelledby="testProgressTab" hidden>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><p class="hw-section-kicker">शुरुआत से अब तक</p><h2>विद्यार्थियों की कुल टेस्ट प्रगति</h2></div><button class="hw-btn secondary" id="refreshProgress" type="button">↻ रिफ्रेश</button></div>
+ <p class="hw-note">टेस्ट शुरू होने से आज तक प्रत्येक विद्यार्थी ने कितने टेस्ट पूरे किए और कितने अधूरे हैं।</p>
  <div id="overallProgress"><div class="hw-empty">प्रगति रिपोर्ट लोड हो रही है…</div></div>
 </section>
 </main>
