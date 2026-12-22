@@ -18,6 +18,10 @@
 .hw-field input,.hw-field select,.hw-field textarea{width:100%;min-height:44px;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd8e6;border-radius:11px;background:#fff;font:inherit;color:#20364d}
 .hw-field textarea{min-height:76px;resize:vertical}
 .hw-field input:focus,.hw-field select:focus,.hw-field textarea:focus{outline:3px solid #dceaff;border-color:#4386d5}
+.hw-class-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border:1px solid #d6e3f1;border-radius:13px;background:#f1f6fc}
+.hw-class-tab{min-height:43px;border:0;border-radius:9px;background:transparent;color:#45627e;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .18s,box-shadow .18s,color .18s}
+.hw-class-tab.active{background:#1769c2;color:#fff;box-shadow:0 3px 9px rgba(23,105,194,.2)}
+.hw-class-tab:focus-visible{outline:3px solid #a9cefa;outline-offset:2px}
 .hw-help{display:flex;gap:8px;align-items:flex-start;margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#f3f8ff;color:#3d5876;font-size:12px;line-height:1.55}
 .hw-help span{font-size:16px}
 .hw-divider{height:1px;background:#edf1f5;margin:17px 0}
@@ -61,7 +65,13 @@
   <p class="hw-note">सिर्फ सामग्री चुनें और अंतिम तारीख तय करें। प्रश्न या PDF दोबारा अपलोड करने की जरूरत नहीं है।</p>
 
   <div class="hw-grid" style="margin-top:16px">
-    <div class="hw-field"><label for="hwClass">1. कक्षा</label><select id="hwClass"><option value="9">कक्षा 9</option><option value="10">कक्षा 10</option></select></div>
+    <div class="hw-field hw-class-field"><label>1. कक्षा चुनें</label>
+      <div class="hw-class-tabs" role="tablist" aria-label="कक्षा चुनें">
+        <button type="button" class="hw-class-tab active" data-class="9" role="tab" aria-selected="true">कक्षा 9</button>
+        <button type="button" class="hw-class-tab" data-class="10" role="tab" aria-selected="false">कक्षा 10</button>
+      </div>
+      <input type="hidden" id="hwClass" value="9">
+    </div>
     <div class="hw-field"><label for="hwType">2. गृहकार्य का प्रकार</label><select id="hwType"><option value="free_test">Free Test</option><option value="textbook">पाठ्यपुस्तक के हल</option><option value="previous_paper">पिछले सत्र का प्रश्नपत्र</option></select></div>
     <div class="hw-field"><label for="hwDate">3. जमा करने की अंतिम तारीख</label><input id="hwDate" type="date"><p class="hw-note">तारीख निकलने पर अधूरे कार्य की स्थिति अपने आप “समय समाप्त” होगी।</p></div>
     <div class="hw-field"><label for="hwAudience">4. किसे देना है?</label><select id="hwAudience"><option value="all">पूरी कक्षा</option><option value="selected">चुने हुए विद्यार्थी</option></select></div>
