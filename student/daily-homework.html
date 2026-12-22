@@ -28,9 +28,12 @@
 .work-btn{display:inline-block;color:#1765c5;text-decoration:none;font-weight:700;font-size:13px;margin-bottom:12px}
 @media(max-width:480px){.work-wrap{padding:0 10px}.work-head{padding:16px}.work-head h1{font-size:20px}.work-actions>*{width:100%}}
 
-.hw-main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 12px}
-.hw-main-tab{border:1px solid #d7e2ef;background:#fff;color:#36516d;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:800;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px}
-.hw-main-tab span{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#edf3fa;color:#315b88;font-size:11px}
+/* बड़े और आसानी से टैप होने वाले मुख्य टैब */
+.hw-main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 16px;width:100%}
+.hw-main-tab{min-height:62px;border:2px solid #cbd9e9;background:#fff;color:#284766;border-radius:15px;padding:14px 16px;font-size:17px;line-height:1.35;font-weight:850;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:11px;box-shadow:0 3px 10px rgba(20,55,100,.07);transition:background .18s,border-color .18s,transform .18s}
+.hw-main-tab:active{transform:scale(.985)}
+.hw-main-tab span{display:inline-grid;place-items:center;min-width:29px;height:29px;padding:0 8px;border-radius:20px;background:#e7eff9;color:#244f7e;font-size:13px;font-weight:900}
+
 .hw-main-tab.active{background:#1765c5;border-color:#1765c5;color:#fff;box-shadow:0 4px 12px rgba(23,101,197,.16)}
 .hw-main-tab.active span{background:rgba(255,255,255,.2);color:#fff}
 .hw-history-filter{background:#f5f8fc;border:1px solid #e0e8f2;border-radius:12px;padding:12px;margin:0 0 14px}
@@ -38,7 +41,13 @@
 .hw-history-filter>div{display:flex;gap:8px;align-items:center}
 .hw-history-filter input{min-width:0;flex:1;border:1px solid #cbd8e7;border-radius:9px;padding:9px;background:#fff;color:#243b53;font:inherit}
 .hw-history-filter button{border:1px solid #cbd8e7;border-radius:9px;background:#fff;color:#24578e;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer}
-@media(max-width:480px){.hw-history-filter>div{align-items:stretch;flex-direction:column}.hw-history-filter input,.hw-history-filter button{width:100%;box-sizing:border-box}}
+@media(max-width:480px){
+ .hw-main-tabs{gap:8px;margin:18px 0 14px}
+ .hw-main-tab{min-height:60px;padding:12px 7px;font-size:15px;gap:7px;border-radius:13px}
+ .hw-main-tab span{min-width:27px;height:27px;font-size:12px;padding:0 6px}
+ .hw-history-filter>div{align-items:stretch;flex-direction:column}
+ .hw-history-filter input,.hw-history-filter button{width:100%;box-sizing:border-box}
+}
 
 </style>
 </head>
