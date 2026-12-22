@@ -285,7 +285,9 @@ async function loadAssignments() {
   $('homeworkList').innerHTML = rows.map(h => {
    const assigned = h.teacher_homework_students || [];
    const homeworkInfo = parseInstructions(h.instructions);
-   const isFreeTest = homeworkInfo?.type === 'free_test';
+   const isFreeTest =
+  homeworkInfo?.type === 'free_test' ||
+  /^Free Test\b/i.test(String(h.title || ''));
 
    const state = x =>
     x.status === 'completed' ||
