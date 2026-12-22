@@ -18,14 +18,6 @@
 .progress-label{font-size:12px;color:#5d4b91;font-weight:700}
 .work-status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#fff3d6;color:#8a5b00}
 .work-status.done{background:#e3f7e9;color:#18713a}
-.work-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
-.work-tab{border:1px solid #ded8ef;background:#fff;color:#51466f;border-radius:12px;padding:12px 8px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.work-tab.active{background:#6e50bd;border-color:#6e50bd;color:#fff;box-shadow:0 5px 14px rgba(91,65,160,.18)}
-.work-filter{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4def4;border-radius:13px;padding:11px 13px;margin:10px 0}
-.work-filter label{font-size:12px;font-weight:800;color:#51466f;white-space:nowrap}
-.work-filter input{min-width:0;flex:1;border:1px solid #d9d2e9;border-radius:9px;padding:9px;font:inherit;color:#30264f}
-.work-action{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:9px 14px;border-radius:10px;background:#6e50bd;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
-.work-date{font-weight:800;color:#51466f}
 .work-empty{text-align:center;color:#718096;padding:22px 8px}
 @media(max-width:480px){.work-wrap{padding:0 10px}.work-head{padding:17px}.work-head h1{font-size:20px}}
 </style>
@@ -33,13 +25,8 @@
 <body>
 <header class="simple-header"><a href="home.html">← होम</a><b>🎯 Daily Instructions</b></header>
 <main class="work-wrap">
-<section class="work-head"><h1>📝 टेस्ट</h1><p>आज जारी किए गए टेस्ट यहाँ दिखेंगे। पुराने टेस्ट तारीख के अनुसार हिस्ट्री में देख सकते हैं और चाहें तो दोबारा चुनकर दे सकते हैं।</p></section>
-<div class="work-tabs" role="tablist" aria-label="टेस्ट सूची">
-  <button class="work-tab active" id="todayTab" type="button" role="tab" aria-selected="true">आज के टेस्ट</button>
-  <button class="work-tab" id="historyTab" type="button" role="tab" aria-selected="false">टेस्ट हिस्ट्री</button>
-</div>
-<div class="work-filter" id="historyFilter" hidden><label for="historyDate">तारीख चुनें</label><input id="historyDate" type="date" aria-label="हिस्ट्री की तारीख"></div>
-<div id="instructionList"><div class="work-card work-empty">टेस्ट लोड हो रहे हैं...</div></div>
+<section class="work-head"><h1>🎯 आज के अध्ययन लक्ष्य</h1><p>शिक्षक द्वारा दिए गए टेस्ट और अध्ययन लक्ष्य यहाँ देखें। आप अन्य टेस्ट भी कर सकते हैं।</p></section>
+<div id="instructionList"><div class="work-card work-empty">लक्ष्य लोड हो रहे हैं...</div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase.js"></script>
