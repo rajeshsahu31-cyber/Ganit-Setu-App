@@ -1,195 +1,138 @@
-
-<!doctype html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>गणित सेतु | Daily Homework</title>
-<link rel="stylesheet" href="assets/css/style.css">
-
-<style>
-.hw-wrap{max-width:940px;margin:18px auto 100px;padding:0 14px}
-.hw-intro{display:flex;align-items:flex-start;gap:12px}
-.hw-intro-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:#e7f0ff;font-size:25px}
-.hw-card{background:#fff;border:1px solid #dce5ef;border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 5px 18px rgba(20,55,100,.045)}
-.hw-card h2{font-size:18px;margin:0 0 7px;color:#18324d}
-.hw-note{font-size:12px;color:#64748b;line-height:1.65;margin:5px 0 0}
-.hw-section-kicker{font-size:11px;font-weight:800;letter-spacing:.04em;color:#1769c2;margin:0 0 6px}
-.hw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.hw-field label{display:block;font-weight:750;font-size:13px;margin-bottom:7px;color:#294663}
-.hw-field input,.hw-field select,.hw-field textarea{width:100%;min-height:44px;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd8e6;border-radius:11px;background:#fff;font:inherit;color:#20364d}
-.hw-field textarea{min-height:76px;resize:vertical}
-.hw-field input:focus,.hw-field select:focus,.hw-field textarea:focus{outline:3px solid #dceaff;border-color:#4386d5}
-.hw-class-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border:1px solid #d6e3f1;border-radius:13px;background:#f1f6fc}
-.hw-class-tab{min-height:43px;border:0;border-radius:9px;background:transparent;color:#45627e;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .18s,box-shadow .18s,color .18s}
-.hw-class-tab.active{background:#1769c2;color:#fff;box-shadow:0 3px 9px rgba(23,105,194,.2)}
-.hw-class-tab:focus-visible{outline:3px solid #a9cefa;outline-offset:2px}
-.hw-help{display:flex;gap:8px;align-items:flex-start;margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#f3f8ff;color:#3d5876;font-size:12px;line-height:1.55}
-.hw-help span{font-size:16px}
-.hw-divider{height:1px;background:#edf1f5;margin:17px 0}
-.hw-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.hw-btn{border:0;border-radius:11px;padding:12px 17px;background:#1769c2;color:#fff;font-weight:800;cursor:pointer;min-height:43px}
-.hw-btn:disabled{opacity:.55;cursor:not-allowed}
-.hw-btn.secondary{background:#edf4fc;color:#185b9f;border:1px solid #cbdff3}
-.hw-message{font-size:12px;color:#52677f;line-height:1.6;margin:11px 0 0}
-.hw-assignment{border:1px solid #e0e8f0;border-radius:14px;padding:14px;margin:11px 0;background:#fff}
-.hw-assignment-title{font-size:14px;color:#18324d}
-.hw-assignment-meta{font-size:12px;color:#64748b;margin-top:5px;line-height:1.6}
-.hw-stats{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
-.hw-pill{border-radius:20px;padding:6px 10px;font-size:11px;font-weight:750;background:#edf4fc;color:#275b8c}
-.hw-pill.done{background:#e7f7ed;color:#18713a}
-.hw-pill.wait{background:#fff4dc;color:#865b00}
-.hw-pill.sent{background:#eaf1ff;color:#2455a6}
-.hw-pill.expired{background:#fff0f0;color:#b42318}
-.hw-assignment details{border-top:1px solid #edf1f5;padding-top:10px;margin-top:10px}
-.hw-assignment summary{cursor:pointer;color:#185b9f;font-size:12px;font-weight:800}
-.hw-status-legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.hw-status-legend span{font-size:11px;color:#5d6e82}
-.hw-empty{padding:20px;text-align:center;color:#718096;background:#f8fafc;border:1px dashed #d6e0ea;border-radius:12px}
-.hw-table-wrap{overflow-x:auto}
-.hw-table-wrap table{min-width:450px;width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
-.hw-table-wrap th,.hw-table-wrap td{padding:9px 8px;border-bottom:1px solid #edf1f5;text-align:left}
-.hw-table-wrap th{color:#52677f;background:#f8fafc}
-#studentPicker{margin-top:12px;background:#f8fbff;border:1px solid #dce8f6;border-radius:13px;padding:13px}
-#studentPicker label{font-size:13px;color:#294663}
-
-@media(max-width:600px){
-.hw-grid{grid-template-columns:1fr}
-.hw-card{padding:14px}
-.hw-wrap{padding:0 11px}
-.hw-intro-icon{width:42px;height:42px;flex-basis:42px}
-.hw-actions .hw-btn{width:100%}
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const teacherToken=sessionStorage.getItem('ganit_setu_teacher_token')||'';
+let students=[], sourceMeta={};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(id,t)=>$(id).textContent=t;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+function chapterOptions(){const max=Number($('hwClass').value)===9?12:14;return Array.from({length:max},(_,i)=>`<option value="${i+1}">अध्याय ${i+1}</option>`).join('');}
+async function loadStudents(){
+ const {data,error}=await supabaseClient.rpc('ganit_homework_teacher_students',{
+  p_token:teacherToken,p_class:Number($('hwClass').value)
+ });
+ if(error)throw error;
+ students=Array.isArray(data)?data:[];
+ $('studentPicker').innerHTML='<b>विद्यार्थी चुनें</b>'+students.map(s=>`<label style="display:flex;gap:8px;padding:7px 0"><input type="checkbox" value="${esc(s.student_id)}">${esc(s.full_name)}</label>`).join('')||'इस कक्षा में विद्यार्थी नहीं मिले।';
 }
-</style>
-</head>
+async function renderDetails(){
+ const type=$('hwType').value, cls=Number($('hwClass').value), host=$('hwDetails');
+ sourceMeta={};
+ if(type==='free_test'){
+  host.innerHTML=`<div class="hw-field"><label for="hwFrom">किस अध्याय से</label><select id="hwFrom">${chapterOptions()}</select></div><div class="hw-field"><label for="hwTo">किस अध्याय तक</label><select id="hwTo">${chapterOptions()}</select></div>`;
+  return;
+ }
+ if(type==='textbook'){
+  const {data,error}=await supabaseClient.from('textbook_solutions').select('chapter_number,chapter_title,exercise_number').eq('class_level',cls).eq('is_published',true).order('chapter_number').order('exercise_number');
+  if(error)throw error;
+  const rows=data||[], chapters=[...new Map(rows.map(r=>[String(r.chapter_number),r])).values()];
+  host.innerHTML=`<div class="hw-field"><label for="hwChapter">अध्याय</label><select id="hwChapter">${chapters.map(r=>`<option value="${esc(r.chapter_number)}">${esc(r.chapter_title||'अध्याय '+r.chapter_number)}</option>`).join('')}</select></div><div class="hw-field"><label for="hwExercise">अभ्यास</label><select id="hwExercise"></select></div>`;
+  const fill=()=>{const c=$('hwChapter').value, ex=[...new Set(rows.filter(r=>String(r.chapter_number)===c).map(r=>String(r.exercise_number)).filter(Boolean))];$('hwExercise').innerHTML=ex.map(x=>`<option value="${esc(x)}">अभ्यास ${esc(x)}</option>`).join('')||'<option value="">अभ्यास उपलब्ध नहीं</option>';};
+  $('hwChapter').onchange=fill;fill();sourceMeta={rows};return;
+ }
+ const [o,w]=await Promise.all([
+  supabaseClient.from('objective_questions').select('exam_year,paper_set,medium,maths_level').eq('class_level',cls).eq('status','published').eq('is_active',true),
+  supabaseClient.from('written_questions').select('exam_year,paper_set,medium,maths_level').eq('class_level',cls).in('marks',[2,3,4]).eq('status','published').eq('is_active',true)
+ ]);
+ if(o.error)throw o.error;if(w.error)throw w.error;
+ const rows=[...(o.data||[]),...(w.data||[])], years=[...new Set(rows.map(r=>String(r.exam_year||'')).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+ host.innerHTML=`<div class="hw-field"><label for="hwYear">सत्र</label><select id="hwYear">${years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join('')}</select></div><div class="hw-field"><label for="hwSet">पेपर सेट</label><select id="hwSet"></select></div>`;
+ const fill=()=>{const year=$('hwYear').value,sets=[...new Set(rows.filter(r=>String(r.exam_year)===year).map(r=>String(r.paper_set||'')).filter(Boolean))].sort();$('hwSet').innerHTML=sets.map(s=>`<option value="${esc(s)}">${esc(/^set\s/i.test(s)?s:'Set '+s)}</option>`).join('')||'<option value="">सेट उपलब्ध नहीं</option>';};
+ $('hwYear').onchange=fill;fill();sourceMeta={rows};
+}
 
-<body>
-
-<header class="topbar">
-  <div class="brand-inline">
-    <span class="logo-small">GS</span>
-    <b>गणित सेतु</b>
-    <span class="tag">शिक्षक पैनल</span>
-  </div>
-  <div class="teacher-mini">नमस्ते, <b id="teacherName">शिक्षक</b></div>
-</header>
-
-<main class="hw-wrap">
-
-<a class="back-link" href="home.html">← शिक्षक डैशबोर्ड</a>
-
-<section class="feature-hero hw-intro">
-  <div class="hw-intro-icon">📚</div>
-  <div>
-    <p class="eyebrow">TEACHER PANEL</p>
-    <h1>Daily Homework</h1>
-    <p>विद्यार्थियों को GANIT SETU में पहले से उपलब्ध सामग्री पूरी करने के लिए गृहकार्य दें।</p>
-  </div>
-</section>
-
-<section class="hw-card">
-
-  <p class="hw-section-kicker">नया कार्य निर्धारित करें</p>
-  <h2>नया गृहकार्य दें</h2>
-  <p class="hw-note">सिर्फ सामग्री चुनें और अंतिम तारीख तय करें। प्रश्न या PDF दोबारा अपलोड करने की जरूरत नहीं है।</p>
-
-  <div class="hw-grid" style="margin-top:16px">
-
-    <div class="hw-field hw-class-field">
-      <label>1. कक्षा चुनें</label>
-      <div class="hw-class-tabs" role="tablist" aria-label="कक्षा चुनें">
-        <button type="button" class="hw-class-tab active" data-class="9" role="tab" aria-selected="true">कक्षा 9</button>
-        <button type="button" class="hw-class-tab" data-class="10" role="tab" aria-selected="false">कक्षा 10</button>
-      </div>
-      <input type="hidden" id="hwClass" value="9">
-    </div>
-
-    <div class="hw-field">
-      <label for="hwType">2. गृहकार्य का प्रकार</label>
-      <select id="hwType">
-        <option value="free_test">Free Test</option>
-        <option value="textbook">पाठ्यपुस्तक के हल</option>
-        <option value="previous_paper">पिछले सत्र का प्रश्नपत्र</option>
-      </select>
-    </div>
-
-    <div class="hw-field">
-      <label for="hwDate">3. जमा करने की अंतिम तारीख</label>
-      <input id="hwDate" type="date">
-      <p class="hw-note">तारीख निकलने पर अधूरे कार्य की स्थिति अपने आप “समय समाप्त” होगी।</p>
-    </div>
-
-    <div class="hw-field">
-      <label for="hwAudience">4. किसे देना है?</label>
-      <select id="hwAudience">
-        <option value="all">पूरी कक्षा</option>
-        <option value="selected">चुने हुए विद्यार्थी</option>
-      </select>
-    </div>
-
-  </div>
-
-  <div id="hwDetails" class="hw-grid" style="margin-top:14px"></div>
-  <div id="studentPicker" hidden></div>
-
-  <div class="hw-field" style="margin-top:15px">
-    <label for="hwNote">विद्यार्थियों के लिए निर्देश (वैकल्पिक)</label>
-    <textarea id="hwNote" rows="2" placeholder="उदाहरण: निर्धारित तारीख तक ऐप में उपलब्ध सामग्री पूरी करें।"></textarea>
-  </div>
-
-  <div class="hw-help">
-    <span>💡</span>
-    <div>गृहकार्य जारी होने के बाद यह चुने गए विद्यार्थियों के Student Panel के <b>होमवर्क</b> टैब में दिखाई देगा।</div>
-  </div>
-
-  <div class="hw-actions">
-    <button class="hw-btn" id="publishHomework">गृहकार्य जारी करें</button>
-  </div>
-
-  <p id="hwMessage" class="hw-message" aria-live="polite">गृहकार्य जारी करने से पहले कक्षा, सामग्री और अंतिम तारीख जाँच लें।</p>
-
-</section>
-
-<section class="hw-card">
-
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-    <div>
-      <p class="hw-section-kicker">निगरानी और प्रगति</p>
-      <h2>दिए गए गृहकार्य</h2>
-    </div>
-    <button class="hw-btn secondary" id="refreshHomework">↻ रिफ्रेश</button>
-  </div>
-
-  <div class="hw-status-legend">
-    <span>🟢 पूरा किया</span>
-    <span>🟠 बाकी है</span>
-    <span>🔴 समय समाप्त</span>
-  </div>
-
-  <p class="hw-note">
-    Free Test सभी निर्धारित अध्यायों के टेस्ट Submit होते ही अपने-आप पूरा हो जाएगा; इसमें शिक्षक की पुष्टि आवश्यक नहीं है।
-  </p>
-
-  <div id="homeworkList" class="hw-note" style="margin-top:14px">
-    रिकॉर्ड लोड हो रहे हैं…
-  </div>
-
-</section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/supabase.js"></script>
-<script src="assets/js/daily-homework.js"></script>
-
-<nav class="teacher-bottom-nav" aria-label="मुख्य नेविगेशन">
-  <a href="home.html"><span>⌂</span><small>होम</small></a>
-  <a href="school-results.html"><span>📊</span><small>रिजल्ट</small></a>
-  <a href="daily-work.html"><span>📚</span><small>दैनिक कार्य</small></a>
-  <a href="tet.html"><span>📝</span><small>TET</small></a>
-  <a href="profile.html"><span>👤</span><small>प्रोफाइल</small></a>
-</nav>
-
-</body>
-</html>
+function sourceInfo(){
+ const type=$('hwType').value;
+ if(type==='free_test'){let a=Number($('hwFrom').value),b=Number($('hwTo').value);if(a>b)throw new Error('अंतिम अध्याय, शुरुआती अध्याय से कम नहीं हो सकता।');return {type,label:`Free Test — अध्याय ${a} से ${b} तक`,url:'chapter-test.html',meta:{chapter_from:a,chapter_to:b}};}
+ if(type==='textbook'){const c=$('hwChapter').value,e=$('hwExercise').value;if(!c||!e)throw new Error('अध्याय और अभ्यास चुनें।');return {type,label:`पाठ्यपुस्तक के हल — अध्याय ${c}, अभ्यास ${e}`,url:'textbook-solutions.html',meta:{chapter:c,exercise:e}};}
+ const y=$('hwYear').value,s=$('hwSet').value;if(!y||!s)throw new Error('सत्र और पेपर सेट चुनें।');return {type,label:`पिछले सत्र का प्रश्नपत्र — ${y}, सेट ${s}`,url:'previous-papers.html',meta:{year:y,paper_set:s}};
+}
+async function publish(){
+ try{
+  if(!$('hwDate').value)throw new Error('जमा करने की अंतिम तारीख चुनें।');
+  const info=sourceInfo();
+  let target=students;
+  let ids=[];
+  if($('hwAudience').value==='selected'){
+   ids=[...$('studentPicker').querySelectorAll('input:checked')].map(x=>x.value);
+   if(!ids.length)throw new Error('कम से कम एक विद्यार्थी चुनें।');
+   target=students.filter(s=>ids.includes(s.student_id));
+  }
+  const instructions=JSON.stringify({gs_homework_v:1,type:info.type,meta:info.meta,url:info.url,note:$('hwNote').value.trim()});
+  $('publishHomework').disabled=true;
+  const {data,error}=await supabaseClient.rpc('ganit_homework_publish',{
+   p_token:teacherToken,
+   p_class:Number($('hwClass').value),
+   p_title:info.label,
+   p_due_date:$('hwDate').value,
+   p_instructions:instructions,
+   p_audience:$('hwAudience').value,
+   p_student_ids:ids
+  });
+  if(error)throw error;
+  msg('hwMessage',`गृहकार्य जारी हो गया। ${target.length} विद्यार्थियों को दिया गया।`);
+  await loadAssignments();
+ }catch(e){console.error(e);msg('hwMessage','गृहकार्य जारी नहीं हुआ: '+e.message);}
+ finally{$('publishHomework').disabled=false;}
+}
+function parseInstructions(raw){try{const x=JSON.parse(raw||'');return x&&x.gs_homework_v===1?x:null;}catch{return null;}}
+async function loadAssignments(){
+ try{
+  const {data,error}=await supabaseClient.rpc('ganit_homework_teacher_report',{p_token:teacherToken});
+  if(error)throw error;
+  const rows=Array.isArray(data)?data:[];
+  const todayKey=today();
+  $('homeworkList').innerHTML=rows.map(h=>{
+   const assigned=h.teacher_homework_students||[];
+   const homeworkInfo=parseInstructions(h.instructions);
+   const isFreeTest=homeworkInfo?.type==='free_test';
+   // Legacy Free Test rows in submitted state are displayed as completed;
+   // new Free Test submissions are auto-marked completed by the database.
+   const state=x=>x.status==='completed'||(isFreeTest&&x.status==='submitted')?'completed':x.status==='submitted'?'submitted':(h.due_date&&h.due_date<todayKey?'expired':'assigned');
+   const done=assigned.filter(x=>state(x)==='completed').length;
+   const submitted=assigned.filter(x=>state(x)==='submitted').length;
+   const expired=assigned.filter(x=>state(x)==='expired').length;
+   const pending=assigned.filter(x=>state(x)==='assigned').length;
+   return `<article class="hw-assignment">
+    <div class="hw-assignment-title"><b>${esc(h.title)}</b></div>
+    <div class="hw-assignment-meta">कक्षा ${h.class_level} • जारी: ${h.created_at?new Date(h.created_at).toLocaleDateString('hi-IN'):'—'} • अंतिम तारीख: ${h.due_date||'निर्धारित नहीं'}</div>
+    <div class="hw-stats"><span class="hw-pill">${assigned.length} विद्यार्थी</span><span class="hw-pill done">${done} पूरा किया</span><span class="hw-pill sent">${submitted} पुष्टि बाकी</span><span class="hw-pill wait">${pending} बाकी है</span><span class="hw-pill expired">${expired} समय समाप्त</span></div>
+    <details><summary>विद्यार्थियों की स्थिति देखें</summary><div class="hw-table-wrap"><table><thead><tr><th>विद्यार्थी</th><th>स्थिति</th><th>कार्रवाई</th></tr></thead><tbody>${assigned.map(x=>{
+      const st=state(x);
+      const label=st==='completed'?'पूरा किया':st==='submitted'?'पुष्टि बाकी':st==='expired'?'समय समाप्त':'बाकी है';
+      const action=isFreeTest?'—':st==='submitted'?`<button class="hw-btn" onclick="markDone('${h.id}','${esc(x.student_id)}',true)">पूर्णता की पुष्टि करें</button>`:st==='completed'?`<button class="hw-btn secondary" onclick="markDone('${h.id}','${esc(x.student_id)}',false)">पुष्टि वापस लें</button>`:'—';
+      return `<tr><td>${esc(x.student_name)}</td><td>${label}</td><td>${action}</td></tr>`;
+    }).join('')}</tbody></table></div></details>
+   </article>`;
+  }).join('')||'<div class="hw-empty">अभी कोई गृहकार्य जारी नहीं किया गया है।</div>';
+ }catch(e){$('homeworkList').textContent='रिकॉर्ड लोड नहीं हुए: '+e.message;}
+}
+async function markDone(hid,sid,done){
+ const {error}=await supabaseClient.rpc('ganit_homework_teacher_confirm',{
+  p_token:teacherToken,p_homework_id:hid,p_student_id:sid,p_done:done
+ });
+ if(error){alert('स्थिति अपडेट नहीं हुई: '+error.message);return;}
+ await loadAssignments();
+}
+window.markDone=markDone;
+document.addEventListener('DOMContentLoaded',async()=>{
+ if(!teacherToken){alert('Teacher login session नहीं मिली। कृपया दोबारा लॉगिन करें।');location.href='index.html';return;}
+ $('teacherName').textContent=sessionStorage.getItem('ganit_setu_teacher_name')||'शिक्षक';
+ $('hwDate').value=today();
+ $('hwType').addEventListener('change',()=>renderDetails().catch(e=>msg('hwMessage',e.message)));
+ document.querySelectorAll('.hw-class-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  const cls=tab.dataset.class;
+  $('hwClass').value=cls;
+  document.querySelectorAll('.hw-class-tab').forEach(item=>{
+   const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active));
+  });
+  $('studentPicker').innerHTML='';
+  loadStudents().catch(e=>msg('hwMessage',e.message));
+  renderDetails().catch(e=>msg('hwMessage',e.message));
+ }));
+ $('hwAudience').addEventListener('change',()=>$('studentPicker').hidden=$('hwAudience').value!=='selected');
+ $('publishHomework').onclick=publish;
+ $('refreshHomework').onclick=loadAssignments;
+ try{await loadStudents();await renderDetails();await loadAssignments();}catch(e){msg('hwMessage',e.message);}
+});
+})();
