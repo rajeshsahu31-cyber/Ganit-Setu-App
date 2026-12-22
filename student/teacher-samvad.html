@@ -9,7 +9,7 @@
 .ts-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.ts-tab{border:1px solid #d9e4f2;background:#fff;color:#40536b;border-radius:12px;padding:11px 5px;font-weight:800;font-size:13px;cursor:pointer}.ts-tab.active{background:#eaf3ff;border-color:#2878d4;color:#145fc5}.ts-panel{display:none}.ts-panel.active{display:block}.ts-panel .work-wrap{max-width:none;margin:0;padding:0}.ts-panel .work-head{display:none}.ts-chat{background:#fff;border:1px solid #dce6f2;border-radius:15px;padding:18px;margin-top:12px;text-align:center;color:#52647a}.ts-chat .chat-icon{font-size:38px;margin-bottom:8px}.ts-chat h2{font-size:18px;color:#18324d;margin:0 0 8px}.ts-chat p{font-size:13px;line-height:1.6;margin:0}.ts-coming{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:20px;background:#fff3d6;color:#805900;font-size:12px;font-weight:700}
 
 /* Student Homework workspace */
-.hw-overview{margin:14px 0 16px;padding:17px;border:1px solid #dce8f6;border-radius:18px;background:linear-gradient(145deg,#f4f8ff 0%,#fff 72%);box-shadow:0 5px 18px rgba(25,72,130,.05)}
+.hw-overview{display:none}
 .hw-overview-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hw-eyebrow{display:block;color:#2b70bd;font-size:10px;letter-spacing:1.2px;font-weight:900;margin-bottom:5px}
 .hw-overview h2{font-size:19px;color:#173654;margin:0 0 4px}
@@ -49,6 +49,25 @@
 @media(max-width:350px){.hw-date-row{grid-template-columns:1fr}.hw-overview p{max-width:190px}.hw-filter-heading{align-items:flex-start;flex-direction:column;gap:3px}}
 
 @media(max-width:480px){.ts-wrap{padding:0 10px}.ts-head{padding:16px}.ts-tab{font-size:12px;padding:10px 3px}}
+
+/* आज के टेस्ट के अंदर Student Workspace */
+.hw-overview{display:block;background:#f5f9ff;border:1px solid #dce9f8;border-radius:15px;padding:14px;margin:0 0 15px}
+.hw-overview-top{align-items:center}
+.hw-overview h2{font-size:17px;margin:0 0 3px}
+.hw-overview p{font-size:11px}
+.hw-total{min-width:52px;height:52px;border-radius:14px}
+.hw-total strong{font-size:20px}
+.hw-progress-summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:11px}
+.hw-progress-summary>div{padding:7px 3px;background:#fff}
+.hw-progress-summary b{font-size:16px}
+.hw-progress-summary span{font-size:9px}
+@media(max-width:480px){.hw-overview{padding:12px;margin-bottom:13px}.hw-progress-summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.hw-progress-summary>div{padding:7px 2px}.hw-progress-summary b{font-size:15px}.hw-progress-summary span{font-size:9px}}
+
+/* गृहकार्य के केवल दो मुख्य टैब — बड़े और स्पष्ट */
+.hw-main-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 18px;width:100%}
+.hw-main-tab{min-height:76px;padding:16px 12px;border:2px solid #b9cce2;border-radius:16px;font-size:18px;font-weight:900;line-height:1.35;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px rgba(20,55,100,.09)}
+.hw-main-tab span{min-width:30px;height:30px;padding:0 8px;border-radius:18px;font-size:14px}
+@media(max-width:480px){.hw-main-tabs{gap:9px;margin:14px 0 16px}.hw-main-tab{min-height:70px;padding:13px 7px;font-size:16px;gap:7px;border-radius:14px}.hw-main-tab span{min-width:28px;height:28px;font-size:13px}}
 </style></head><body>
 <header class="simple-header"><a href="home.html">← होम</a><b>💬 शिक्षक संवाद</b></header>
 <main class="ts-wrap"><section class="ts-head"><h1>💬 शिक्षक संवाद</h1><p>अपने विषय शिक्षक से जुड़ें, होमवर्क प्राप्त करें, सूचनाएँ देखें और पढ़ाई से जुड़े सवाल पूछें।</p></section>
