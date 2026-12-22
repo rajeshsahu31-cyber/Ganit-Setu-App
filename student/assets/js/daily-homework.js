@@ -41,14 +41,17 @@ function render(){
   return;
  }
  const historyDates=[...new Set(historyItems.map(h=>h.issuedKey))].sort().reverse();
- const toolbar=`<section class="hw-overview">
-   <div class="hw-overview-top"><div><span class="hw-eyebrow">STUDENT WORKSPACE</span><h2>मेरा गृहकार्य</h2><p>आज जारी कार्य और पुराने कार्य अलग-अलग देखें।</p></div><div class="hw-total"><strong>${todayItems.length}</strong><span>आज के कार्य</span></div></div>
-   <div class="hw-progress-summary"><div><b>${counts.completed}</b><span>पूरा</span></div><div><b>${counts.pending}</b><span>बाकी</span></div><div><b>${counts.expired}</b><span>समय समाप्त</span></div></div>
-  </section>
-  <div class="hw-main-tabs" role="tablist" aria-label="गृहकार्य टैब">
+ const todayDone=todayItems.filter(h=>h.state==='completed'||h.state==='submitted').length;
+ const todayPending=todayItems.filter(h=>h.state==='pending').length;
+ const todayExpired=todayItems.filter(h=>h.state==='expired').length;
+ const toolbar=`<div class="hw-main-tabs" role="tablist" aria-label="गृहकार्य टैब">
    <button type="button" class="hw-main-tab ${activeTab==='today'?'active':''}" data-tab="today" role="tab" aria-selected="${activeTab==='today'}">आज के टेस्ट <span>${todayItems.length}</span></button>
    <button type="button" class="hw-main-tab ${activeTab==='history'?'active':''}" data-tab="history" role="tab" aria-selected="${activeTab==='history'}">टेस्ट हिस्ट्री <span>${historyItems.length}</span></button>
   </div>
+  ${activeTab==='today'?`<section class="hw-overview" aria-label="मेरा गृहकार्य">
+    <div class="hw-overview-top"><div><span class="hw-eyebrow">STUDENT WORKSPACE</span><h2>मेरा गृहकार्य</h2><p>आज के शिक्षक द्वारा दिए गए टेस्ट की प्रगति</p></div><div class="hw-total"><strong>${todayItems.length}</strong><span>आज के टेस्ट</span></div></div>
+    <div class="hw-progress-summary"><div><b>${todayItems.length}</b><span>कुल टेस्ट</span></div><div><b>${todayDone}</b><span>पूरे</span></div><div><b>${todayPending}</b><span>बाकी</span></div><div><b>${todayExpired}</b><span>समय समाप्त</span></div></div>
+   </section>`:''}
   ${activeTab==='history'?`<div class="hw-history-filter"><label for="hwHistoryDate">तारीख के अनुसार देखें</label><div><input id="hwHistoryDate" type="date" value="${esc(historyDate)}" max="${todayKey}"><button type="button" id="hwClearDate">सभी पुरानी तारीखें</button></div></div>`:''}
   <div class="hw-filter-heading"><b>${activeTab==='today'?'आज जारी किए गए टेस्ट':'पुराने टेस्ट'}</b><span>${shown.length} कार्य दिख रहे हैं</span></div>`;
  const cards=shown.map(h=>{
