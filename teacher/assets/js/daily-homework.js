@@ -66,10 +66,26 @@ async function loadAssignments(){
  try{
   const {data,error}=await supabaseClient.from('teacher_homework').select('id,title,class_level,due_date,created_at,teacher_homework_students(student_id,student_name,status,checked_at)').eq('school_dise_code',teacherCode).order('created_at',{ascending:false}).limit(30);
   if(error)throw error;
+  const todayKey=today();
   $('homeworkList').innerHTML=(data||[]).map(h=>{
-   const rows=h.teacher_homework_students||[],done=rows.filter(x=>x.status==='completed').length,submitted=rows.filter(x=>x.status==='submitted').length;
-   return `<article class="hw-assignment"><b>${esc(h.title)}</b><div class="hw-note">कक्षा ${h.class_level} • जमा: ${h.due_date||'निर्धारित नहीं'}</div><div class="hw-stats"><span class="hw-pill">${rows.length} विद्यार्थी</span><span class="hw-pill done">${done} पूर्ण</span><span class="hw-pill sent">${submitted} पूरा करने की सूचना</span><span class="hw-pill wait">${rows.length-done-submitted} बाकी</span></div><details><summary>विद्यार्थियों की स्थिति देखें</summary><table class="feature-table"><thead><tr><th>विद्यार्थी</th><th>स्थिति</th><th>कार्रवाई</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.student_name)}</td><td>${x.status==='completed'?'पूर्ण':x.status==='submitted'?'विद्यार्थी ने पूरा बताया':'बाकी'}</td><td>${x.status==='submitted'?`<button class="hw-btn" onclick="markDone('${h.id}','${esc(x.student_id)}',true)">पुष्टि करें</button>`:x.status==='completed'?`<button class="hw-btn secondary" onclick="markDone('${h.id}','${esc(x.student_id)}',false)">वापस करें</button>`:'—'}</td></tr>`).join('')}</tbody></table></details></article>`;
-  }).join('')||'<div class="hw-note">अभी कोई गृहकार्य जारी नहीं किया गया है।</div>';
+   const rows=h.teacher_homework_students||[];
+   const state=x=>x.status==='completed'?'completed':(h.due_date&&h.due_date<todayKey?'expired':x.status==='submitted'?'submitted':'assigned');
+   const done=rows.filter(x=>state(x)==='completed').length;
+   const submitted=rows.filter(x=>state(x)==='submitted').length;
+   const expired=rows.filter(x=>state(x)==='expired').length;
+   const pending=rows.filter(x=>state(x)==='assigned').length;
+   return `<article class="hw-assignment">
+    <div class="hw-assignment-title"><b>${esc(h.title)}</b></div>
+    <div class="hw-assignment-meta">कक्षा ${h.class_level} • जारी: ${h.created_at?new Date(h.created_at).toLocaleDateString('hi-IN'):'—'} • अंतिम तारीख: ${h.due_date||'निर्धारित नहीं'}</div>
+    <div class="hw-stats"><span class="hw-pill">${rows.length} विद्यार्थी</span><span class="hw-pill done">${done} पूरा किया</span><span class="hw-pill sent">${submitted} पुष्टि बाकी</span><span class="hw-pill wait">${pending} बाकी है</span><span class="hw-pill expired">${expired} समय समाप्त</span></div>
+    <details><summary>विद्यार्थियों की स्थिति देखें</summary><div class="hw-table-wrap"><table><thead><tr><th>विद्यार्थी</th><th>स्थिति</th><th>कार्रवाई</th></tr></thead><tbody>${rows.map(x=>{
+      const st=state(x);
+      const label=st==='completed'?'पूरा किया':st==='submitted'?'पुष्टि बाकी':st==='expired'?'समय समाप्त':'बाकी है';
+      const action=st==='submitted'?`<button class="hw-btn" onclick="markDone('${h.id}','${esc(x.student_id)}',true)">पूर्णता की पुष्टि करें</button>`:st==='completed'?`<button class="hw-btn secondary" onclick="markDone('${h.id}','${esc(x.student_id)}',false)">पुष्टि वापस लें</button>`:'—';
+      return `<tr><td>${esc(x.student_name)}</td><td>${label}</td><td>${action}</td></tr>`;
+    }).join('')}</tbody></table></div></details>
+   </article>`;
+  }).join('')||'<div class="hw-empty">अभी कोई गृहकार्य जारी नहीं किया गया है।</div>';
  }catch(e){$('homeworkList').textContent='रिकॉर्ड लोड नहीं हुए: '+e.message;}
 }
 async function markDone(hid,sid,done){const {error}=await supabaseClient.from('teacher_homework_students').update({status:done?'completed':'assigned',checked_at:done?new Date().toISOString():null}).eq('homework_id',hid).eq('student_id',sid);if(error){alert('स्थिति अपडेट नहीं हुई: '+error.message);return;}loadAssignments();}
