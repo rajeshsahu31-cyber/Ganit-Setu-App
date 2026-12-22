@@ -94,7 +94,18 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(!teacherCode){alert('Teacher login session नहीं मिली।');location.href='index.html';return;}
  $('teacherName').textContent=sessionStorage.getItem('ganit_setu_teacher_name')||'शिक्षक';$('hwDate').value=today();
  $('hwType').addEventListener('change',()=>renderDetails().catch(e=>msg('hwMessage',e.message)));
- $('hwClass').addEventListener('change',()=>{loadStudents().catch(e=>msg('hwMessage',e.message));renderDetails().catch(e=>msg('hwMessage',e.message));});
+ document.querySelectorAll('.hw-class-tab').forEach(tab=>tab.addEventListener('click',()=>{
+  const cls=tab.dataset.class;
+  $('hwClass').value=cls;
+  document.querySelectorAll('.hw-class-tab').forEach(item=>{
+   const active=item===tab;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-selected',String(active));
+  });
+  $('studentPicker').innerHTML='';
+  loadStudents().catch(e=>msg('hwMessage',e.message));
+  renderDetails().catch(e=>msg('hwMessage',e.message));
+ }));
  $('hwAudience').addEventListener('change',()=>$('studentPicker').hidden=$('hwAudience').value!=='selected');
  $('publishHomework').onclick=publish;$('refreshHomework').onclick=loadAssignments;
  try{await loadStudents();await renderDetails();await loadAssignments();}catch(e){msg('hwMessage',e.message);}
