@@ -84,7 +84,11 @@ async function loadAssignments(){
   const todayKey=today();
   $('homeworkList').innerHTML=rows.map(h=>{
    const assigned=h.teacher_homework_students||[];
-   const state=x=>x.status==='completed'?'completed':x.status==='submitted'?'submitted':(h.due_date&&h.due_date<todayKey?'expired':'assigned');
+   const homeworkInfo=parseInstructions(h.instructions);
+   const isFreeTest=homeworkInfo?.type==='free_test';
+   // Legacy Free Test rows in submitted state are displayed as completed;
+   // new Free Test submissions are auto-marked completed by the database.
+   const state=x=>x.status==='completed'||(isFreeTest&&x.status==='submitted')?'completed':x.status==='submitted'?'submitted':(h.due_date&&h.due_date<todayKey?'expired':'assigned');
    const done=assigned.filter(x=>state(x)==='completed').length;
    const submitted=assigned.filter(x=>state(x)==='submitted').length;
    const expired=assigned.filter(x=>state(x)==='expired').length;
@@ -96,7 +100,7 @@ async function loadAssignments(){
     <details><summary>विद्यार्थियों की स्थिति देखें</summary><div class="hw-table-wrap"><table><thead><tr><th>विद्यार्थी</th><th>स्थिति</th><th>कार्रवाई</th></tr></thead><tbody>${assigned.map(x=>{
       const st=state(x);
       const label=st==='completed'?'पूरा किया':st==='submitted'?'पुष्टि बाकी':st==='expired'?'समय समाप्त':'बाकी है';
-      const action=st==='submitted'?`<button class="hw-btn" onclick="markDone('${h.id}','${esc(x.student_id)}',true)">पूर्णता की पुष्टि करें</button>`:st==='completed'?`<button class="hw-btn secondary" onclick="markDone('${h.id}','${esc(x.student_id)}',false)">पुष्टि वापस लें</button>`:'—';
+      const action=isFreeTest?'—':st==='submitted'?`<button class="hw-btn" onclick="markDone('${h.id}','${esc(x.student_id)}',true)">पूर्णता की पुष्टि करें</button>`:st==='completed'?`<button class="hw-btn secondary" onclick="markDone('${h.id}','${esc(x.student_id)}',false)">पुष्टि वापस लें</button>`:'—';
       return `<tr><td>${esc(x.student_name)}</td><td>${label}</td><td>${action}</td></tr>`;
     }).join('')}</tbody></table></div></details>
    </article>`;
