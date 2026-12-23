@@ -97,7 +97,7 @@
             <tbody>${tableRows || '<tr><td colspan="9">कोई रिपोर्ट उपलब्ध नहीं है।</td></tr>'}</tbody>
           </table>
         </div>
-        <p class="chapter-table-help">केवल सबमिट किए गए Chapter Practice / Free Test शामिल हैं। औसत, बेस्ट और नवीनतम अंक 10 में से हैं। सुधार = नवीनतम टेस्ट और उससे ठीक पहले वाले टेस्ट के अंकों का अंतर। सही % = सभी प्रयासों में सही उत्तरों का प्रतिशत।</p>`;
+`;
     } catch (error) {
       if (thisRequest !== requestNo) return;
       console.error('Chapter Progress RPC Error:', error);
