@@ -676,108 +676,31 @@ body{padding-bottom:76px}
 }
 
 
-/* STUDENT LIST VISUAL REFINEMENT (Teacher Home) */
-.school-students-home .school-student-count-nav {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin:8px 0 12px;
-}
-.school-students-home .school-student-count-item {
-  min-width:0;
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:9px;
-  padding:12px;
-  border:1px solid #c7d9f3;
-  border-radius:14px;
-  background:linear-gradient(145deg,#f4f9ff,#e6f1ff);
-  box-shadow:0 2px 7px rgba(35,75,125,.06);
-}
-.school-students-home .school-student-count-item:nth-child(2) {
-  border-color:#f0d2b4;
-  background:linear-gradient(145deg,#fff9f2,#ffefdf);
-}
-.school-students-home .school-student-class {
-  flex:1 1 auto;
-  font-size:16px;
-  font-weight:700;
-  white-space:nowrap;
-}
-.school-students-home .school-student-count-item .student-count {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:34px;
-  min-height:34px;
-  padding:3px 9px;
-  border-radius:50px;
-  font-size:17px;
-  font-weight:800;
-  background:#dceaff;
-  color:#1554a5;
-}
-.school-students-home .school-student-count-item:nth-child(2) .student-count {
-  background:#ffe2c8;
-  color:#a64d12;
-}
-.school-students-home .school-student-view-btn {
-  flex:1 0 100%;
-  min-height:40px;
-  padding:7px 12px;
-  border:1px solid #8fb4e6;
-  border-radius:9px;
-  background:#fff;
-  color:#164f98;
-  font-size:15px;
-  font-weight:700;
-}
-.school-students-home .school-student-count-item:nth-child(2) .school-student-view-btn {
-  border-color:#e8b98d;
-  color:#9b4b16;
-}
-.school-students-home .school-student-columns {
-  display:block !important;
-  width:100%;
-  margin-top:10px;
-}
-.school-students-home .compact-student-list {
-  width:100%;
-  min-width:0;
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:9px;
-}
-.school-students-home .compact-student-list[hidden] {display:none !important;}
-.school-students-home .student-row-detailed {
-  width:100%;
-  padding:13px 15px;
-  margin:0;
-  border:1px solid #b9d8ef;
-  border-left:5px solid #3987cf;
-  border-radius:13px;
-  background:linear-gradient(110deg,#f8fcff,#eaf5ff);
-  box-shadow:0 2px 8px rgba(28,75,120,.07);
-}
-.school-students-home .student-row-main {gap:10px;}
-.school-students-home .student-row-name {font-size:16px;font-weight:800;}
-.school-students-home .student-row-id {font-size:13px;}
-.school-students-home .student-row-main .status {font-size:12px;padding:5px 9px;}
-.school-students-home .student-row-meta {
-  margin-top:8px;
-  gap:8px 18px;
-  font-size:14px;
-  line-height:1.5;
-}
-@media (max-width:600px) {
-  .school-students-home .school-student-count-nav {gap:9px;}
-  .school-students-home .school-student-count-item {padding:10px 9px;gap:7px;}
-  .school-students-home .school-student-class {font-size:15px;}
-  .school-students-home .school-student-count-item .student-count {min-width:31px;min-height:31px;font-size:16px;}
-  .school-students-home .school-student-view-btn {font-size:14px;min-height:39px;padding:6px 8px;}
-  .school-students-home .student-row-detailed {padding:12px 13px;}
-  .school-students-home .student-row-name {font-size:15px;}
-  .school-students-home .student-row-id {font-size:12px;}
-  .school-students-home .student-row-meta {font-size:13px;}
+/* MOBILE: keep Individual Student Progress heading on a single line */
+@media (max-width: 700px) {
+  .individual-progress-panel > .section-head {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+  }
+  .individual-progress-panel > .section-head > div {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .individual-progress-panel > .section-head h2 {
+    display: block !important;
+    margin: 0 !important;
+    font-size: clamp(16px, 4.4vw, 21px) !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.35px !important;
+  }
+  .individual-progress-panel > .section-head .progress-updated {
+    display: none !important;
+  }
 }
