@@ -45,8 +45,8 @@ function render(){
  const todayPending=todayItems.filter(h=>h.state==='pending').length;
  const todayExpired=todayItems.filter(h=>h.state==='expired').length;
  const toolbar=`<div class="hw-main-tabs" role="tablist" aria-label="गृहकार्य टैब">
-   <button type="button" class="hw-main-tab ${activeTab==='today'?'active':''}" data-tab="today" role="tab" aria-selected="${activeTab==='today'}">आज के टेस्ट <span>${todayItems.length}</span></button>
-   <button type="button" class="hw-main-tab ${activeTab==='history'?'active':''}" data-tab="history" role="tab" aria-selected="${activeTab==='history'}">टेस्ट हिस्ट्री <span>${historyItems.length}</span></button>
+   <button type="button" class="hw-main-tab ${activeTab==='today'?'active':''}" data-tab="today" role="tab" aria-selected="${activeTab==='today'}">आज के टेस्ट <span class="hw-tab-count">${todayItems.length}</span></button>
+   <button type="button" class="hw-main-tab ${activeTab==='history'?'active':''}" data-tab="history" role="tab" aria-selected="${activeTab==='history'}">टेस्ट हिस्ट्री <span class="hw-tab-count">${historyItems.length}</span></button>
   </div>
   ${activeTab==='today'?`<section class="hw-overview" aria-label="मेरा गृहकार्य">
     <div class="hw-overview-top"><div><span class="hw-eyebrow">STUDENT WORKSPACE</span><h2>मेरा गृहकार्य</h2><p>आज के शिक्षक द्वारा दिए गए टेस्ट की प्रगति</p></div><div class="hw-total"><strong>${todayItems.length}</strong><span>आज के टेस्ट</span></div></div>
