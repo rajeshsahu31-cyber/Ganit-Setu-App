@@ -398,12 +398,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
 
   }
-
-
-
-  // Live refresh so newly submitted student tests appear automatically.
-  setInterval(() => {
-    if (document.visibilityState === 'visible') location.reload();
-  }, 30000);
-
+  // No periodic full-page reload: keep dashboard figures visually steady.
 });
