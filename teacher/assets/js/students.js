@@ -173,6 +173,22 @@ function renderStudents(list) {
 
 
 /* =========================================
+   COLLAPSED CLASS LISTS
+========================================= */
+
+function toggleClassStudentList(classNumber, forceOpen = null) {
+  const listBox = document.getElementById(classNumber === 9 ? 'class9List' : 'class10List');
+  const button = document.getElementById(classNumber === 9 ? 'class9ViewBtn' : 'class10ViewBtn');
+  if (!listBox || !button) return;
+
+  const shouldOpen = forceOpen === null ? listBox.hidden : Boolean(forceOpen);
+  listBox.hidden = !shouldOpen;
+  button.textContent = shouldOpen ? 'सूची छिपाएँ' : 'सूची देखें';
+  button.setAttribute('aria-expanded', String(shouldOpen));
+}
+
+
+/* =========================================
    SEARCH
 ========================================= */
 
@@ -211,6 +227,8 @@ function filterStudents() {
 
 
   renderStudents(filtered);
+  toggleClassStudentList(9, true);
+  toggleClassStudentList(10, true);
 
 }
 
