@@ -676,91 +676,108 @@ body{padding-bottom:76px}
 }
 
 
-/* MOBILE HOME REFINEMENT: compact top header and side-by-side class controls. */
-@media (max-width:700px) {
-  .topbar {
-    min-height:64px !important;
-    height:auto !important;
-    padding:8px 14px !important;
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    align-items:center !important;
-    justify-content:space-between !important;
-    gap:10px !important;
-  }
-  .topbar .brand-inline {
-    flex:1 1 auto !important;
-    min-width:0 !important;
-    width:auto !important;
-    gap:7px !important;
-    flex-wrap:nowrap !important;
-  }
-  .topbar .logo-small {
-    flex:0 0 40px !important;
-    width:40px !important;
-    height:40px !important;
-  }
-  .topbar .brand-inline>b {
-    font-size:18px !important;
-    white-space:nowrap !important;
-  }
-  .topbar .brand-inline .tag {
-    font-size:11px !important;
-    padding:5px 7px !important;
-    white-space:nowrap !important;
-  }
-  .topbar .teacher-mini {
-    display:none !important;
-  }
-  .topbar .teacher-menu-wrap {
-    flex:0 0 auto !important;
-    margin-left:auto !important;
-  }
-  .topbar .teacher-menu-btn {
-    width:42px !important;
-    height:42px !important;
-  }
-
-  /* Class 9 and Class 10 count/actions remain side by side. */
-  .school-students-home .school-student-count-nav {
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:8px !important;
-    width:100% !important;
-    align-items:stretch !important;
-  }
-  .school-students-home .school-student-count-item {
-    min-width:0 !important;
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:flex-start !important;
-    justify-content:center !important;
-    gap:6px !important;
-    padding:10px 8px !important;
-    border:1px solid #cbdced !important;
-    border-radius:11px !important;
-    background:#fff !important;
-    box-sizing:border-box !important;
-  }
-  .school-students-home .school-student-class {
-    font-size:14px !important;
-    white-space:nowrap !important;
-  }
-  .school-students-home .student-count {
-    font-size:14px !important;
-  }
-  .school-students-home .school-student-view-btn {
-    max-width:100% !important;
-    font-size:12px !important;
-    padding:6px 9px !important;
-  }
-  .school-students-home .school-student-columns {
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:8px !important;
-    align-items:start !important;
-  }
-  .school-students-home .compact-student-list {
-    min-width:0 !important;
-  }
+/* STUDENT LIST VISUAL REFINEMENT (Teacher Home) */
+.school-students-home .school-student-count-nav {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:8px 0 12px;
+}
+.school-students-home .school-student-count-item {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:12px;
+  border:1px solid #c7d9f3;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f4f9ff,#e6f1ff);
+  box-shadow:0 2px 7px rgba(35,75,125,.06);
+}
+.school-students-home .school-student-count-item:nth-child(2) {
+  border-color:#f0d2b4;
+  background:linear-gradient(145deg,#fff9f2,#ffefdf);
+}
+.school-students-home .school-student-class {
+  flex:1 1 auto;
+  font-size:16px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.school-students-home .school-student-count-item .student-count {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  min-height:34px;
+  padding:3px 9px;
+  border-radius:50px;
+  font-size:17px;
+  font-weight:800;
+  background:#dceaff;
+  color:#1554a5;
+}
+.school-students-home .school-student-count-item:nth-child(2) .student-count {
+  background:#ffe2c8;
+  color:#a64d12;
+}
+.school-students-home .school-student-view-btn {
+  flex:1 0 100%;
+  min-height:40px;
+  padding:7px 12px;
+  border:1px solid #8fb4e6;
+  border-radius:9px;
+  background:#fff;
+  color:#164f98;
+  font-size:15px;
+  font-weight:700;
+}
+.school-students-home .school-student-count-item:nth-child(2) .school-student-view-btn {
+  border-color:#e8b98d;
+  color:#9b4b16;
+}
+.school-students-home .school-student-columns {
+  display:block !important;
+  width:100%;
+  margin-top:10px;
+}
+.school-students-home .compact-student-list {
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:9px;
+}
+.school-students-home .compact-student-list[hidden] {display:none !important;}
+.school-students-home .student-row-detailed {
+  width:100%;
+  padding:13px 15px;
+  margin:0;
+  border:1px solid #b9d8ef;
+  border-left:5px solid #3987cf;
+  border-radius:13px;
+  background:linear-gradient(110deg,#f8fcff,#eaf5ff);
+  box-shadow:0 2px 8px rgba(28,75,120,.07);
+}
+.school-students-home .student-row-main {gap:10px;}
+.school-students-home .student-row-name {font-size:16px;font-weight:800;}
+.school-students-home .student-row-id {font-size:13px;}
+.school-students-home .student-row-main .status {font-size:12px;padding:5px 9px;}
+.school-students-home .student-row-meta {
+  margin-top:8px;
+  gap:8px 18px;
+  font-size:14px;
+  line-height:1.5;
+}
+@media (max-width:600px) {
+  .school-students-home .school-student-count-nav {gap:9px;}
+  .school-students-home .school-student-count-item {padding:10px 9px;gap:7px;}
+  .school-students-home .school-student-class {font-size:15px;}
+  .school-students-home .school-student-count-item .student-count {min-width:31px;min-height:31px;font-size:16px;}
+  .school-students-home .school-student-view-btn {font-size:14px;min-height:39px;padding:6px 8px;}
+  .school-students-home .student-row-detailed {padding:12px 13px;}
+  .school-students-home .student-row-name {font-size:15px;}
+  .school-students-home .student-row-id {font-size:12px;}
+  .school-students-home .student-row-meta {font-size:13px;}
 }
