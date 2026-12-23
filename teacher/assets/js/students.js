@@ -22,51 +22,26 @@ function escapeHtml(value) {
 ========================================= */
 
 function createStudentRow(s) {
-
-  const status =
-    s.status || 'active';
-
-
-  const statusText =
-    status === 'active'
-      ? 'सक्रिय'
-      : status;
-
+  const status = String(s.status || 'active');
+  const statusText = status === 'active' ? 'सक्रिय' : status;
+  const locationParts = [s.village_city, s.block, s.district]
+    .map(v => String(v || '').trim())
+    .filter(Boolean);
 
   return `
-
-    <a
-      href="student-progress.html?student_id=${encodeURIComponent(s.student_id || '')}"
-      class="student-row"
-    >
-
-      <span>
-        ${escapeHtml(s.student_id || '—')}
+    <a href="student-progress.html?student_id=${encodeURIComponent(s.student_id || '')}" class="student-row student-row-detailed">
+      <span class="student-row-main">
+        <b class="student-row-name">${escapeHtml(s.full_name || 'विद्यार्थी')}</b>
+        <small class="student-row-id">${escapeHtml(s.student_id || '—')}</small>
+        <em class="status">${escapeHtml(statusText)}</em>
       </span>
-
-
-      <span>
-        <b>
-          ${escapeHtml(s.full_name || 'विद्यार्थी')}
-        </b>
+      <span class="student-row-meta">
+        <span class="student-row-mobile">${s.mobile ? '☎ ' + escapeHtml(s.mobile) : '☎ —'}</span>
+        <span class="student-row-location">${locationParts.length ? '📍 ' + escapeHtml(locationParts.join(' · ')) : '📍 —'}</span>
       </span>
-
-
-      <span>
-        कक्षा ${escapeHtml(s.class_level || '—')}
-      </span>
-
-
-      <span class="status">
-        ${escapeHtml(statusText)}
-      </span>
-
     </a>
-
   `;
-
 }
-
 
 /* =========================================
    RENDER CLASS STUDENTS
@@ -182,9 +157,18 @@ function toggleClassStudentList(classNumber, forceOpen = null) {
   if (!listBox || !button) return;
 
   const shouldOpen = forceOpen === null ? listBox.hidden : Boolean(forceOpen);
-  listBox.hidden = !shouldOpen;
-  button.textContent = shouldOpen ? 'सूची छिपाएँ' : 'सूची देखें';
-  button.setAttribute('aria-expanded', String(shouldOpen));
+
+  // एक समय में केवल चुनी हुई कक्षा की सूची खुली रहे।
+  [9, 10].forEach(number => {
+    const otherList = document.getElementById(number === 9 ? 'class9List' : 'class10List');
+    const otherButton = document.getElementById(number === 9 ? 'class9ViewBtn' : 'class10ViewBtn');
+    if (!otherList || !otherButton) return;
+
+    const active = shouldOpen && number === classNumber;
+    otherList.hidden = !active;
+    otherButton.textContent = active ? 'सूची छिपाएँ' : 'सूची देखें';
+    otherButton.setAttribute('aria-expanded', String(active));
+  });
 }
 
 
@@ -227,8 +211,19 @@ function filterStudents() {
 
 
   renderStudents(filtered);
-  toggleClassStudentList(9, true);
-  toggleClassStudentList(10, true);
+  const hasClass9 = filtered.some(s => Number(s.class_level) === 9);
+  const hasClass10 = filtered.some(s => Number(s.class_level) === 10);
+
+  if (hasClass9 && !hasClass10) {
+    toggleClassStudentList(9, true);
+  } else if (hasClass10 && !hasClass9) {
+    toggleClassStudentList(10, true);
+  } else if (!q) {
+    toggleClassStudentList(9, false);
+  } else {
+    // Mixed search results: keep both hidden until a class is selected.
+    toggleClassStudentList(9, false);
+  }
 
 }
 
@@ -301,6 +296,10 @@ async function loadStudents() {
         class_level,
         school_name,
         school_dise_code,
+        mobile,
+        village_city,
+        block,
+        district,
         status,
         created_at
         `
