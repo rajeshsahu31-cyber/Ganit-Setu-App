@@ -98,7 +98,7 @@
 
   <details class="school-student-search">
     <summary>विद्यार्थी खोजें</summary>
-    <input class="search" id="studentSearch" placeholder="नाम या विद्यार्थी ID लिखें..." oninput="filterStudents()">
+    <input class="search" id="studentSearch" placeholder="विद्यार्थी खोजें..." oninput="filterStudents()">
   </details>
 
   <div class="school-student-columns">
@@ -114,7 +114,6 @@
   <div class="section-head">
     <div>
       <h2>📈 विद्यार्थियों की व्यक्तिगत प्रगति</h2>
-      <p class="muted">हर विद्यार्थी के टेस्ट और अंकों की वास्तविक स्थिति</p>
     </div>
     <span class="progress-updated" id="progressUpdated">डेटा लोड हो रहा है...</span>
   </div>
@@ -130,7 +129,6 @@
       <tbody id="individualProgressBody"><tr><td colspan="9" class="progress-loading">विद्यार्थियों की प्रगति लोड हो रही है...</td></tr></tbody>
     </table>
   </div>
-  <p class="progress-footnote">औसत और सही उत्तर प्रतिशत सभी जमा किए गए टेस्ट प्रयासों पर आधारित हैं। सुधार = नवीनतम टेस्ट और उससे ठीक पहले वाले टेस्ट के प्रतिशत का अंतर।</p>
 </section>
 
 
@@ -140,15 +138,12 @@
   <div class="section-head">
     <div>
       <h2>📚 विद्यार्थियों की अध्यायवार प्रगति</h2>
-      <p class="muted">किस विद्यार्थी ने किस अध्याय का टेस्ट दिया और उसका प्रदर्शन</p>
     </div>
-    <span class="progress-updated">Free Chapter Test</span>
   </div>
   <div class="progress-class-tabs chapter-progress-tabs" role="tablist" aria-label="अध्यायवार कक्षा चुनें">
     <button type="button" class="chapter-tab active" data-class="9" role="tab" aria-selected="true">📘 कक्षा 9वीं</button>
     <button type="button" class="chapter-tab" data-class="10" role="tab" aria-selected="false">📕 कक्षा 10वीं</button>
   </div>
-  <div class="chapter-progress-note">कक्षा और विद्यार्थी चुनें। केवल Free Chapter Test के सबमिट किए गए प्रयासों की अध्यायवार रिपोर्ट दिखाई जाएगी।</div>
   <div class="chapter-student-selector">
     <label for="chapterStudentSelect">विद्यार्थी चुनें</label>
     <select id="chapterStudentSelect" class="search" aria-label="अध्यायवार प्रगति के लिए विद्यार्थी चुनें">
@@ -295,7 +290,6 @@
 <section class="panel compact school-chart-panel">
   <div class="section-head">
     <h2>कक्षा अनुसार प्रदर्शन</h2>
-    <span class="chart-hint">औसत अंक (%)</span>
   </div>
   <div class="school-chart-list" aria-label="कक्षा अनुसार औसत प्रदर्शन">
     <div class="school-chart-row">
@@ -309,7 +303,6 @@
       <small><span id="class10Tests">0</span> टेस्ट · <span id="class10ChartStudents">0</span> विद्यार्थी</small>
     </div>
   </div>
-  <p class="school-chart-note">लंबी पट्टी का अर्थ है उस कक्षा का औसत प्रदर्शन अधिक है।</p>
 </section>
 
 
