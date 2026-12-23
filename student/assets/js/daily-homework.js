@@ -32,7 +32,7 @@ function render(){
  const todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  const items=allItems.map(h=>({...h,state:getState(h,todayKey),issuedKey:dateKey(h.created_at_homework||h.created_at||h.assigned_at)}));
  const todayItems=items.filter(h=>h.issuedKey===todayKey);
- const historyItems=items.filter(h=>h.issuedKey && h.issuedKey<todayKey);
+ const historyItems=items.filter(h=>!!h.issuedKey);
  const shown=activeTab==='today'?todayItems:(historyDate?historyItems.filter(h=>h.issuedKey===historyDate):historyItems);
  const counts={completed:shown.filter(h=>h.state==='completed'||h.state==='submitted').length,pending:shown.filter(h=>h.state==='pending').length,expired:shown.filter(h=>h.state==='expired').length};
  const fmtDate=v=>v?new Date(v+'T00:00:00').toLocaleDateString('hi-IN'):'—';
@@ -59,6 +59,8 @@ function render(){
   const info=statusInfo(h.state==='submitted'?'completed':h.state);
   const note=isNew?(meta.note||''):'';
   const title=String(h.title||'');
+  const rawClass=String(h.class_level??'').replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#([0-9]+);/g,(_,n)=>String.fromCodePoint(parseInt(n,10)));
+  const classMatch=rawClass.match(/10|9/); const classText=classMatch?classMatch[0]:'—';
   const url=meta?.type==='free_test'?`chapter-test.html?homework_id=${encodeURIComponent(h.homework_id)}`:(isNew?meta.url:(title.includes('पाठ्यपुस्तक')?'textbook-solutions.html':title.includes('प्रश्नपत्र')?'previous-year-paper.html':'chapter-test.html'));
   const typeLabel=meta?.type==='free_test'?'Free Test':meta?.type==='textbook'?'पाठ्यपुस्तक के हल':meta?.type==='previous_paper'?'पिछले सत्र का प्रश्नपत्र':(title.includes('पाठ्यपुस्तक')?'पाठ्यपुस्तक के हल':title.includes('प्रश्नपत्र')?'पिछले सत्र का प्रश्नपत्र':'Free Test');
   let taskDetail='';
@@ -68,19 +70,17 @@ function render(){
   const issued=h.issuedKey;
   const due=h.due_date?dateFmt(h.due_date):'निर्धारित नहीं';
   const deadlineText=h.state==='expired'?'समय-सीमा समाप्त':h.state==='completed'||h.state==='submitted'?'कार्य पूरा':`अंतिम तारीख: ${due}`;
-  return `<article class="hw-assignment-card state-${h.state==='submitted'?'completed':h.state}">
-   <div class="hw-card-top"><span class="hw-class-chip">कक्षा ${esc(h.class_level)}</span><span class="hw-state-chip ${info.className}"><i>${info.icon}</i>${info.label}</span></div>
-   <div class="hw-title-row"><span class="hw-type-chip">${esc(typeLabel)}</span></div><h3>${esc(title)}</h3>
-   <div class="hw-date-row"><span><small>जारी किया गया</small><b>${fmtDate(issued)}</b></span><span><small>जमा करने की तारीख</small><b>${due}</b></span></div>
-   <div class="hw-task-box"><span class="hw-task-icon">📘</span><div><b>आपको यह करना है</b><p>${taskDetail||'शिक्षक द्वारा दिया गया गृहकार्य ऐप में उपलब्ध संबंधित सामग्री से पूरा करें।'}</p></div></div>
-   ${note?`<div class="hw-teacher-note"><b>शिक्षक के निर्देश</b><p>${esc(note)}</p></div>`:''}
-   <div class="hw-card-footer"><p class="hw-state-detail">${info.detail}</p><div class="hw-card-actions"><a class="hw-open-content" href="${esc(url)}"><span>📖</span> ${activeTab==='history'?'पुराना टेस्ट खोलें':'टेस्ट खोलें'} <span>→</span></a>
-   ${h.state==='pending' && meta?.type!=='free_test'?`<button class="hw-submit-done" type="button" data-homework="${esc(h.homework_id)}">✓ मैंने पूरा कर लिया</button>`:''}
-   </div></div>
+  return `<article class="hw-assignment-card hw-compact-row state-${h.state==='submitted'?'completed':h.state}">
+   <span class="hw-class-chip">कक्षा ${esc(classText)}</span>
+   <span class="hw-type-chip">${esc(typeLabel)}</span>
+   <b class="hw-compact-title">${esc(title)}</b>
+   <span class="hw-state-chip ${info.className}">${info.icon} ${info.label}</span>
+   <a class="hw-open-content" href="${esc(url)}">${activeTab==='history'?'पुराना टेस्ट':'टेस्ट'} खोलें →</a>
+   ${h.state==='pending' && meta?.type!=='free_test'?`<button class="hw-submit-done" type="button" data-homework="${esc(h.homework_id)}">✓ पूरा</button>`:''}
   </article>`;
  }).join('');
  box.innerHTML=toolbar+(cards||`<div class="hw-filter-empty">${activeTab==='today'?'आज की तारीख में कोई टेस्ट जारी नहीं किया गया है।':'चुनी गई तारीख में कोई पुराना टेस्ट नहीं मिला।'}</div>`);
- box.querySelectorAll('.hw-main-tab').forEach(btn=>btn.addEventListener('click',()=>{activeTab=btn.dataset.tab;historyDate='';render();}));
+ box.querySelectorAll('.hw-main-tab').forEach(btn=>btn.addEventListener('click',()=>{activeTab=btn.dataset.tab;historyDate=activeTab==='history'?todayKey:'';render();}));
  const dateInput=box.querySelector('#hwHistoryDate');
  if(dateInput)dateInput.addEventListener('change',()=>{historyDate=dateInput.value;render();});
  const clear=box.querySelector('#hwClearDate');
