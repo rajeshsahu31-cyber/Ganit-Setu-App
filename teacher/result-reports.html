@@ -1,26 +1,7 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>रिजल्ट रिपोर्ट | गणित सेतु</title>
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/result-reports.css">
-</head>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>रिजल्ट रिपोर्ट | गणित सेतु</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/result-reports.css"></head>
 <body>
-<header class="simple-header"><a href="home.html">← होम</a><div class="mini-brand">📊 रिजल्ट रिपोर्ट</div>
- <div class="teacher-menu-wrap"><button class="teacher-menu-btn" id="teacherMenuBtn" type="button" aria-label="मेनू" aria-expanded="false">☰</button><div class="teacher-dropdown" id="teacherDropdown"><a href="home.html">🏠 होम</a><a href="profile.html">👤 मेरी प्रोफाइल</a><a href="school-results.html">📊 रिजल्ट</a><a href="daily-work.html">📚 दैनिक कार्य</a><a href="tet.html">📝 TET</a><div class="teacher-menu-divider"></div><button type="button" class="teacher-logout-btn" id="teacherLogoutBtn">🚪 लॉगआउट</button></div></div>
-</header>
-<main class="result-hub">
- <div class="result-hub-head"><h1>रिजल्ट रिपोर्ट</h1><p>विद्यार्थियों के टेस्ट प्रदर्शन की विस्तृत जानकारी चुनें।</p></div>
- <section class="result-hub-grid" aria-label="रिपोर्ट के प्रकार">
-  <a class="result-hub-card" href="student-progress.html"><span class="result-hub-icon">👩‍🎓</span><span class="result-hub-copy"><b>विद्यार्थीवार रिपोर्ट</b><small>किसी विद्यार्थी के टेस्ट, अंक और व्यक्तिगत प्रगति देखें।</small></span><span class="result-hub-arrow">›</span></a>
-  <a class="result-hub-card" href="home.html#chapterProgressContent"><span class="result-hub-icon">📚</span><span class="result-hub-copy"><b>अध्यायवार विश्लेषण</b><small>चुने हुए विद्यार्थी की अध्यायवार तैयारी और प्रदर्शन देखें।</small></span><span class="result-hub-arrow">›</span></a>
-  <a class="result-hub-card" href="teacher-merit-report.html"><span class="result-hub-icon">🏆</span><span class="result-hub-copy"><b>टॉपर एवं मेरिट सूची</b><small>विद्यालय के विद्यार्थियों की उपलब्ध Free Test रैंकिंग देखें।</small></span><span class="result-hub-arrow">›</span></a>
-  <a class="result-hub-card" href="teacher-test-results.html"><span class="result-hub-icon">📝</span><span class="result-hub-copy"><b>टेस्टवार परिणाम</b><small>टेस्ट के अनुसार विद्यार्थियों के प्राप्तांक और रैंक देखें।</small></span><span class="result-hub-arrow">›</span></a>
- </section>
- <p class="result-hub-note">नोट: परिणाम में केवल सफलतापूर्वक Submit किए गए पात्र Free Test प्रयास शामिल होंगे। पाठ्यपुस्तक अभ्यास और पिछले सत्र के प्रश्नपत्र की प्रगति अलग रहेगी।</p>
-</main>
-<script src="assets/js/ui.js"></script><script src="assets/js/teacher-menu.js"></script>
-<nav class="teacher-bottom-nav" aria-label="मुख्य नेविगेशन"><a href="home.html" data-page="home"><span>⌂</span><small>होम</small></a><a href="school-results.html" data-page="school-results"><span>📊</span><small>रिजल्ट</small></a><a href="daily-work.html" data-page="daily-work"><span>📚</span><small>दैनिक कार्य</small></a><a href="tet.html" data-page="tet"><span>📝</span><small>TET</small></a><a href="profile.html" data-page="profile"><span>👤</span><small>प्रोफाइल</small></a></nav>
-<script src="assets/js/bottom-nav.js"></script>
-</body></html>
+<header class="simple-header"><a href="home.html">← होम</a><div class="mini-brand">📊 रिजल्ट रिपोर्ट</div><div class="teacher-menu-wrap"><button class="teacher-menu-btn" id="teacherMenuBtn" type="button" aria-label="मेनू" aria-expanded="false">☰</button><div class="teacher-dropdown" id="teacherDropdown"><a href="home.html">🏠 होम</a><a href="profile.html">👤 मेरी प्रोफाइल</a><a href="school-results.html">📊 रिजल्ट</a><a href="daily-work.html">📚 दैनिक कार्य</a><a href="tet.html">📝 TET</a><div class="teacher-menu-divider"></div><button type="button" class="teacher-logout-btn" id="teacherLogoutBtn">🚪 लॉगआउट</button></div></div></header>
+<main class="page result-page"><section class="panel"><h1>रिजल्ट रिपोर्ट</h1><p class="muted">कक्षा चुनें और विद्यार्थी का परिणाम देखें।</p><p id="reportStatus" class="report-status">परिणाम लोड हो रहे हैं...</p><div id="classReports"></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/ui.js"></script><script src="assets/js/supabase.js"></script><script src="assets/js/result-reports.js"></script><script src="assets/js/teacher-menu.js"></script>
+<nav class="teacher-bottom-nav" aria-label="मुख्य नेविगेशन"><a href="home.html" data-page="home"><span>⌂</span><small>होम</small></a><a href="school-results.html" data-page="school-results"><span>📊</span><small>रिजल्ट</small></a><a href="daily-work.html" data-page="daily-work"><span>📚</span><small>दैनिक कार्य</small></a><a href="tet.html" data-page="tet"><span>📝</span><small>TET</small></a><a href="profile.html" data-page="profile"><span>👤</span><small>प्रोफाइल</small></a></nav><script src="assets/js/bottom-nav.js"></script></body></html>
