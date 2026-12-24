@@ -95,12 +95,11 @@ function renderTopTen(data){
   track.scrollLeft=0;
 }
 
-function updateMyRank(data){
-  const el=document.getElementById('myRank');
+function setRankText(id, rows, studentCode){
+  const el=document.getElementById(id);
   if(!el) return;
-  const studentCode=sessionStorage.getItem('ganit_setu_student_id');
-  const mine=(data||[]).find(r=>String(r.student_code)===String(studentCode));
-  el.textContent=mine ? `#${mine.rank_no}` : '—';
+  const mine=(rows||[]).find(r=>String(r.student_code)===String(studentCode));
+  el.textContent=mine && Number(mine.rank_no)>0 ? `#${mine.rank_no}` : '—';
 }
 
 let homeScrollFrame=null;
@@ -206,17 +205,69 @@ function buildCombinedCourseLeaderboard(testRows){
 }
 
 async function loadHomeLeaderboard(){
-  setHomeLeaderboardMessage('Free Test की रैंकिंग लोड हो रही है...');
-  const classLevel=await getHomeStudentClass();
-  if(classLevel!==9&&classLevel!==10){setHomeLeaderboardMessage('<b>Student की Class जानकारी नहीं मिली।</b>');return;}
-  const {data,error}=await supabaseClient.rpc('get_ganit_free_test_leaderboard',{p_class_level:classLevel,p_school_name:null});
-  if(error){console.error(error);setHomeLeaderboardMessage(`<b>Leaderboard load नहीं हुआ:</b> ${escapeHomeHtml(error.message)}`);return;}
-  if(!data||!data.length){setHomeLeaderboardMessage('<b>अभी Free Test का कोई Result उपलब्ध नहीं है।</b>');return;}
-  homeWinnerData=data.slice(0,10);
+  const studentCode=sessionStorage.getItem('ganit_setu_student_id');
+  if(!studentCode){
+    setRankText('mySchoolRank',[],studentCode);
+    setRankText('myOverallRankHome',[],studentCode);
+    setHomeLeaderboardMessage('<b>कृपया विद्यार्थी लॉगिन करें।</b>');
+    return;
+  }
+
+  // Rank की गणना उसी कक्षा के submitted Free Test परिणामों से होती है।
+  const {data:student,error:studentError}=await supabaseClient
+    .from('students')
+    .select('student_id,class_level,school_name')
+    .eq('student_id',studentCode)
+    .maybeSingle();
+
+  if(studentError || !student){
+    console.error('Home rank: student details',studentError);
+    setHomeLeaderboardMessage('<b>विद्यार्थी की जानकारी नहीं मिली।</b>');
+    return;
+  }
+
+  const classLevel=Number(student.class_level);
+  if(classLevel!==9 && classLevel!==10){
+    setHomeLeaderboardMessage('<b>विद्यार्थी की कक्षा की जानकारी नहीं मिली।</b>');
+    return;
+  }
+
+  const [overallResult,schoolResult]=await Promise.all([
+    supabaseClient.rpc('get_ganit_free_test_leaderboard',{
+      p_class_level:classLevel,
+      p_school_name:null
+    }),
+    supabaseClient.rpc('get_ganit_free_test_leaderboard',{
+      p_class_level:classLevel,
+      p_school_name:student.school_name || ''
+    })
+  ]);
+
+  if(overallResult.error){
+    console.error('Overall rank error:',overallResult.error);
+    setHomeLeaderboardMessage(`<b>Overall Rank लोड नहीं हुई:</b> ${escapeHomeHtml(overallResult.error.message)}`);
+    return;
+  }
+  if(schoolResult.error){
+    console.error('School rank error:',schoolResult.error);
+    setHomeLeaderboardMessage(`<b>विद्यालय रैंक लोड नहीं हुई:</b> ${escapeHomeHtml(schoolResult.error.message)}`);
+    return;
+  }
+
+  const overallRows=overallResult.data||[];
+  const schoolRows=schoolResult.data||[];
+  setRankText('myOverallRankHome',overallRows,studentCode);
+  setRankText('mySchoolRank',schoolRows,studentCode);
+
+  // Home के Top-3/Top-10 भाग में Overall (उसी कक्षा, सभी विद्यालय) सूची दिखेगी।
+  if(!overallRows.length){
+    setHomeLeaderboardMessage('<b>अभी Free Test का कोई परिणाम उपलब्ध नहीं है। टेस्ट Submit करने के बाद रैंक दिखाई देगी।</b>');
+    return;
+  }
+  homeWinnerData=overallRows.slice(0,10);
   setHomeDateFromResults();
-  renderTopThree(homeWinnerData);renderTopTen(homeWinnerData);
-  // Rank पूरे leaderboard से निकालें, केवल Top 10 से नहीं।
-  updateMyRank(data);
+  renderTopThree(homeWinnerData);
+  renderTopTen(homeWinnerData);
   startAutoScroll();
 }
 
