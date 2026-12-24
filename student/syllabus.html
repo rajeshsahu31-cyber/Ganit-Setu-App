@@ -28,6 +28,101 @@ body{margin:0;background:#f4f7fb;color:#172033;font-family:Arial,"Nirmala UI","M
 .gs-error{background:#fff;border:1px solid #e8bcbc;color:#8a2626;border-radius:13px;padding:18px;text-align:center;margin-top:18px}
 .gs-back{display:inline-block;margin:18px 0;color:#1769aa;text-decoration:none;font-weight:bold}
 @media(max-width:520px){.gs-hero h1{font-size:22px}.gs-stat{padding:9px 4px}.gs-stat b{font-size:15px}.gs-stat small{font-size:10px}.gs-month summary{padding:12px}.gs-page{font-size:10px}}
+
+/* Mobile + desktop layout for the dynamically rendered syllabus sections */
+.gs-section{
+  display:block;
+  background:#fff;
+  border:1px solid #dce7f0;
+  border-radius:20px;
+  margin:18px 0;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(23,105,170,.06);
+}
+.gs-section>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 18px;
+  background:linear-gradient(135deg,#eaf6ff,#f8fcff);
+  color:#17324d;
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+}
+.gs-section>summary::-webkit-details-marker,
+.gs-month-row>summary::-webkit-details-marker{display:none}
+.gs-section>summary::marker,
+.gs-month-row>summary::marker{content:""}
+.gs-section-content{padding:12px 14px 16px}
+.gs-month-row{
+  display:block;
+  background:#fff;
+  border:1px solid #dce7f0;
+  border-radius:17px;
+  margin:10px 0;
+  overflow:hidden;
+}
+.gs-month-row>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:76px;
+  padding:12px 14px;
+  color:#20364d;
+  font-size:17px;
+  font-weight:800;
+  cursor:pointer;
+}
+.gs-month-row>summary::-webkit-details-marker{display:none}
+.gs-month-row[open]>summary{background:#f7fbff}
+.gs-month-name{flex:1;min-width:0}
+.gs-chevron{
+  width:38px;height:38px;flex:0 0 38px;
+  display:grid;place-items:center;
+  border-radius:50%;background:#e8f4ff;color:#0876ad;
+  font-size:20px;font-weight:900;line-height:1;
+  transition:transform .18s ease;
+}
+.gs-section[open]>summary .gs-chevron,
+.gs-month-row[open]>summary .gs-chevron{transform:rotate(180deg)}
+.gs-month-content{
+  border-top:1px solid #e7edf3;
+  background:#fbfdff;
+  padding:12px 16px 14px;
+}
+.gs-month-content ul{margin:0;padding-left:22px}
+.gs-month-content li{
+  padding:6px 0;
+  color:#334155;
+  font-size:16px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.gs-year-list{padding:8px 14px 14px}
+@media(max-width:520px){
+  .gs-syllabus{padding:14px 12px 76px}
+  .gs-hero{padding:20px 13px}
+  .gs-hero h1{font-size:22px;line-height:1.35}
+  .gs-hero p{font-size:14px}
+  .gs-stats{gap:8px}
+  .gs-stat{padding:11px 4px}
+  .gs-stat b{font-size:17px}
+  .gs-stat small{font-size:11px}
+  .gs-section{margin:16px 0;border-radius:18px}
+  .gs-section>summary{font-size:17px;padding:15px}
+  .gs-section-content{padding:9px 10px 12px}
+  .gs-month-row{margin:9px 0;border-radius:15px}
+  .gs-month-row>summary{min-height:70px;padding:11px 12px;font-size:17px;gap:10px}
+  .gs-mno{width:40px;height:40px;flex-basis:40px;font-size:17px}
+  .gs-chevron{width:36px;height:36px;flex-basis:36px}
+  .gs-month-content{padding:10px 13px 12px}
+  .gs-month-content li{font-size:16px;line-height:1.6;padding:5px 0}
+}
+
 </style></head>
 <body><main class="gs-syllabus">
 <header class="gs-hero"><div class="gs-brand">GANIT SETU · MP BOARD</div><h1>गणित का महीनेवार पाठ्यक्रम</h1><p>शैक्षणिक सत्र 2026–27<br>अप्रैल 2026 से दिसंबर 2026 तक · इकाईवार पाठ्यक्रम विभाजन</p><span class="gs-class" id="gsClassLabel">कक्षा जाँची जा रही है…</span></header>
