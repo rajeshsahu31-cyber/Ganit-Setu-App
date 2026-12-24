@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>टेस्टवार परिणाम | गणित सेतु</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="simple-header"><a href="home.html">← होम</a><div class="mini-brand">📝 टेस्टवार परिणाम</div>
+  <div class="teacher-menu-wrap">
+    <button class="teacher-menu-btn" id="teacherMenuBtn" type="button" aria-label="मेनू" aria-expanded="false">☰</button>
+    <div class="teacher-dropdown" id="teacherDropdown">
+      <a href="home.html">🏠 होम</a>
+      <a href="profile.html">👤 मेरी प्रोफाइल</a>
+      <a href="school-results.html">📊 रिजल्ट</a>
+      <a href="daily-work.html">📚 दैनिक कार्य</a>
+      <a href="tet.html">📝 TET</a>
+      <div class="teacher-menu-divider"></div>
+      <button type="button" class="teacher-logout-btn" id="teacherLogoutBtn">🚪 लॉगआउट</button>
+    </div>
+  </div>
+
+</header>
+<main class="page">
+<section class="panel">
+ <h1>टेस्टवार परिणाम</h1>
+ <p class="muted">विद्यालय के विद्यार्थियों के सफलतापूर्वक Submit किए गए टेस्ट परिणाम।</p>
+ <div class="summary-row">
+  <div><small>कुल परिणाम</small><b id="totalResults">0</b></div>
+  <div><small>औसत</small><b id="averageScore">—</b></div>
+  <div><small>सर्वश्रेष्ठ स्कोर</small><b id="bestScore">0 अंक</b></div>
+ </div>
+ <div class="table-wrap">
+  <div class="table-head result-table"><span>विद्यार्थी</span><span>टेस्ट</span><span>स्कोर</span><span>समय</span><span>रैंक</span></div>
+  <div id="resultList"></div>
+ </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/results.js"></script>
+
+<nav class="teacher-bottom-nav" aria-label="मुख्य नेविगेशन">
+  <a href="home.html" data-page="home"><span>⌂</span><small>होम</small></a>
+  <a href="school-results.html" data-page="school-results"><span>📊</span><small>रिजल्ट</small></a>
+  <a href="daily-work.html" data-page="daily-work"><span>📚</span><small>दैनिक कार्य</small></a>
+  <a href="tet.html" data-page="tet"><span>📝</span><small>TET</small></a>
+  <a href="profile.html" data-page="profile"><span>👤</span><small>प्रोफाइल</small></a>
+</nav>
+
+<script src="assets/js/teacher-menu.js"></script>
+<script src="assets/js/bottom-nav.js"></script>
+</body></html>
