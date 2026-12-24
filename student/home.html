@@ -104,6 +104,17 @@
   line-height:1.2 !important;
   margin:1px 0 0 !important;
 }
+.compact-profile .compact-rank{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:5px !important;
+  min-width:82px !important;
+}
+.compact-profile .compact-rank .rank-item{display:flex;flex-direction:column;align-items:center;line-height:1.1;}
+.compact-profile .compact-rank .rank-item + .rank-item{border-top:1px solid #d9e3f8;padding-top:5px;}
+.compact-profile .compact-rank .rank-item small{font-size:8px !important;}
+.compact-profile .compact-rank .rank-item strong{font-size:14px !important;}
+
 .home-study-grid{
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   gap:10px !important;
@@ -132,7 +143,7 @@
   .compact-profile .compact-avatar{width:40px !important;height:40px !important;min-width:40px !important;}
   .compact-profile .student-details h1{font-size:14px !important;}
   .compact-profile .student-meta{font-size:9px !important;gap:3px 6px !important;}
-  .compact-profile .compact-rank{min-width:42px !important;padding:4px 5px !important;}
+  .compact-profile .compact-rank{min-width:76px !important;padding:4px 5px !important;}
   .home-study-card{min-height:104px !important;}
   .home-study-card img{height:60px !important;}
   .home-study-card span{font-size:11px !important;}
@@ -202,15 +213,15 @@
       </div>
     </div>
 
-    <div class="my-rank-box compact-rank">
-      <small data-i18n="myRank">मेरी रैंक</small>
-      <strong id="myRank">—</strong>
+    <div class="my-rank-box compact-rank" aria-label="मेरी रैंकिंग">
+      <div class="rank-item"><small>🏫 विद्यालय रैंक</small><strong id="mySchoolRank">—</strong></div>
+      <div class="rank-item"><small>🌍 Overall Rank</small><strong id="myOverallRankHome">—</strong></div>
     </div>
   </section>
 
   <!-- अध्ययन और टेस्ट के मुख्य विकल्प -->
   <section class="home-study-grid" aria-label="अध्ययन और टेस्ट">
-    <a class="home-study-card" href="chapter-test.html">
+    <a class="home-study-card" href="test-types.html">
       <img src="assets/images/home-icons/free-test.png" alt="">
       <span data-i18n="freeTest">निःशुल्क टेस्ट</span>
     </a>
@@ -280,6 +291,7 @@
 <script src="assets/js/home.js"></script>
 <script src="assets/js/menu.js"></script>
 <script src="assets/js/profile.js"></script>
+<script src="assets/js/leaderboard-home.js"></script>
 
 
 <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
