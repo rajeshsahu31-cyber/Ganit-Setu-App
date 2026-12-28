@@ -22,3 +22,9 @@
 .mg-player iframe{width:100%;height:100%;border:0;background:#000}.mg-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:23px}
 @media(min-width:650px){.mg-page{width:min(760px,92%)}.mg-teachers{grid-template-columns:1fr 1fr}.mg-teacher{align-content:start}.mg-live-button{grid-column:1/-1}}
 @media(max-width:420px){.mg-page{width:calc(100% - 20px)}.mg-heading{padding:12px}.mg-heading h1{font-size:18px}.mg-teacher{padding:11px}}
+
+/* Teacher social profiles */
+.mg-social-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;padding-top:9px;border-top:1px solid #edf1f6}
+.mg-social-links a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 10px;border-radius:9px;background:#f2f6fc;color:#244363;text-decoration:none;font-size:12px;font-weight:700}
+.mg-social-links a span{font-size:15px}
+.mg-social-links a:focus-visible{outline:2px solid #2465b5;outline-offset:2px}
