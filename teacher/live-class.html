@@ -158,22 +158,45 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('streamPanel').style.display = 'block';
       $('createMessage').textContent = '✅ YouTube Broadcast तैयार हो गया। अब encoder को कनेक्ट करें।';
     } catch (error) {
-  console.error('Create broadcast failed:', error);
+      console.error('Create broadcast failed:', error);
 
-  let message = error.message || 'प्रसारण तैयार नहीं हो सका।';
+      let message = 'प्रसारण तैयार नहीं हो सका।';
 
-  try {
-    if (error.context) {
-      const response = await error.context.clone().json();
-      message = response.error || response.message || message;
-    }
-  } catch (e) {
-    console.error('Error detail read failed:', e);
-  }
+      // Supabase FunctionsHttpError में असली response error.context में मिलता है.
+      try {
+        if (error && error.context instanceof Response) {
+          const responseText = await error.context.clone().text();
 
-  $('createMessage').textContent = '❌ ' + message;
-}
-     finally {
+          if (responseText) {
+            try {
+              const responseData = JSON.parse(responseText);
+              const rawError = responseData?.error ?? responseData?.message ?? responseData;
+
+              const detail = typeof rawError === 'string'
+                ? rawError
+                : JSON.stringify(rawError);
+
+              message = responseData?.stage
+                ? responseData.stage + ' : ' + detail
+                : detail;
+            } catch {
+              message = responseText;
+            }
+          } else {
+            message = error.message || message;
+          }
+        } else if (error?.message && error.message !== '[object Object]') {
+          message = error.message;
+        } else {
+          message = JSON.stringify(error) || message;
+        }
+      } catch (readError) {
+        console.error('Error detail read failed:', readError);
+        message = error?.message || message;
+      }
+
+      $('createMessage').textContent = '❌ ' + message;
+    } finally {
       setBusy(button, false);
     }
   });
