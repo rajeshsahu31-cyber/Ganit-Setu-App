@@ -1,26 +1,105 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>गणित सेतु | LIVE CLASS</title><link rel="stylesheet" href="assets/css/style.css"><style>
-.live-wrap{max-width:760px;margin:24px auto;padding:0 14px}.live-hero{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe;border-radius:18px;padding:22px}.live-hero h1{margin:8px 0;font-size:26px}.live-status{display:inline-block;border-radius:999px;padding:6px 11px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700}.live-status.allowed{background:#dcfce7;color:#166534}.live-status.denied{background:#fee2e2;color:#991b1b}.live-note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-top:16px;line-height:1.7;color:#334155}.live-back{display:inline-block;margin-top:18px;text-decoration:none;font-weight:600}
-</style></head><body>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>गणित सेतु | LIVE CLASS</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.live-wrap{max-width:760px;margin:24px auto;padding:0 14px 40px}
+.live-hero{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe;border-radius:18px;padding:22px}
+.live-hero h1{margin:8px 0;font-size:26px}
+.live-status{display:inline-block;border-radius:999px;padding:6px 11px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700}
+.live-status.allowed{background:#dcfce7;color:#166534}
+.live-status.denied{background:#fee2e2;color:#991b1b}
+.live-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin-top:16px}
+.live-card h2{font-size:18px;margin:0 0 12px}
+.live-form label{display:block;font-weight:650;margin:12px 0 6px}
+.live-form input,.live-form select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit}
+.live-btn{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;margin:12px 8px 0 0}
+.live-btn:disabled{opacity:.55;cursor:not-allowed}
+.live-primary{background:#1d4ed8;color:white}
+.live-secondary{background:#e2e8f0;color:#0f172a}
+.live-danger{background:#b91c1c;color:white}
+.live-note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:15px;margin-top:14px;line-height:1.65;color:#334155}
+.live-result{display:none;overflow-wrap:anywhere}
+.live-result code{display:block;background:#0f172a;color:#f8fafc;padding:12px;border-radius:9px;margin:7px 0;user-select:all}
+.live-small{font-size:13px;color:#64748b;line-height:1.6}
+.live-message{margin-top:12px;font-weight:650;line-height:1.6}
+.live-back{display:inline-block;margin-top:18px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
 <header class="topbar"><div class="brand-inline"><span class="logo-small">GS</span><b>गणित सेतु</b><span class="tag">LIVE CLASS</span></div><a href="home.html" style="color:inherit;text-decoration:none;font-weight:600;">← शिक्षक पैनल</a></header>
-<main class="live-wrap"><section class="live-hero"><p class="eyebrow">GANIT SETU • TEACHER LIVE</p><h1>🎥 LIVE CLASS</h1><p>नमस्ते, <strong id="liveTeacherName">शिक्षक</strong></p><span class="live-status" id="livePermissionStatus">अनुमति की जाँच बाकी</span><p style="line-height:1.7;color:#475569;margin-top:14px;">यह LIVE CLASS का साझा सेक्शन सभी पंजीकृत शिक्षकों के लिए है। गणित मार्गदर्शक पेज की शिक्षक सूची इससे अलग रहेगी।</p></section>
-<section class="live-note"><strong id="liveCheckHeading">शिक्षक की LIVE अनुमति जाँची जा रही है…</strong><p id="liveCheckMessage">कृपया प्रतीक्षा करें।</p><p><strong>ध्यान दें:</strong> अनुमति मिलने के बाद भी YouTube प्रसारण शुरू करने का बटन तभी सक्रिय होगा, जब प्रसारण सर्वर सुविधा पूरी तरह तैयार होगी।</p></section><a class="live-back" href="home.html">← शिक्षक पैनल पर वापस जाएँ</a></main>
+<main class="live-wrap">
+<section class="live-hero">
+<p class="eyebrow">GANIT SETU • TEACHER LIVE</p>
+<h1>🎥 LIVE CLASS</h1>
+<p>नमस्ते, <strong id="liveTeacherName">शिक्षक</strong></p>
+<span class="live-status" id="livePermissionStatus">अनुमति की जाँच बाकी</span>
+<p style="line-height:1.7;color:#475569;margin-top:14px;">यह LIVE CLASS का साझा सेक्शन सभी पंजीकृत शिक्षकों के लिए है। गणित मार्गदर्शक पेज की शिक्षक सूची इससे अलग रहेगी।</p>
+</section>
+
+<section class="live-note">
+<strong id="liveCheckHeading">शिक्षक की LIVE अनुमति जाँची जा रही है…</strong>
+<p id="liveCheckMessage">कृपया प्रतीक्षा करें।</p>
+</section>
+
+<section class="live-card" id="createPanel" hidden>
+<h2>📚 नई LIVE कक्षा तैयार करें</h2>
+<div class="live-form">
+<label for="liveClass">कक्षा</label>
+<select id="liveClass"><option value="9">कक्षा 9</option><option value="10">कक्षा 10</option></select>
+<label for="liveChapter">अध्याय</label>
+<input id="liveChapter" maxlength="150" placeholder="जैसे: संख्या पद्धति">
+<label for="liveTitle">LIVE कक्षा का शीर्षक</label>
+<input id="liveTitle" maxlength="100" placeholder="जैसे: कक्षा 9 गणित - संख्या पद्धति">
+<button class="live-btn live-primary" id="createBroadcastBtn" type="button">YouTube LIVE तैयार करें</button>
+</div>
+<p class="live-small">इससे YouTube पर Unlisted Broadcast और RTMP Stream बनेगी। अभी विद्यार्थियों को प्रसारण नहीं दिखेगा।</p>
+<div class="live-message" id="createMessage" role="status"></div>
+</section>
+
+<section class="live-card live-result" id="streamPanel">
+<h2>📡 प्रसारण कनेक्शन जानकारी</h2>
+<p><b>RTMP Server</b></p><code id="rtmpAddress"></code>
+<p><b>Stream Key</b></p><code id="streamKey"></code>
+<p class="live-small">Stream Key गोपनीय है। इसे केवल अपने भरोसेमंद encoder (जैसे OBS या RTMP समर्थित मोबाइल ऐप) में डालें। किसी व्यक्ति या सार्वजनिक चैट में साझा न करें।</p>
+<p><b>विद्यार्थियों के लिए YouTube लिंक</b></p><p><a id="watchLink" href="#" target="_blank" rel="noopener">YouTube वीडियो खोलें</a></p>
+<p class="live-small">पहले encoder से वीडियो भेजना शुरू करें। जब YouTube Studio में preview आने लगे, तभी नीचे Start दबाएँ।</p>
+<button class="live-btn live-primary" id="startBroadcastBtn" type="button">YouTube LIVE स्थिति शुरू करें</button>
+<button class="live-btn live-danger" id="stopBroadcastBtn" type="button">LIVE समाप्त करें</button>
+<div class="live-message" id="controlMessage" role="status"></div>
+</section>
+
+<section class="live-note">
+<strong>महत्वपूर्ण जानकारी</strong>
+<p>यह पेज Broadcast बनाता है और YouTube को Start/Stop निर्देश देता है। वास्तविक कैमरा/माइक्रोफोन वीडियो भेजने के लिए RTMP encoder आवश्यक है। केवल इस पेज को खोलने से कैमरा LIVE नहीं होगा।</p>
+</section>
+<a class="live-back" href="home.html">← शिक्षक पैनल पर वापस जाएँ</a>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
-  const name = sessionStorage.getItem('ganit_setu_teacher_name') || 'शिक्षक';
+  const $ = id => document.getElementById(id);
   const token = sessionStorage.getItem('ganit_setu_teacher_token');
-  const nameEl = document.getElementById('liveTeacherName');
-  const statusEl = document.getElementById('livePermissionStatus');
-  const headingEl = document.getElementById('liveCheckHeading');
-  const messageEl = document.getElementById('liveCheckMessage');
-  nameEl.textContent = name;
+  const name = sessionStorage.getItem('ganit_setu_teacher_name') || 'शिक्षक';
+  $('liveTeacherName').textContent = name;
+
+  let scheduleId = '';
+  let allowed = false;
 
   if (!token) {
     alert('कृपया पहले शिक्षक लॉगिन करें।');
     location.href = 'index.html';
     return;
+  }
+
+  function setBusy(button, busy, text) {
+    button.disabled = busy;
+    if (busy) button.dataset.oldText = button.textContent;
+    button.textContent = busy ? text : (button.dataset.oldText || button.textContent);
   }
 
   try {
@@ -30,22 +109,94 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (error) throw error;
 
     if (data?.allowed) {
-      statusEl.textContent = 'LIVE की अनुमति उपलब्ध';
-      statusEl.classList.add('allowed');
-      headingEl.textContent = '✅ आपकी LIVE अनुमति सक्रिय है';
-      messageEl.textContent = 'स्वागत है ' + (data.teacher?.name || name) + '। Admin ने आपको LIVE CLASS की अनुमति दी है। YouTube प्रसारण सुविधा तैयार होने पर लाइव शुरू करने का विकल्प उपलब्ध होगा।';
+      allowed = true;
+      $('livePermissionStatus').textContent = 'LIVE की अनुमति उपलब्ध';
+      $('livePermissionStatus').classList.add('allowed');
+      $('liveCheckHeading').textContent = '✅ आपकी LIVE अनुमति सक्रिय है';
+      $('liveCheckMessage').textContent = 'स्वागत है ' + (data.teacher?.name || name) + '। आप नई LIVE कक्षा तैयार कर सकते हैं।';
+      $('createPanel').hidden = false;
     } else {
-      statusEl.textContent = 'LIVE अनुमति उपलब्ध नहीं';
-      statusEl.classList.add('denied');
-      headingEl.textContent = 'LIVE अनुमति अभी उपलब्ध नहीं है';
-      messageEl.textContent = data?.message || 'Admin Panel में आपकी LIVE अनुमति सक्रिय होने की प्रतीक्षा करें।';
+      $('livePermissionStatus').textContent = 'LIVE अनुमति उपलब्ध नहीं';
+      $('livePermissionStatus').classList.add('denied');
+      $('liveCheckHeading').textContent = 'LIVE अनुमति अभी उपलब्ध नहीं है';
+      $('liveCheckMessage').textContent = data?.message || 'Admin Panel में आपकी LIVE अनुमति सक्रिय होने की प्रतीक्षा करें।';
     }
   } catch (error) {
     console.error('LIVE permission check failed:', error);
-    statusEl.textContent = 'जाँच नहीं हो सकी';
-    statusEl.classList.add('denied');
-    headingEl.textContent = 'अनुमति की जाँच में समस्या';
-    messageEl.textContent = 'सर्वर से संपर्क नहीं हो सका। कृपया पेज रीफ्रेश करें। यदि समस्या बनी रहे तो Admin को बताएँ।';
+    $('livePermissionStatus').textContent = 'जाँच नहीं हो सकी';
+    $('livePermissionStatus').classList.add('denied');
+    $('liveCheckHeading').textContent = 'अनुमति की जाँच में समस्या';
+    $('liveCheckMessage').textContent = 'सर्वर से संपर्क नहीं हो सका। कृपया पेज रीफ्रेश करें।';
   }
+
+  $('createBroadcastBtn').addEventListener('click', async () => {
+    if (!allowed) return;
+    const button = $('createBroadcastBtn');
+    const classNumber = Number($('liveClass').value);
+    const chapter = $('liveChapter').value.trim();
+    const title = $('liveTitle').value.trim();
+
+    if (!chapter || !title) {
+      $('createMessage').textContent = 'कृपया अध्याय और LIVE शीर्षक भरें।';
+      return;
+    }
+
+    setBusy(button, true, 'YouTube प्रसारण बनाया जा रहा है…');
+    $('createMessage').textContent = '';
+    try {
+      const { data, error } = await supabaseClient.functions.invoke('ganit-live-create-broadcast', {
+        body: { session_token: token, class_number: classNumber, chapter, title }
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || data?.message || 'Broadcast नहीं बन सका।');
+      if (!data.schedule_id) throw new Error('Broadcast बन गया, लेकिन schedule_id नहीं मिला। Create Function में schedule_id लौटाना आवश्यक है।');
+
+      scheduleId = data.schedule_id;
+      $('rtmpAddress').textContent = data.stream?.ingestion_address || 'Server address उपलब्ध नहीं';
+      $('streamKey').textContent = data.stream?.stream_key || 'Stream key उपलब्ध नहीं';
+      $('watchLink').href = data.watch_url || ('https://www.youtube.com/watch?v=' + data.video_id);
+      $('streamPanel').style.display = 'block';
+      $('createMessage').textContent = '✅ YouTube Broadcast तैयार हो गया। अब encoder को कनेक्ट करें।';
+    } catch (error) {
+      console.error('Create broadcast failed:', error);
+      $('createMessage').textContent = '❌ ' + (error.message || 'प्रसारण तैयार नहीं हो सका।');
+    } finally {
+      setBusy(button, false);
+    }
+  });
+
+  async function controlBroadcast(action) {
+    if (!scheduleId) {
+      $('controlMessage').textContent = 'पहले YouTube LIVE तैयार करें।';
+      return;
+    }
+    const startButton = $('startBroadcastBtn');
+    const stopButton = $('stopBroadcastBtn');
+    startButton.disabled = true;
+    stopButton.disabled = true;
+    $('controlMessage').textContent = action === 'start' ? 'YouTube LIVE शुरू करने का अनुरोध भेज रहे हैं…' : 'LIVE समाप्त कर रहे हैं…';
+
+    try {
+      const { data, error } = await supabaseClient.functions.invoke('ganit-live-control-broadcast', {
+        body: { session_token: token, schedule_id: scheduleId, action }
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || 'YouTube अनुरोध सफल नहीं हुआ।');
+      $('controlMessage').textContent = action === 'start'
+        ? '✅ YouTube ने LIVE स्थिति स्वीकार कर ली।'
+        : '✅ YouTube प्रसारण समाप्त हो गया।';
+    } catch (error) {
+      console.error('Broadcast control failed:', error);
+      $('controlMessage').textContent = '❌ ' + (error.message || 'अनुरोध पूरा नहीं हुआ।');
+    } finally {
+      startButton.disabled = false;
+      stopButton.disabled = false;
+    }
+  }
+
+  $('startBroadcastBtn').addEventListener('click', () => controlBroadcast('start'));
+  $('stopBroadcastBtn').addEventListener('click', () => controlBroadcast('stop'));
 });
-</script></body></html>
+</script>
+</body>
+</html>
