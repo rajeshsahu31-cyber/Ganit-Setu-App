@@ -158,9 +158,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('streamPanel').style.display = 'block';
       $('createMessage').textContent = '✅ YouTube Broadcast तैयार हो गया। अब encoder को कनेक्ट करें।';
     } catch (error) {
-      console.error('Create broadcast failed:', error);
-      $('createMessage').textContent = '❌ ' + (error.message || 'प्रसारण तैयार नहीं हो सका।');
-    } finally {
+  console.error('Create broadcast failed:', error);
+
+  let message = error.message || 'प्रसारण तैयार नहीं हो सका।';
+
+  try {
+    if (error.context) {
+      const response = await error.context.clone().json();
+      message = response.error || response.message || message;
+    }
+  } catch (e) {
+    console.error('Error detail read failed:', e);
+  }
+
+  $('createMessage').textContent = '❌ ' + message;
+}
+     finally {
       setBusy(button, false);
     }
   });
