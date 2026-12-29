@@ -1,8 +1,51 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>गणित सेतु | LIVE CLASS</title><link rel="stylesheet" href="assets/css/style.css"><style>
-.live-wrap{max-width:760px;margin:24px auto;padding:0 14px}.live-hero{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe;border-radius:18px;padding:22px}.live-hero h1{margin:8px 0;font-size:26px}.live-status{display:inline-block;border-radius:999px;padding:6px 11px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700}.live-note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-top:16px;line-height:1.7;color:#334155}.live-back{display:inline-block;margin-top:18px;text-decoration:none;font-weight:600}
+.live-wrap{max-width:760px;margin:24px auto;padding:0 14px}.live-hero{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe;border-radius:18px;padding:22px}.live-hero h1{margin:8px 0;font-size:26px}.live-status{display:inline-block;border-radius:999px;padding:6px 11px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700}.live-status.allowed{background:#dcfce7;color:#166534}.live-status.denied{background:#fee2e2;color:#991b1b}.live-note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-top:16px;line-height:1.7;color:#334155}.live-back{display:inline-block;margin-top:18px;text-decoration:none;font-weight:600}
 </style></head><body>
 <header class="topbar"><div class="brand-inline"><span class="logo-small">GS</span><b>गणित सेतु</b><span class="tag">LIVE CLASS</span></div><a href="home.html" style="color:inherit;text-decoration:none;font-weight:600;">← शिक्षक पैनल</a></header>
 <main class="live-wrap"><section class="live-hero"><p class="eyebrow">GANIT SETU • TEACHER LIVE</p><h1>🎥 LIVE CLASS</h1><p>नमस्ते, <strong id="liveTeacherName">शिक्षक</strong></p><span class="live-status" id="livePermissionStatus">अनुमति की जाँच बाकी</span><p style="line-height:1.7;color:#475569;margin-top:14px;">यह LIVE CLASS का साझा सेक्शन सभी पंजीकृत शिक्षकों के लिए है। गणित मार्गदर्शक पेज की शिक्षक सूची इससे अलग रहेगी।</p></section>
-<section class="live-note"><strong>LIVE प्रसारण की तैयारी चल रही है</strong><p>Google YouTube अकाउंट Admin Panel से कनेक्ट हो चुका है। अगला चरण शिक्षक की Admin अनुमति को सुरक्षित रूप से जाँचना और YouTube पर प्रसारण शुरू/बंद करने वाली सर्वर सुविधा जोड़ना है।</p><p><strong>अभी लाइव शुरू करने का बटन सक्रिय नहीं है।</strong> अनुमति और प्रसारण सर्वर पूरा होने से पहले बटन देना सुरक्षित नहीं होगा।</p></section><a class="live-back" href="home.html">← शिक्षक पैनल पर वापस जाएँ</a></main>
-<script>document.addEventListener('DOMContentLoaded',()=>{const name=sessionStorage.getItem('ganit_setu_teacher_name')||'शिक्षक';document.getElementById('liveTeacherName').textContent=name;if(!sessionStorage.getItem('ganit_setu_teacher_token')){alert('कृपया पहले शिक्षक लॉगिन करें।');location.href='index.html';}});</script></body></html>
+<section class="live-note"><strong id="liveCheckHeading">शिक्षक की LIVE अनुमति जाँची जा रही है…</strong><p id="liveCheckMessage">कृपया प्रतीक्षा करें।</p><p><strong>ध्यान दें:</strong> अनुमति मिलने के बाद भी YouTube प्रसारण शुरू करने का बटन तभी सक्रिय होगा, जब प्रसारण सर्वर सुविधा पूरी तरह तैयार होगी।</p></section><a class="live-back" href="home.html">← शिक्षक पैनल पर वापस जाएँ</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const name = sessionStorage.getItem('ganit_setu_teacher_name') || 'शिक्षक';
+  const token = sessionStorage.getItem('ganit_setu_teacher_token');
+  const nameEl = document.getElementById('liveTeacherName');
+  const statusEl = document.getElementById('livePermissionStatus');
+  const headingEl = document.getElementById('liveCheckHeading');
+  const messageEl = document.getElementById('liveCheckMessage');
+  nameEl.textContent = name;
+
+  if (!token) {
+    alert('कृपया पहले शिक्षक लॉगिन करें।');
+    location.href = 'index.html';
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke('ganit-live-teacher-status', {
+      body: { session_token: token }
+    });
+    if (error) throw error;
+
+    if (data?.allowed) {
+      statusEl.textContent = 'LIVE की अनुमति उपलब्ध';
+      statusEl.classList.add('allowed');
+      headingEl.textContent = '✅ आपकी LIVE अनुमति सक्रिय है';
+      messageEl.textContent = 'स्वागत है ' + (data.teacher?.name || name) + '। Admin ने आपको LIVE CLASS की अनुमति दी है। YouTube प्रसारण सुविधा तैयार होने पर लाइव शुरू करने का विकल्प उपलब्ध होगा।';
+    } else {
+      statusEl.textContent = 'LIVE अनुमति उपलब्ध नहीं';
+      statusEl.classList.add('denied');
+      headingEl.textContent = 'LIVE अनुमति अभी उपलब्ध नहीं है';
+      messageEl.textContent = data?.message || 'Admin Panel में आपकी LIVE अनुमति सक्रिय होने की प्रतीक्षा करें।';
+    }
+  } catch (error) {
+    console.error('LIVE permission check failed:', error);
+    statusEl.textContent = 'जाँच नहीं हो सकी';
+    statusEl.classList.add('denied');
+    headingEl.textContent = 'अनुमति की जाँच में समस्या';
+    messageEl.textContent = 'सर्वर से संपर्क नहीं हो सका। कृपया पेज रीफ्रेश करें। यदि समस्या बनी रहे तो Admin को बताएँ।';
+  }
+});
+</script></body></html>
