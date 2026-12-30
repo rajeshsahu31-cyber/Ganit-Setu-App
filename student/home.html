@@ -167,6 +167,10 @@
 .my-study-arrow{margin-left:auto;font-size:25px;line-height:1;opacity:.9;}
 @media(max-width:420px){.my-study-highlight{padding:11px;margin-top:14px;}.my-study-actions{gap:8px;}.my-study-action{padding:10px 7px;gap:6px;}.my-study-action-icon{font-size:20px;}.my-study-action-copy strong{font-size:12px;}.my-study-action-copy small{font-size:9px;}}
 
+
+.home-live-link{display:flex;align-items:center;gap:11px;margin:14px 0;padding:13px 15px;border:1px solid #fecaca;border-radius:15px;background:linear-gradient(110deg,#fff1f2,#fff);color:#172033;text-decoration:none;box-shadow:0 4px 14px rgba(150,30,45,.06)}
+.home-live-dot{color:#dc2626;font-size:18px;animation:gsLivePulse 1.5s infinite}.home-live-link strong,.home-live-link small{display:block}.home-live-link strong{font-size:14px}.home-live-link small{font-size:11px;color:#64748b;margin-top:3px}.home-live-arrow{margin-left:auto;font-size:25px;color:#be123c}@keyframes gsLivePulse{50%{opacity:.35}}
+
 </style>
 </head>
 <body>
@@ -218,6 +222,13 @@
       <div class="rank-item"><small>🌍 Overall Rank</small><strong id="myOverallRankHome">—</strong></div>
     </div>
   </section>
+
+  <!-- LIVE CLASS shortcut -->
+  <a href="live-class.html" class="home-live-link" aria-label="LIVE गणित कक्षा खोलें">
+    <span class="home-live-dot">●</span>
+    <span><strong>LIVE गणित कक्षा</strong><small>अपने शिक्षक की चल रही LIVE कक्षा देखें</small></span>
+    <span class="home-live-arrow">›</span>
+  </a>
 
   <!-- अध्ययन और टेस्ट के मुख्य विकल्प -->
   <section class="home-study-grid" aria-label="अध्ययन और टेस्ट">

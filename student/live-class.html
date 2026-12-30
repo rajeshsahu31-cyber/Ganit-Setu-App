@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>गणित सेतु | LIVE CLASS</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.live-page{max-width:900px;margin:18px auto 40px;padding:0 14px}.live-head,.live-card{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:17px;margin-bottom:14px}.live-head{background:linear-gradient(135deg,#eff6ff,#fff);border-color:#bfdbfe}.live-head h1{margin:5px 0 8px;font-size:24px}.live-pill{display:inline-block;border-radius:999px;padding:5px 10px;background:#fee2e2;color:#991b1b;font-weight:800;font-size:12px}.live-video{width:100%;aspect-ratio:16/9;background:#0f172a;border-radius:13px;overflow:hidden}.live-video iframe{width:100%;height:100%;border:0}.live-empty{text-align:center;padding:34px 16px;color:#64748b;background:#f8fafc;border-radius:13px}.live-meta{color:#64748b;font-size:13px;line-height:1.7}.live-btn{border:0;border-radius:10px;padding:11px 15px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer}.live-btn:disabled{opacity:.5}.live-message{font-weight:650;line-height:1.6;margin-top:10px}.live-back{display:inline-block;margin:5px 0 16px;text-decoration:none;font-weight:650}.live-refresh{float:right;background:#e2e8f0;color:#0f172a}.live-note{font-size:13px;color:#64748b;line-height:1.6}.live-video-count{font-size:24px;font-weight:800;color:#166534}
+</style>
+</head>
+<body>
+<header class="gs-header"><div class="gs-brand"><div class="gs-logo"><img src="assets/images/ganit-setu-logo.webp" alt="गणित सेतु"></div><div><strong>गणित सेतु</strong><small>LIVE CLASS</small></div></div></header>
+<main class="live-page">
+<a class="live-back" href="home.html">← विद्यार्थी पैनल</a>
+<section class="live-head"><span class="live-pill">🔴 LIVE CLASS</span><h1 id="liveTitle">LIVE गणित कक्षा</h1><div class="live-meta" id="liveMeta">LIVE कक्षा खोजी जा रही है…</div></section>
+<section class="live-card"><div id="videoMount" class="live-video"><div class="live-empty">LIVE वीडियो उपलब्ध होने पर यहाँ दिखाई देगा।</div></div><div class="live-message" id="liveMessage" role="status">कृपया प्रतीक्षा करें…</div></section>
+<section class="live-card"><h2 style="margin:0 0 8px">आपकी LIVE उपस्थिति</h2><p class="live-note">जब वीडियो चल रहा होगा, तभी आपकी उपस्थिति दर्ज होगी। वीडियो रोकने या पेज छोड़ने पर उपस्थिति बंद हो जाएगी।</p><div id="attendanceState" class="live-meta">अभी जुड़ाव शुरू नहीं हुआ है।</div></section>
+<button class="live-btn live-refresh" id="refreshBtn" type="button">↻ रीफ्रेश</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const token = sessionStorage.getItem('ganit_setu_student_token') || '';
+  let scheduleId = null, player = null, heartbeatTimer = null, currentPlaying = false;
+  if (!token) { alert('कृपया पहले विद्यार्थी लॉगिन करें।'); location.href = 'index.html'; return; }
+
+  function stopHeartbeat(){
+    currentPlaying = false;
+    if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+    if (scheduleId) supabaseClient.rpc('ganit_student_live_leave', {p_token:token,p_schedule_id:scheduleId}).catch(()=>{});
+    $('attendanceState').textContent = 'वीडियो अभी नहीं चल रहा है।';
+  }
+  async function heartbeat(){
+    if (!scheduleId || !currentPlaying) return;
+    const {data,error} = await supabaseClient.rpc('ganit_student_live_heartbeat', {p_token:token,p_schedule_id:scheduleId});
+    if (error) { $('attendanceState').textContent = 'उपस्थिति अपडेट नहीं हो सकी।'; return; }
+    $('attendanceState').textContent = data ? '✓ आपकी LIVE उपस्थिति दर्ज है।' : 'यह LIVE कक्षा अब उपलब्ध नहीं है।';
+  }
+  function startHeartbeat(){
+    if (currentPlaying) return;
+    currentPlaying = true;
+    heartbeat();
+    heartbeatTimer = setInterval(heartbeat, 30000);
+    $('attendanceState').textContent = 'LIVE उपस्थिति दर्ज की जा रही है…';
+  }
+  async function loadLive(){
+    stopHeartbeat();
+    if (player && typeof player.destroy === 'function') { try{player.destroy();}catch{} player=null; }
+    $('videoMount').innerHTML = '<div class="live-empty">LIVE कक्षा खोजी जा रही है…</div>';
+    $('liveMessage').textContent = '';
+    const {data,error} = await supabaseClient.rpc('ganit_student_live_current', {p_token:token});
+    if(error){ $('liveMessage').textContent = 'LIVE जानकारी नहीं मिल सकी: '+error.message; return; }
+    const row = Array.isArray(data) ? data[0] : data;
+    if(!row){ $('liveTitle').textContent='अभी कोई LIVE कक्षा नहीं है'; $('liveMeta').textContent='आपकी कक्षा के शिक्षक ने अभी LIVE शुरू नहीं किया है।'; $('videoMount').innerHTML='<div class="live-empty">📚 अभी आपकी कक्षा के लिए कोई LIVE प्रसारण उपलब्ध नहीं है।<br>कुछ देर बाद रीफ्रेश करें।</div>'; $('liveMessage').textContent='LIVE शुरू होने पर यहीं दिखाई देगा।'; return; }
+    scheduleId = row.schedule_id;
+    const videoId = String(row.youtube_video_id || '').trim();
+    if(!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)){ $('liveMessage').textContent='YouTube वीडियो ID सही नहीं है। Admin से जाँच करवाएँ।'; return; }
+    $('liveTitle').textContent = row.chapter ? 'LIVE कक्षा: '+row.chapter : 'LIVE गणित कक्षा';
+    $('liveMeta').textContent = 'कक्षा '+row.class_number+' • शिक्षक: '+(row.teacher_name || 'गणित शिक्षक');
+    $('videoMount').innerHTML = '<div id="ytLivePlayer" style="width:100%;height:100%"></div>';
+    $('liveMessage').textContent = 'वीडियो लोड हो रहा है…';
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('ytLivePlayer', {
+        videoId,
+        playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin},
+        events:{
+          onReady:()=>{$('liveMessage').textContent='वीडियो तैयार है। Play दबाकर LIVE देखें।';},
+          onStateChange:event=>{
+            if(event.data===YT.PlayerState.PLAYING){startHeartbeat();$('liveMessage').textContent='🔴 आप LIVE कक्षा देख रहे हैं।';}
+            else if(event.data===YT.PlayerState.PAUSED || event.data===YT.PlayerState.ENDED || event.data===YT.PlayerState.CUED){stopHeartbeat();$('liveMessage').textContent='वीडियो रुका हुआ है। जारी रखने के लिए Play दबाएँ।';}
+          },
+          onError:event=>{$('liveMessage').textContent='YouTube वीडियो चलाने में समस्या (कोड '+event.data+')। प्रसारण की Privacy और Embed अनुमति जाँचें।';stopHeartbeat();}
+        }
+      });
+    };
+    if(window.YT && window.YT.Player){ window.onYouTubeIframeAPIReady(); }
+    else if(!document.getElementById('yt-iframe-api')){const s=document.createElement('script');s.id='yt-iframe-api';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
+  }
+  $('refreshBtn').addEventListener('click',loadLive);
+  window.addEventListener('pagehide',stopHeartbeat);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHeartbeat();});
+  loadLive();
+})();
+</script>
+</body>
+</html>
