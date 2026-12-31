@@ -37,7 +37,7 @@
 <h1>🎥 LIVE CLASS</h1>
 <p>नमस्ते, <strong id="liveTeacherName">शिक्षक</strong></p>
 <span class="live-status" id="livePermissionStatus">अनुमति की जाँच बाकी</span>
-<p style="line-height:1.7;color:#475569;margin-top:14px;">यह LIVE CLASS का साझा सेक्शन सभी पंजीकृत शिक्षकों के लिए है। गणित मार्गदर्शक पेज की शिक्षक सूची इससे अलग रहेगी।</p>
+<p style="line-height:1.7;color:#475569;margin-top:14px;">यह सुविधा Admin द्वारा नियुक्त गणित मार्गदर्शक शिक्षकों के लिए है।</p>
 </section>
 
 <section class="live-note">
@@ -54,27 +54,25 @@
 <input id="liveChapter" maxlength="150" placeholder="जैसे: संख्या पद्धति">
 <label for="liveTitle">LIVE कक्षा का शीर्षक</label>
 <input id="liveTitle" maxlength="100" placeholder="जैसे: कक्षा 9 गणित - संख्या पद्धति">
-<button class="live-btn live-primary" id="createBroadcastBtn" type="button">YouTube LIVE तैयार करें</button>
+<button class="live-btn live-primary" id="createBroadcastBtn" type="button">LIVE कक्षा तैयार करें</button>
 </div>
-<p class="live-small">इससे YouTube पर Unlisted Broadcast और RTMP Stream बनेगी। अभी विद्यार्थियों को प्रसारण नहीं दिखेगा।</p>
+<p class="live-small">एक क्लिक में YouTube Broadcast तैयार होगा। तकनीकी ID और Stream Key इस पेज पर नहीं दिखाई जाएगी।</p>
 <div class="live-message" id="createMessage" role="status"></div>
 </section>
 
 <section class="live-card live-result" id="streamPanel">
-<h2>📡 प्रसारण कनेक्शन जानकारी</h2>
-<p><b>RTMP Server</b></p><code id="rtmpAddress"></code>
-<p><b>Stream Key</b></p><code id="streamKey"></code>
-<p class="live-small">Stream Key गोपनीय है। इसे केवल अपने भरोसेमंद encoder (जैसे OBS या RTMP समर्थित मोबाइल ऐप) में डालें। किसी व्यक्ति या सार्वजनिक चैट में साझा न करें।</p>
-<p><b>विद्यार्थियों के लिए YouTube लिंक</b></p><p><a id="watchLink" href="#" target="_blank" rel="noopener">YouTube वीडियो खोलें</a></p>
-<p class="live-small">पहले encoder से वीडियो भेजना शुरू करें। जब YouTube Studio में preview आने लगे, तभी नीचे Start दबाएँ।</p>
-<button class="live-btn live-primary" id="startBroadcastBtn" type="button">YouTube LIVE स्थिति शुरू करें</button>
-<button class="live-btn live-danger" id="stopBroadcastBtn" type="button">LIVE समाप्त करें</button>
+<h2>✅ LIVE कक्षा तैयार है</h2>
+<p id="encoderReadyMessage" class="live-small">अब अपने पहले से कॉन्फ़िगर किए गए मोबाइल Encoder से वीडियो भेजना शुरू करें।</p>
+<p class="live-small">Encoder में पहले से GANIT SETU का सुरक्षित प्रसारण कनेक्शन सेट होना आवश्यक है। Stream Key या Broadcast ID यहाँ नहीं दिखाई जाएगी।</p>
+<p><a id="watchLink" href="#" target="_blank" rel="noopener" hidden>विद्यार्थी वीडियो लिंक</a></p>
+<button class="live-btn live-primary" id="startBroadcastBtn" type="button">START LIVE</button>
+<button class="live-btn live-danger" id="stopBroadcastBtn" type="button">END LIVE</button>
 <div class="live-message" id="controlMessage" role="status"></div>
 </section>
 
 <section class="live-note">
-<strong>महत्वपूर्ण जानकारी</strong>
-<p>यह पेज Broadcast बनाता है और YouTube को Start/Stop निर्देश देता है। वास्तविक कैमरा/माइक्रोफोन वीडियो भेजने के लिए RTMP encoder आवश्यक है। केवल इस पेज को खोलने से कैमरा LIVE नहीं होगा।</p>
+<strong>कैसे LIVE करें?</strong>
+<p>पहले LIVE कक्षा तैयार करें। फिर पहले से कॉन्फ़िगर किए गए मोबाइल Encoder से वीडियो भेजें। Encoder का वीडियो YouTube तक पहुँचने के बाद START LIVE दबाएँ। कक्षा समाप्त होने पर END LIVE दबाएँ। केवल पेज खोलने से कैमरा अपने-आप LIVE नहीं होगा।</p>
 </section>
 <a class="live-back" href="home.html">← शिक्षक पैनल पर वापस जाएँ</a>
 </main>
@@ -152,11 +150,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!data.schedule_id) throw new Error('Broadcast बन गया, लेकिन schedule_id नहीं मिला। Create Function में schedule_id लौटाना आवश्यक है।');
 
       scheduleId = data.schedule_id;
-      $('rtmpAddress').textContent = data.stream?.ingestion_address || 'Server address उपलब्ध नहीं';
-      $('streamKey').textContent = data.stream?.stream_key || 'Stream key उपलब्ध नहीं';
+      // Keep RTMP credentials out of the teacher-facing UI. The encoder must be preconfigured.
       $('watchLink').href = data.watch_url || ('https://www.youtube.com/watch?v=' + data.video_id);
       $('streamPanel').style.display = 'block';
-      $('createMessage').textContent = '✅ YouTube Broadcast तैयार हो गया। अब encoder को कनेक्ट करें।';
+      $('createMessage').textContent = '✅ LIVE कक्षा तैयार है। अब पहले से कॉन्फ़िगर Encoder चालू करें।';
     } catch (error) {
       console.error('Create broadcast failed:', error);
 
