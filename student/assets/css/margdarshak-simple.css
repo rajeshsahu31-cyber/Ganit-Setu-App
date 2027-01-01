@@ -50,3 +50,14 @@
 .mg-arrow{font-size:22px;color:#66809e;flex:none}
 .mg-contact-teacher{margin-top:14px}
 @media(max-width:480px){.mg-teacher{grid-template-columns:54px minmax(0,1fr)}.mg-teacher-social a{font-size:12px;padding:7px 9px}}
+
+/* Recorded class library */
+.mg-recording-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.mg-recording-filters select{width:100%;min-width:0;padding:10px;border:1px solid #d6e1ee;border-radius:9px;background:#fff;color:#26384d;font-size:13px}
+.mg-recording-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg-recording-card{background:#fff;border:1px solid #dfe8f4;border-radius:12px;padding:12px;min-width:0}
+.mg-recording-tag{font-size:11px;color:#1763a8;font-weight:800;margin-bottom:7px}
+.mg-recording-card h3{font-size:14px;line-height:1.45;margin:0 0 8px;color:#1e3552}
+.mg-recording-card p{font-size:12px;line-height:1.5;color:#5d6b7d;margin:4px 0}
+.mg-watch-recording{width:100%;margin-top:10px;padding:11px;border:0;border-radius:9px;background:#174f91;color:white;font-weight:800;font-size:13px;cursor:pointer}
+@media(max-width:560px){.mg-recording-filters{grid-template-columns:1fr 1fr}.mg-recording-cards{grid-template-columns:1fr}}
