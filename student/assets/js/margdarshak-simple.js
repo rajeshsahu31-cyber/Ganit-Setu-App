@@ -7,6 +7,7 @@
   const frame = document.getElementById("mgLiveFrame");
   const close = document.getElementById("mgClosePlayer");
   const teacherHost = document.getElementById("mgTeachers");
+  const recordingHost = document.getElementById('mg-recording-list');
   const escapeHtml = value => String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 
   const platforms = [
@@ -107,6 +108,50 @@
     }
   }
 
+
+  async function loadRecordings(){
+    if (!recordingHost || !client) return;
+    recordingHost.innerHTML = '<p class="mg-recording-empty">रिकॉर्डिंग लोड हो रही हैं...</p>';
+    try {
+      const { data, error } = await client.functions.invoke('ganit-live-recording-admin', { body: { action: 'public_list' } });
+      if (error) throw error;
+      const rows = data?.recordings || [];
+      if (!data?.success || !rows.length) {
+        recordingHost.innerHTML = '<p class="mg-recording-empty">अभी कोई रिकॉर्डेड कक्षा उपलब्ध नहीं है।</p>';
+        return;
+      }
+      const teachers = [...new Set(rows.map(x => x.teacher_name).filter(Boolean))];
+      const chapters = [...new Set(rows.map(x => x.chapter).filter(Boolean))];
+      recordingHost.innerHTML = `
+        <div class="mg-recording-filters">
+          <select id="mgFilterTeacher" aria-label="शिक्षक चुनें"><option value="">सभी शिक्षक</option>${teachers.map(x=>`<option>${escapeHtml(x)}</option>`).join('')}</select>
+          <select id="mgFilterClass" aria-label="कक्षा चुनें"><option value="">सभी कक्षाएँ</option><option value="9">कक्षा 9</option><option value="10">कक्षा 10</option></select>
+          <select id="mgFilterChapter" aria-label="अध्याय चुनें"><option value="">सभी अध्याय</option>${chapters.map(x=>`<option>${escapeHtml(x)}</option>`).join('')}</select>
+        </div>
+        <div id="mgRecordingCards" class="mg-recording-cards"></div>`;
+      const draw = () => {
+        const teacher = document.getElementById('mgFilterTeacher').value;
+        const cls = document.getElementById('mgFilterClass').value;
+        const chapter = document.getElementById('mgFilterChapter').value;
+        const filtered = rows.filter(x=>(!teacher||x.teacher_name===teacher)&&(!cls||String(x.class_number)===cls)&&(!chapter||x.chapter===chapter));
+        const cards = document.getElementById('mgRecordingCards');
+        cards.innerHTML = filtered.length ? filtered.map(x=>`<article class="mg-recording-card"><div class="mg-recording-tag">🎥 रिकॉर्डेड कक्षा</div><h3>${escapeHtml(x.title || `कक्षा ${x.class_number} • ${x.chapter}`)}</h3><p><b>शिक्षक:</b> ${escapeHtml(x.teacher_name || 'गणित शिक्षक')}</p><p><b>कक्षा:</b> ${escapeHtml(x.class_number)} &nbsp; <b>अध्याय:</b> ${escapeHtml(x.chapter)}</p><p><b>दिनांक:</b> ${escapeHtml(new Date(x.scheduled_at).toLocaleDateString('hi-IN'))}</p><button type="button" class="mg-watch-recording" data-video="${escapeHtml(x.youtube_video_id)}">▶ रिकॉर्डिंग देखें</button></article>`).join('') : '<p class="mg-recording-empty">इस चयन में कोई रिकॉर्डिंग नहीं मिली।</p>';
+        cards.querySelectorAll('.mg-watch-recording').forEach(btn=>btn.addEventListener('click',()=>openPlayer(btn.dataset.video)));
+      };
+      ['mgFilterTeacher','mgFilterClass','mgFilterChapter'].forEach(id=>document.getElementById(id).addEventListener('change',draw));
+      draw();
+    } catch (e) {
+      console.error('Recording list load error:',e);
+      recordingHost.innerHTML = '<p class="mg-recording-empty">रिकॉर्डिंग लोड नहीं हो सकीं। कृपया बाद में प्रयास करें।</p>';
+    }
+  }
+  function openPlayer(videoId){
+    if (!videoId || !frame || !player) return;
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    player.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
   function closePlayer(){
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
     if (frame) frame.src = '';
@@ -116,4 +161,5 @@
   if (close) close.addEventListener('click',closePlayer);
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && player && !player.hidden) closePlayer();});
   loadMentors();
+  loadRecordings();
 })();
